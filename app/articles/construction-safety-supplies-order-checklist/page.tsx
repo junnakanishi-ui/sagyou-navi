@@ -37,6 +37,7 @@ export default function Page() {
       { q: "何日前に頼めば間に合いますか？", a: "一律の日数では決められません。数量、製作品の有無、在庫、納品地域、搬入制限で変わります。まず使用開始日と受入可能日を伝え、原稿承認や現場確認が必要な品の締切から確認しましょう。" },
     ]}
     related={[
+      { title: "夏の着工前に、熱中症対策手順書と休憩所の用品を準備する", href: "/articles/construction-heatstroke-procedure" },
       { title: "料金やレンタル期間の比較を詳しく確認する", href: "/articles/safety-supplies-rental-guide" },
       { title: "工事名入り看板の原稿・校正を準備する", href: "/articles/custom-construction-sign-order-guide" },
       { title: "現場の安全通路に使う用品を確認する", href: "/articles/safety-walkway-setup" },

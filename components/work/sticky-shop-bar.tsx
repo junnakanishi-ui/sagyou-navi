@@ -7,6 +7,7 @@
 "use client";
 
 import Image from "next/image";
+import { heatGuide } from "@/lib/construction-heatstroke";
 import { usePathname } from "next/navigation";
 import { RentalLink } from "@/components/article/rental-link";
 import { RENTAL_PATH } from "@/lib/rental-links";
@@ -74,7 +75,7 @@ export function StickyShopBar() {
   }
   const safetyGuide = pathname === "/" || pathname === "/articles"
     ? SAFETY_GUIDES.hub
-    : Object.values(SAFETY_GUIDES).find((guide) => pathname === `/articles/${guide.slug}`);
+    : pathname === heatGuide.path ? heatGuide : Object.values(SAFETY_GUIDES).find((guide) => pathname === `/articles/${guide.slug}`);
   if (safetyGuide) {
     return (
       <nav aria-label="安全保安用品の相談先" className="fixed inset-x-0 bottom-0 z-50 border-t border-emerald-800 bg-[#173e30] text-white shadow-lg" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>

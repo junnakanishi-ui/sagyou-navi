@@ -792,6 +792,7 @@ export default function Page() {
         </p>
 
         <h2 className={cls.h2}>2025年6月の義務化と作業時間の関係</h2>
+        <p className={cls.body}>建設現場の連絡網や救急車の進入口を決める際は、<Link className="text-emerald-800 underline" href="/articles/construction-heatstroke-procedure">記入・印刷できる熱中症対策手順書と舗装現場の記入例</Link>をお使いください。</p>
         <p className={cls.body}>
           2025年6月1日、改正労働安全衛生規則が施行され、職場の熱中症対策が
           <strong>罰則付きで義務化</strong>

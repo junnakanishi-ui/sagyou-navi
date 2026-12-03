@@ -1,6 +1,8 @@
 import { SAFETY_GUIDES, SAFETY_GUIDE_DATE } from "@/lib/safety-guides";
 import { EC_GUIDES, EC_GUIDE_DATE } from "@/lib/ec-guides";
 
+import { heatGuide } from "@/lib/construction-heatstroke";
+
 export type Article = {
   slug: string;
   title: string;
@@ -16,6 +18,13 @@ export type Article = {
 };
 
 export const ARTICLES: Article[] = [
+  {
+    ...heatGuide,
+    category: "howto",
+    categoryLabel: "現場の手順書",
+    readTime: "約8分",
+    available: true,
+  },
   ...Object.values(EC_GUIDES).map((guide): Article => ({
     slug: guide.slug,
     title: guide.title,

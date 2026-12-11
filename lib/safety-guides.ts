@@ -3,13 +3,13 @@ const IMAGE = "/images/articles/safety-equipment-planning/";
 
 export const SAFETY_GUIDES = {
   camera: {
-    date: "2026-12-12",
+    publishedAt: "2026-12-12T04:44:00+09:00",
     slug: "construction-site-closure-security-camera",
-    title: "工事現場の休工中の防犯対策｜資材置き場のカメラ・録画日数・連休前チェックリスト",
-    shortTitle: "工事現場の休工中の防犯対策とカメラの選び方",
+    title: "工事現場の防犯対策｜休工中の資材置き場を守るカメラの選び方と点検表",
+    shortTitle: "休工中の工事現場の防犯対策とカメラ選び",
     description: "年末年始・お盆・連休に工事現場が無人になるときの防犯対策。資材置き場の施錠、夜間撮影、当番への通知を確認し、最終退場と録画を見返す日時から必要な保存日数を計算できます。",
-    headline: "工事現場の休工中の防犯対策",
-    subhead: "資材置き場のカメラ選びと連休前チェックリスト",
+    headline: "休工中の工事現場をどう守る？",
+    subhead: "資材置き場の防犯対策とカメラの選び方",
     lead: "休工に入る金曜の夕方、詰所の電源を落として門扉を閉める。そのあとも、離れた資材置き場の映像は残るでしょうか。休み明けに資材の不足に気づいてから初日の録画を見返す場面を想定して、手配と引き継ぎの段取りを組んでみましょう。",
     image: "/images/articles/night-patrol-work-light-selection/security-perimeter-flashlight.jpg",
     alt: "夜間、フェンスで囲まれた敷地をライトで確認する巡回担当者のイメージ",
@@ -19,7 +19,7 @@ export const SAFETY_GUIDES = {
     readTime: "約7分",
   },
   hub: {
-    date: SAFETY_GUIDE_DATE,
+    publishedAt: SAFETY_GUIDE_DATE + "T09:00:00+09:00",
     slug: "safety-equipment-planning",
     title: "安全保安用品の手配ガイド｜工事・イベントの一括相談と購入の使い分け",
     shortTitle: "工事・イベントの安全保安用品を手配する",
@@ -35,7 +35,7 @@ export const SAFETY_GUIDES = {
     readTime: "約6分",
   },
   construction: {
-    date: SAFETY_GUIDE_DATE,
+    publishedAt: SAFETY_GUIDE_DATE + "T09:00:00+09:00",
     slug: "construction-safety-supplies-order-checklist",
     title: "工事現場の保安用品を一式手配するには？見積もり前の準備リスト",
     shortTitle: "工事現場の保安用品を一式手配する準備",
@@ -51,7 +51,7 @@ export const SAFETY_GUIDES = {
     readTime: "約8分",
   },
   fence: {
-    date: SAFETY_GUIDE_DATE,
+    publishedAt: SAFETY_GUIDE_DATE + "T09:00:00+09:00",
     slug: "event-fence-rental-planning",
     title: "イベント用フェンスのレンタル｜種類・必要枚数・見積もりの確認点",
     shortTitle: "イベント用フェンスの種類とレンタル準備",
@@ -67,7 +67,7 @@ export const SAFETY_GUIDES = {
     readTime: "約8分",
   },
   queue: {
-    date: SAFETY_GUIDE_DATE,
+    publishedAt: SAFETY_GUIDE_DATE + "T09:00:00+09:00",
     slug: "event-queue-guidance-equipment",
     title: "イベント待機列の作り方｜最後尾看板・区画用品・受付動線の準備",
     shortTitle: "イベント待機列と案内用品の準備",
@@ -83,7 +83,7 @@ export const SAFETY_GUIDES = {
     readTime: "約8分",
   },
   parking: {
-    date: SAFETY_GUIDE_DATE,
+    publishedAt: SAFETY_GUIDE_DATE + "T09:00:00+09:00",
     slug: "temporary-parking-guidance-signs",
     title: "イベントの臨時駐車場に必要な看板・誘導用品｜入口・満車・歩行者案内",
     shortTitle: "臨時駐車場の看板・誘導用品を準備する",
@@ -99,7 +99,7 @@ export const SAFETY_GUIDES = {
     readTime: "約8分",
   },
   signs: {
-    date: SAFETY_GUIDE_DATE,
+    publishedAt: SAFETY_GUIDE_DATE + "T09:00:00+09:00",
     slug: "custom-construction-sign-order-guide",
     title: "工事看板の特注・名入れを頼むには？原稿・サイズ・校正の準備",
     shortTitle: "工事看板の特注・名入れの頼み方",

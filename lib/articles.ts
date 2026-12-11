@@ -46,7 +46,7 @@ export const ARTICLES: Article[] = [
     category: "guide",
     categoryLabel: "手配ガイド",
     thumbnail: guide.image,
-    date: guide.date,
+    date: guide.publishedAt.slice(0, 10),
     readTime: guide.readTime,
     available: true,
     path: `/articles/${guide.slug}`,

@@ -230,6 +230,7 @@ export default function Page() {
             <li><strong>クラウド型（Safie GO 180／PTZ）：</strong>ネット環境がなくても電源をさすだけで設置でき、通信料とクラウド録画費を含む定額サービス。NETIS登録技術（KT-180113-VE）です。</li>
           </ul>
           <p>レンタルの際は、見たい範囲、録画を残す期間、映像を閲覧する人の権限を先に決めておくと、機種と台数を絞りやすくなります。グリーンクロスの監視カメラのレンタルは、最低保証期間が原則7日間と案内されています。</p>
+          <p>連休中の防犯に使う場合は、最終退場から録画を見返すまでの日数も確認します。<Link href="/articles/construction-site-closure-security-camera">休工前の点検表と録画保存日数の計算はこちら</Link>。</p>
           <DxCtaCard cta={CTA.camera} article={SLUG} />
         </Section>
 

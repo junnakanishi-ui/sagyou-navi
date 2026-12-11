@@ -6,7 +6,7 @@ import { SAFETY_GUIDES, type SafetyGuideKey } from "@/lib/safety-guides";
 
 export const metadata = safetyGuideMetadata("hub");
 const sections = [["choose", "相談と購入の使い分け"], ["guides", "工事・イベントの準備ガイド"], ["prepare", "相談前にそろえる情報"], ["buy", "仕様が決まった用品を購入"], ["faq", "よくある質問"]] as const;
-const guideKeys: SafetyGuideKey[] = ["construction", "fence", "queue", "parking", "signs"];
+const guideKeys: SafetyGuideKey[] = ["construction", "fence", "queue", "parking", "signs", "camera"];
 const products = [
   { id: "1124850038", name: "BURTLE 防水防寒ブルゾン 7610-47", tag: "防寒作業着", image: "/images/articles/safety-equipment-planning/1124850038.jpg", description: "着用する人のサイズと作業環境から選ぶ防寒ブルゾン。色・サイズの選択肢と納期を商品ページで確認できます。", note: "雨への備え、重ね着、動きやすさも合わせて検討します。", href: "/articles/genba-boukan-taisaku", related: "現場の防寒対策を読む" },
   { id: "6300046023", name: "シェアする防災セット ベーシック30人分", tag: "事業所の防災用品", image: "/images/articles/safety-equipment-planning/6300046023.jpg", description: "1人分ずつ配りやすい個包装の防災セット。携帯トイレやアルミポンチョなど、公式掲載のセット内容を確認して選べます。", note: "これだけで30人分の必要な備蓄がすべてそろうわけではありません。水・食料・トイレ等の必要量は別途確認します。", href: "/articles/corporate-disaster-stockpile-list-guide", related: "企業・施設の備蓄品リストを読む" },

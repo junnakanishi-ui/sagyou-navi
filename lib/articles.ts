@@ -1,4 +1,4 @@
-import { SAFETY_GUIDES, SAFETY_GUIDE_DATE } from "@/lib/safety-guides";
+import { SAFETY_GUIDES } from "@/lib/safety-guides";
 import { EC_GUIDES, EC_GUIDE_DATE } from "@/lib/ec-guides";
 
 import { heatGuide } from "@/lib/construction-heatstroke";
@@ -46,7 +46,7 @@ export const ARTICLES: Article[] = [
     category: "guide",
     categoryLabel: "手配ガイド",
     thumbnail: guide.image,
-    date: SAFETY_GUIDE_DATE,
+    date: guide.publishedAt.slice(0, 10),
     readTime: guide.readTime,
     available: true,
     path: `/articles/${guide.slug}`,

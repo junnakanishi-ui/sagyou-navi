@@ -709,7 +709,7 @@ export default function Page() {
           >
             溶接・グラインダーの火花養生方法
           </Link>
-          で別途整理しています。
+          で別途整理しています。材料の発注前には、<Link className="font-bold underline underline-offset-4" href="/articles/spatter-sheet-vs-flame-retardant-sheet">スパッタシートと防炎シートの違い</Link>も確認してください。
         </p>
         <CardGrid>
           <ProductCard p={P_GS} />

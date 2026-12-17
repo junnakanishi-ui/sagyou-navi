@@ -1,0 +1,29 @@
+.spatter-guide .rental-hero h1 { text-wrap: balance; font-size: clamp(29px, 3vw, 40px); }
+.spatter-guide .rental-hero-copy { padding: clamp(20px, 3vw, 36px); }
+.spatter-guide .rental-hero-lead strong { color: #78290a; }
+.spatter-index { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0; }
+.spatter-index a { color: #15563d; text-decoration: underline; padding: 6px 0; font-weight: 700; }
+.spatter-guide #difference { margin-top: 36px; }
+.spatter-guide .rental-compare > div:first-child { background: #fff7ed; border-color: #ead1ab; }
+.spatter-guide .rental-compare > div:first-child span { color: #8a370b; }
+.spark-grades { margin: 28px 0; padding: 24px; border: 1px solid #b8cdc2; border-radius: 14px; background: #f3f7f4; }
+.spark-grades figcaption { font-size: 17px; font-weight: 700; }
+.spark-grades dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.spark-grades dl div { padding: 16px 6px; background: white; border-radius: 8px; text-align: center; }
+.spark-grades dt { font-weight: 700; color: #286449; }
+.spark-grades dd { font-size: clamp(17px, 2.2vw, 28px); font-weight: 800; }
+.spatter-guide .rental-product-image { background: white; }
+.spatter-guide .rental-product-tag { font-size: 13px; }
+.spatter-guide .rental-product:hover { border-color: #276747; }
+.spatter-guide .rental-product:hover .rental-product-link { text-decoration: underline; }
+.spark-scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.spark-scenes img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; }
+.spark-scenes figcaption { margin-top: 12px; font-size: 16px; line-height: 1.85; }
+@media (max-width: 700px) {
+  .spark-scenes { grid-template-columns: 1fr; }
+  .spark-grades { padding: 14px; }
+  .spatter-guide .rental-hero-copy { min-width: 0; }
+}
+.spatter-guide .rental-hero h1 b { display: inline-block; font-weight: inherit; }
+.spatter-guide .rental-hero-photo img { object-position: 36% center; }
+.spatter-guide .rental-product h3 { text-wrap: balance; }

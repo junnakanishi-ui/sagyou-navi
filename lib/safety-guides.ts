@@ -2,6 +2,22 @@ export const SAFETY_GUIDE_DATE = "2026-11-22";
 const IMAGE = "/images/articles/safety-equipment-planning/";
 
 export const SAFETY_GUIDES = {
+  flood: {
+    publishedAt: "2026-12-17T13:10:00+09:00",
+    slug: "flood-supply-inspection-checklist",
+    title: "水防資材の点検表と記入例｜土のう袋・吸水土のう・ブルーシートの棚卸し",
+    shortTitle: "水防資材の点検表と棚卸しの記入例",
+    description: "工事現場や工場の防災倉庫で使える水防資材の点検表。土のう袋・吸水土のう・ブルーシートを写真で見分け、倉庫ごとの使用可能数を計算し、点検結果を印刷できます。",
+    headline: "水防資材の点検表と記入例",
+    subhead: "土のう袋・吸水土のう・ブルーシートの棚卸し",
+    lead: "倉庫に「吸水土のう 50袋」と書かれた箱が一つ。開けてみると、訓練で何袋か使った形跡があり、包装が破れたものも混じっています。購買担当に伝える在庫は何袋でしょうか。箱の表示から一歩進んで、現物を数え、補充の相談まで進める手順を紹介します。",
+    image: "/images/articles/company-flood-stockpile-sandbag-guide/corporate-flood-bcp-emergency-supplies.jpg",
+    alt: "防災倉庫の棚と備蓄台帳を照合する担当者のイメージ",
+    caption: "棚卸しのイメージ。拠点名と棚番号を控え、現物の表示と台帳を照合します。",
+    destination: "https://gc-anzen.com/solutions/flood-preparedness",
+    cta: "水防資材の不足数を計算・相談する",
+    readTime: "約6分",
+  },
   camera: {
     publishedAt: "2026-12-12T04:44:00+09:00",
     slug: "construction-site-closure-security-camera",

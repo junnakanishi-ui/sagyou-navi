@@ -821,6 +821,7 @@ export default function Page() {
           「土のう」という名前が同じでも、対応年数や保管条件は商品で異なります。スーパー土のうは商品ページで短期使用向け、耐候性黒まくら土のうは耐候性1年と案内されています。大型土のうにも1年対応・3年対応があります。一律に「○年使える」とせず、購入した品番ごとに確認してください。
         </P>
         <H3>点検表は品番単位で作る</H3>
+        <P>倉庫ごとに使える在庫を数える際は、<Link href="/articles/flood-supply-inspection-checklist" className="font-semibold text-emerald-800 underline">入力・印刷できる水防資材の点検表と記入例</Link>をお使いください。</P>
         <ul className={cls.list}>
           <li>商品名・品番</li>
           <li>配置場所・数量・購入日</li>

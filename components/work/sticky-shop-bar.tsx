@@ -7,6 +7,8 @@
 "use client";
 
 import Image from "next/image";
+import { spatterGuide } from "@/lib/spatter-guide";
+import { SpatterShops } from "@/components/article/spatter-shops";
 import { heatGuide } from "@/lib/construction-heatstroke";
 import { usePathname } from "next/navigation";
 import { RentalLink } from "@/components/article/rental-link";
@@ -62,6 +64,9 @@ const SHOPS: ShopLink[] = [
 
 export function StickyShopBar() {
   const pathname = usePathname();
+  if (pathname === spatterGuide.path) {
+    return <SpatterShops placement="sticky" />;
+  }
   const ecGuideKey = (Object.keys(EC_GUIDES) as EcGuideKey[]).find(key => pathname === `/articles/${EC_GUIDES[key].slug}`);
   if (ecGuideKey) {
     const guide = EC_GUIDES[ecGuideKey];

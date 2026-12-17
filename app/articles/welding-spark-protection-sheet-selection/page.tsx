@@ -643,6 +643,9 @@ export default function Page() {
               </table>
             </div>
 
+            <p className="mt-6">
+              手元の防炎シートを溶接に使えるか迷ったら、<Link className="font-bold text-emerald-800 underline" href="/articles/spatter-sheet-vs-flame-retardant-sheet">スパッタシートと防炎シートの違い、商品表示の読み方</Link>を確認してください。
+            </p>
             <SectionHeading id="jis">
               JIS A 1323 A種・B種・C種は何を示すか
             </SectionHeading>

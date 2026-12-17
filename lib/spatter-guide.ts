@@ -5,7 +5,7 @@ export const spatterGuide = {
   path: "/articles/" + slug,
   title: "スパッタシートと防炎シートの違い｜溶接の火花受けに代用できる？",
   shortTitle: "スパッタシートと防炎シートの違い",
-  description: "防炎シートを溶接の火花受けに使えるか、用途と試験の違いから解説。JIS A 1323のA種・B種・C種、防炎ラベル、使用面、4号の寸法を実際の商品仕様と写真で比較します。",
+  description: "防炎シートを溶接の火花受けに使えるか、用途と試験の違いから解説。JIS A 1323のA種・B種・C種、防炎表示の読み方を紹介し、ミニから6号、切り売り、ロール、火花用衝立まで16商品を写真と実寸で比較します。",
   date: "2026-12-17",
   thumbnail: "/images/articles/welding-spark-protection-sheet-selection/spatter-sheet-types-comparison.webp",
 };

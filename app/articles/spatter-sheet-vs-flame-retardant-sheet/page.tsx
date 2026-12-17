@@ -7,6 +7,7 @@ import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { SpatterShops } from "@/components/article/spatter-shops";
 import { spatterGuide as guide } from "@/lib/spatter-guide";
 import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
+import { ProductShelf, productCount } from "./product-shelf";
 import "./comparison.css";
 
 const site = "https://sagyou-navi.com";
@@ -21,30 +22,6 @@ const sources = {
   roll: "https://www.orange-book.com/ja/c/products/index.html?itemCd=SPSRCUTW++++++++++++++++++++++3100",
   fire: "https://www.tfd.metro.tokyo.lg.jp/content/000094876.pdf#page=111",
 };
-
-const products = [
-  {
-    shop: "Yahoo!ショッピング", key: "yahoo", href: "https://store.shopping.yahoo.co.jp/signcity-yshop/225355.html",
-    photo: images + "products/225355.webp", alt: "緑色の加工面とハトメが見えるプラチナデラックス",
-    name: "TRUSCO プラチナデラックス 4号", model: "TSP-4PD", size: "1,920 × 1,920 mm",
-    reason: "表裏の使い分けを確認したいとき",
-    note: "JIS A 1323 A種。緑の加工面は火花をはじき、黒い面は付着させる仕様です。火花をはじく面を使う際は、跳ね返った先にも可燃物がないか確認します。",
-  },
-  {
-    shop: "楽天市場", key: "rakuten", href: "https://item.rakuten.co.jp/signcity2024/222628/",
-    photo: images + "products/222628.webp", alt: "スパッタシートDXの生地の参考写真",
-    name: "TRUSCO スパッタシートDX ロールカット", model: "SPS-R-CUT-W", size: "幅2,000 mm × 1 m単位",
-    reason: "必要な長さで発注したいとき",
-    note: "JIS A 1323 A種。両面シリコーン加工で火花をはじくタイプです。切り売りの注文単位と、取り付けに必要な端部加工の有無を確認します。",
-  },
-  {
-    shop: "GCセレクト", key: "select", href: "https://www.gc-select.com/products/1138400103",
-    photo: "/images/articles/" + guide.slug + "/1138400103.jpg", alt: "GCセレクトの4号スパッタシート商品ページに掲載された火花養生のイメージ",
-    name: "スパッタシート 4号", model: "1138400103", size: "1,900 × 1,920 mm",
-    reason: "既設品と寸法を照合したいとき",
-    note: "溶接火花の養生用で、厚さ1 mm、ハトメの間隔は500 mm。現場でJIS区分の指定があるときは、購入前に品番を伝えて適合資料を確認してください。",
-  },
-];
 
 const questions = [
   ["防炎シートを2枚重ねれば、溶接の火花受けに使えますか？", "一般の防炎シートを重ねても、溶接・溶断火花を受ける性能は確認できません。火花受けの用途が明記され、作業条件に適合する製品を選んでください。"],
@@ -95,7 +72,7 @@ export default function Page() {
             <p className="rental-eyebrow">溶接・溶断作業の資材選び</p>
             <h1>スパッタシートと防炎シートの違い<span><b>溶接の火花受けに</b><b>代用できる？</b></span></h1>
             <p className="rental-hero-lead"><strong>一般の防炎シートを、溶接の火花受けに代用しないでください。</strong> 防炎シートは炎の燃え広がりを抑えるものです。溶接・溶断の火花を受ける場所には、用途と作業条件に合うスパッタシートを選びます。</p>
-            <a className="rental-button rental-button-dark" href="#products">写真で3商品の仕様を比較する ↓</a>
+            <a className="rental-button rental-button-dark" href="#products">写真で{productCount}商品を比較する ↓</a>
             <SpatterShops placement="hero" />
             <p className="rental-meta"><time dateTime={guide.date}>2026年12月17日</time> 公開・情報確認　／　<Link href="/about">作業用品ナビ編集部</Link></p>
           </div>
@@ -106,7 +83,7 @@ export default function Page() {
         </header>
         <p className="rental-disclosure">運営は株式会社トレード（グリーンクロスグループ）です。記事内でグループの販売店と安全用品の相談窓口を紹介しています。</p>
         <nav aria-label="この記事の目次" className="spatter-index">
-          <a href="#difference">用途の違い</a><a href="#jis">JISと防炎表示</a><a href="#products">商品写真と寸法</a>
+          <a href="#difference">用途の違い</a><a href="#products">サイズ別の商品</a><a href="#jis">JISと防炎表示</a>
           <a href="#work">現場の確認事項</a><a href="#faq">代用・再使用の疑問</a>
         </nav>
 
@@ -128,6 +105,22 @@ export default function Page() {
           <p>倉庫にあるシートを使うときは、まず本体のタグや購入履歴で品番を特定します。「防炎」「耐熱」とだけ書かれていて火花受け用途を確認できない場合は、メーカーに問い合わせてから選定してください。 <a href={sources.purpose}>旭産業の用途・代用に関する回答</a></p>
         </section>
 
+        <section id="products" className="rental-section">
+          <h2>スパッタシートと火花用衝立を写真で比較｜全{productCount}商品</h2>
+          <nav className="spark-picker" aria-label="商品をタイプ別に探す">
+            <a href="#large">4号・6号 ↓</a>
+            <a href="#small">ミニ〜2号 ↓</a>
+            <a href="#rolls">切り売り・巻物 ↓</a>
+            <a href="#screens">火花用衝立 ↓</a>
+          </nav>
+          <p>買い替えなら、手元のシートの縦と横、ハトメ（固定用の穴）の間隔を測っておきましょう。各商品のボタンから販売店ごとの価格や納期を確認できます。</p>
+          <p className="rental-note">A種・B種・C種は<a href="#jis">JIS A 1323の試験区分</a>です。区分の記載がない商品は、発注前に品番を伝えて適合資料を確認してください。GCセレクトの写真は各サイズ共通の使用イメージです。</p>
+          <h3 id="large">4号・6号の大判シートは、同じ号数でも幅に注意</h3>
+          <p>ここで紹介する4号は、幅が1,920 mmと1,900 mmで20 mmの差があります。ハトメの間隔も470 mmと500 mmで異なるため、既存の枠に固定する場合は穴の位置まで照合してください。</p>
+          <ProductShelf group="large" />
+          <SpatterShops placement="comparison" />
+        </section>
+
         <section id="jis" className="rental-section">
           <h2>JIS A 1323のA種・B種・C種と防炎表示の読み方</h2>
           <p>防炎性能の試験では、試験用の炎を当てた後にどれだけ炎や赤熱が残るかなどを調べます。一方、JIS A 1323は工事用シートに溶接・溶断の火花が当たる状況を想定し、発炎や防火上問題になる穴の有無を評価する試験です。</p>
@@ -146,25 +139,17 @@ export default function Page() {
           <p className="rental-note">試験条件の確認先　<a href={sources.test}>旭産業のJIS区分表</a> ／ <a href={sources.flame}>日本防炎協会の防炎性能試験基準</a> ／ <a href={sources.platinum}>トラスコ中山のTSP-4PD仕様表</a></p>
         </section>
 
-        <section id="products" className="rental-section">
-          <h2>スパッタシートを写真で比較｜同じ「4号」でも寸法が違う</h2>
-          <p>買い替えで見落としやすいのが、号数と実寸の違いです。下の4号の例は、片方が1,920 × 1,920 mm、もう片方が1,900 × 1,920 mmで、一辺に20 mmの差があります。既存の枠に取り付けるなら、外寸に加え、ハトメ（固定用の穴）の位置も照合してください。</p>
-          <div className="rental-product-grid">
-            {products.map(product => (
-              <SafetyGuideLink key={product.key} article={guide.slug} destination={product.href} placement={"product-" + product.key} className="rental-product">
-                <div className="rental-product-image"><Image src={product.photo} alt={product.alt} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 360px" /></div>
-                <div className="rental-product-copy">
-                  <span className="rental-product-tag">{product.reason}</span>
-                  <h3>{product.name}</h3>
-                  <p><strong>{product.size}</strong><br />品番　{product.model}</p>
-                  <p className="rental-product-check">{product.note}</p>
-                  <span className="rental-product-link">{product.shop}で商品を見る ↗</span>
-                </div>
-              </SafetyGuideLink>
-            ))}
-          </div>
-          <p className="rental-note">写真は各販売店の掲載例です。ロールカット品の端部加工は写真から判断せず、注文時にご確認ください。価格・送料・納期や切り売りの注文条件は各商品ページで確認できます。</p>
-          <SpatterShops placement="comparison" />
+        <section id="small" className="rental-section">
+          <h2>ミニ・1号・2号のスパッタシートとフェルト</h2>
+          <p>幅920 mmの1号と2号は、長さが1 m違います。2号同士でも、厚さやハトメの位置が変わります。作業台の寸法だけで選ばず、火花が飛ぶ範囲を覆えるか確認してください。</p>
+          <p className="spark-caution"><strong>用途に注意</strong>　下のスパッタフェルトAD・EXの3品は、砥石切断機の火花飛散防止には使えません。</p>
+          <ProductShelf group="small" />
+        </section>
+
+        <section id="rolls" className="rental-section">
+          <h2>必要な長さで注文する切り売りと、30 m巻きのロール</h2>
+          <p>例えば幅2 m、長さ3 mの生地を2枚分用意するなら、加工前の長さは合計6 mです。切り売りを注文する際は、6 mが1本で届くのか、3 mずつに切り分けてもらえるのか、縁やハトメの加工が可能かを確認しましょう。</p>
+          <ProductShelf group="rolls" />
         </section>
 
         <section id="work" className="rental-section">
@@ -175,6 +160,9 @@ export default function Page() {
           </div>
           <p>例えば機械の横で溶接する場合、床に落ちる火花と、横へ飛んで機械の裏に入り込む火花では、養生する位置が変わります。作業責任者と一緒に可燃物の撤去、遮蔽する範囲、監視や消火の体制、作業後の火種の確認まで決めてください。</p>
           <p>アーク光による目の保護には、作業に合う遮光保護具や遮光幕も必要です。火花対策用のシートを選ぶ際に、周囲で作業する人の位置も確認しましょう。 <Link href="/articles/welding-spark-protection-sheet-selection">床・壁・開口部別の火花養生方法を見る</Link></p>
+          <h3 id="screens">横に飛ぶ火花を遮るなら、設置場所に合う衝立を比較</h3>
+          <p>折りたたみ式の寸法は1面あたり、固定式は枠の内側の寸法です。設置場所では脚の奥行きや通路の幅も測ってください。アーク光に対する遮光性能は別途確認が必要です。</p>
+          <ProductShelf group="screens" />
           <aside className="rental-cta">
             <div><p className="rental-eyebrow">法人・工事現場向け　グリーンクロス</p>
               <h2>シート、衝立、保護具をまとめて相談したい方へ</h2>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArticleLayout,
@@ -388,6 +389,7 @@ export default function PartsCaseSelectionPage() {
           <GroupLabel>卓上・準備台（卓上ツールケース・クリアポケット）</GroupLabel>
           <ProductGrid items={PARTS_CASE_DESKTOP} cols={2} slug={SLUG} />
 
+          <p className="my-5"><Link className="font-bold text-emerald-800 underline underline-offset-4" href="/articles/trusco-desktop-tool-case-comparison">トラスコの卓上ツールケースは何列？ 標準とワイドの内寸・固定仕切りを図で比較 →</Link></p>
           <GroupLabel>定位置保管・増設（引出しユニット・コンテナラック）</GroupLabel>
           <ProductGrid items={PARTS_CASE_STORAGE} cols={2} slug={SLUG} />
 

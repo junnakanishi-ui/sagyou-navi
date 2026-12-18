@@ -7,6 +7,8 @@
 "use client";
 
 import Image from "next/image";
+import { deskGuide } from "@/lib/trusco-desk-case";
+import { DeskShops } from "@/components/article/desk-shops";
 import { WinterBar } from "@/components/article/winter/controls";
 import { winterGuides } from "@/lib/winter-guides";
 import { spatterGuide } from "@/lib/spatter-guide";
@@ -66,6 +68,7 @@ const SHOPS: ShopLink[] = [
 
 export function StickyShopBar() {
   const pathname = usePathname();
+  if (pathname === deskGuide.path) return <DeskShops placement="sticky" />;
   if (pathname === winterGuides.poles.path) return <WinterBar topic="poles" />;
   if (pathname === winterGuides.tools.path) return <WinterBar topic="tools" />;
   if (pathname === spatterGuide.path) {

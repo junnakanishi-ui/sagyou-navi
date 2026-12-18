@@ -1,0 +1,56 @@
+.ring-guide { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.ring-guide :is(h1,h2,h3,summary) { text-wrap: balance; line-break: strict; }
+.ring-guide :is(h1,h3) b { white-space: nowrap; }
+.ring-hero, .ring-spec {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px;
+  align-items: center; padding: clamp(20px, 3vw, 40px); border-radius: 20px; background: #f3f6ef;
+}
+.ring-hero h1 { font-size: clamp(32px, 4vw, 50px); line-height: 1.4; font-weight: 900; letter-spacing: -.04em; margin: 14px 0 18px; }
+.ring-hero h1 span { display: block; font-size: .55em; margin-top: 6px; line-height: 1.55; }
+.ring-hero p:not(.rental-eyebrow) { font-size: 17px; line-height: 1.9; }
+.ring-photo { border-radius: 14px; overflow: hidden; background: #153e30; color: white; font-size: 15px; font-weight: 700; text-align: center; }
+.ring-photo img { width: 100%; }
+.ring-photo span { display: block; padding: 14px 6px; }
+.ring-photo:hover, .ring-guide :is(.ring-cards,.ring-pair) a:hover { box-shadow: 0 0 0 2px #17734e; }
+.ring-spec h3 { margin-top: 8px; font-size: 21px; font-weight: 800; }
+.ring-spec dl { display: grid; grid-template-columns: auto 1fr; margin: 20px 0; font-size: 16px; }
+.ring-spec :is(dt,dd) { border-top: 1px solid #cedaca; padding: 10px 0; }
+.ring-spec dt { padding-right: 20px; font-weight: bold; }
+.ring-spec figure { text-align: center; padding: 20px; background: white; border-radius: 14px; font-size: 13px; line-height: 1.8; }
+.ring-spec figcaption { font-weight: bold; font-size: 17px; margin-bottom: 12px; }
+.ring-warning { background: #fff6e7; border-left: 5px solid #db600e; }
+.ring-cards, .ring-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 30px 0; }
+.ring-guide :is(.ring-cards,.ring-pair) a { display: flex; flex-direction: column; height: 100%; padding: 18px; border: 1px solid #cedaca; border-radius: 14px; }
+.ring-guide :is(.ring-cards,.ring-pair) img { margin: 0 auto 14px; width: 100%; object-fit: contain; aspect-ratio: 1; height: auto; border-radius: 8px; }
+.ring-guide .ring-pair img { aspect-ratio: 500/308; max-width: 500px; }
+.ring-guide :is(.ring-cards,.ring-pair) strong { font-size: 19px; line-height: 1.6; }
+.ring-guide :is(.ring-cards,.ring-pair) p { line-height: 1.8; font-size: 16px; margin: 12px 0 18px; }
+.ring-guide :is(.ring-cards,.ring-pair) b { color: #126045; margin-top: auto; padding-top: 14px; border-top: 1px solid #cedaca; font-size: 15px; }
+.ring-cards small { background: #e9f4ec; padding: 4px 7px; margin-bottom: 10px; align-self: flex-start; font-weight: bold; }
+.ring-cards strong { text-wrap: balance; }
+.ring-hero h1, .ring-guide .rental-compare h3 { text-wrap: balance; }
+.ring-guide .rental-compare p { line-height: 1.9; }
+.ring-cards span, .ring-pair small { font-size: 13px; color: #456454; }
+.ring-memo textarea { display: block; width: 100%; background: white; border: 1px solid #9fb4a2; padding: 14px; border-radius: 8px; font-size: 16px; line-height: 1.7; margin: 16px 0; }
+.ring-memo p[role=status]:not(:empty) { margin-top: 14px; }
+@media (min-width: 860px) {
+  .ring-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 859px) {
+  .ring-hero, .ring-spec { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ring-photo, .ring-spec figure { width: 100%; max-width: 500px; margin: auto; }
+}
+@media (max-width: 639px) {
+  .ring-hero, .ring-spec, .ring-guide .ring-memo { padding: 16px; }
+  .ring-hero p:not(.rental-eyebrow) { font-size: 16px; }
+  .ring-spec dl { font-size: 14px; }
+  .ring-spec dt { padding-right: 10px; }
+  .ring-pair, .ring-cards { gap: 10px; }
+  .ring-guide :is(.ring-cards,.ring-pair) a { padding: 10px; }
+  .ring-guide :is(.ring-cards,.ring-pair) strong { font-size: 16px; }
+  .ring-guide :is(.ring-cards,.ring-pair) p { font-size: 14px; }
+  .ring-guide :is(.ring-cards,.ring-pair) b { font-size: 13px; }
+  .ring-cards small { font-size: 12px; padding: 3px; }
+  .ring-guide .ring-memo textarea { min-height: 25em; }
+  .ring-memo :is(button,a) { width: 100%; }
+}

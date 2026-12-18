@@ -537,6 +537,8 @@ const REFS = [
 
 /* ---------------------------------------------------------------- 関連記事（href が空のものは非表示。Cursor側で実slugに差し替え） */
 const RELATED = [
+  { href: "/articles/snow-pole-parking-lot", title: "除雪前に決めたいスノーポールの位置と長さ", note: "駐車場に立てる目印と必要本数を確認できます。" },
+  { href: "/articles/snow-dump-shovel-selection", title: "スノーダンプと雪かきスコップの選び方", note: "除雪用具12点の幅と重さを比べられます。" },
   { href: "/articles/deicer-parking-howto", title: "凍結防止剤の駐車場での使い方", note: "塩化カルシウムなど種類ごとの使い分けを別の記事でまとめています。" },
   { href: "/articles/welding-spark-protection-sheet-selection", title: "溶接・グラインダーの火花養生方法", note: "溶接・溶断の火の粉対策を別の記事でまとめています。" },
   { href: "/articles/kigyo-bousai-bichiku-gimu", title: "企業の防災備蓄は義務？", note: "職場の備蓄の考え方を別の記事でまとめています。" },

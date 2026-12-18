@@ -7,6 +7,8 @@
 "use client";
 
 import Image from "next/image";
+import { pitaringGuide } from "@/lib/pitaring";
+import { PitaringLinks } from "@/components/article/pitaring-links";
 import { deskGuide } from "@/lib/trusco-desk-case";
 import { DeskShops } from "@/components/article/desk-shops";
 import { WinterBar } from "@/components/article/winter/controls";
@@ -68,6 +70,7 @@ const SHOPS: ShopLink[] = [
 
 export function StickyShopBar() {
   const pathname = usePathname();
+  if (pathname === pitaringGuide.path) return <PitaringLinks placement="sticky" />;
   if (pathname === deskGuide.path) return <DeskShops placement="sticky" />;
   if (pathname === winterGuides.poles.path) return <WinterBar topic="poles" />;
   if (pathname === winterGuides.tools.path) return <WinterBar topic="tools" />;

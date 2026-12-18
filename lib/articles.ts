@@ -1,6 +1,7 @@
 import { SAFETY_GUIDES } from "@/lib/safety-guides";
 import { EC_GUIDES, EC_GUIDE_DATE } from "@/lib/ec-guides";
 
+import { deskGuide } from "@/lib/trusco-desk-case";
 import { winterGuides } from "@/lib/winter-guides";
 import { spatterGuide } from "@/lib/spatter-guide";
 import { heatGuide } from "@/lib/construction-heatstroke";
@@ -20,6 +21,7 @@ export type Article = {
 };
 
 export const ARTICLES: Article[] = [
+  { ...deskGuide, category: "compare", categoryLabel: "商品比較ガイド", readTime: "約6分", available: true },
   ...Object.values(winterGuides),
   {
     ...spatterGuide,

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArticleLayout,
@@ -477,6 +478,7 @@ export default function WorkbenchToolOrganizationPage() {
           <Lead>
             浅型・深型の引き出し構成のものは、作業台まわりの小物工具・部品整理に使いやすく、棚上や作業台横にも置けます。
           </Lead>
+          <p className="my-5"><Link className="font-bold text-emerald-800 underline underline-offset-4" href="/articles/trusco-desktop-tool-case-comparison">作業台に置ける幅と高さから、トラスコの卓上ツールケースを絞り込む →</Link></p>
           <H3>パーツケースを選ぶときのポイント</H3>
           <ArticleTable
             head={["チェック項目", "見るポイント"]}

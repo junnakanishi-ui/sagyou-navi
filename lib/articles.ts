@@ -1,6 +1,7 @@
 import { SAFETY_GUIDES } from "@/lib/safety-guides";
 import { EC_GUIDES, EC_GUIDE_DATE } from "@/lib/ec-guides";
 
+import { winterGuides } from "@/lib/winter-guides";
 import { spatterGuide } from "@/lib/spatter-guide";
 import { heatGuide } from "@/lib/construction-heatstroke";
 
@@ -19,6 +20,7 @@ export type Article = {
 };
 
 export const ARTICLES: Article[] = [
+  ...Object.values(winterGuides),
   {
     ...spatterGuide,
     category: "compare",

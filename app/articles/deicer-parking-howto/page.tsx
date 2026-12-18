@@ -379,6 +379,10 @@ export default function DeicerParkingArticle() {
 
         {/* まとめ */}
         <SectionH2 id="related">関連記事</SectionH2>
+        <div className="mt-5 grid gap-4 font-bold underline underline-offset-4">
+          <Link href="/articles/snow-dump-shovel-selection">凍結防止剤を撒く前に。駐車場のスノーダンプと雪スコを選ぶ</Link>
+          <Link href="/articles/snow-pole-parking-lot">縁石が雪に隠れる前に。スノーポールの長さ・間隔と必要本数を確認する</Link>
+        </div>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-900 sm:text-base">
           <li>
             <Link

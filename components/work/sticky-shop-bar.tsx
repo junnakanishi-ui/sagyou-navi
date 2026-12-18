@@ -7,6 +7,8 @@
 "use client";
 
 import Image from "next/image";
+import { WinterBar } from "@/components/article/winter/controls";
+import { winterGuides } from "@/lib/winter-guides";
 import { spatterGuide } from "@/lib/spatter-guide";
 import { SpatterShops } from "@/components/article/spatter-shops";
 import { heatGuide } from "@/lib/construction-heatstroke";
@@ -64,6 +66,8 @@ const SHOPS: ShopLink[] = [
 
 export function StickyShopBar() {
   const pathname = usePathname();
+  if (pathname === winterGuides.poles.path) return <WinterBar topic="poles" />;
+  if (pathname === winterGuides.tools.path) return <WinterBar topic="tools" />;
   if (pathname === spatterGuide.path) {
     return <SpatterShops placement="sticky" />;
   }

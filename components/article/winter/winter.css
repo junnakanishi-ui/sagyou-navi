@@ -1,0 +1,87 @@
+.winter-guide { color: #142f42; }
+.winter-guide :is(h1,h2,h3) { text-wrap: balance; }
+.winter-guide :is(h3,li)[id] { scroll-margin-top: 96px; }
+.winter-hero { display:grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items:center; padding: clamp(18px, 3vw, 36px); background:#eaf4f9; border-radius:20px; }
+.winter-kicker { color:#106087; font-weight:700; font-size:14px; }
+.winter-hero h1 { font-size:clamp(30px, 3.1vw, 42px); line-height:1.45; font-weight:900; margin:14px 0 20px; }
+.winter-hero h1 b { display:inline-block; font-weight:inherit; letter-spacing:-.035em; }
+.winter-hero h1 span { display:block; margin-top:8px; font-size:.65em; }
+.winter-hero p, .winter-feature p { font-size:17px; line-height:1.9; }
+.winter-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.winter-menu a { display:flex; flex-direction:column; text-align:center; background:white; border:1px solid #c8dce6; border-radius:12px; padding:10px 4px; gap:6px; color:#0b526d; font-weight:700; font-size:15px; }
+.winter-menu img { height:clamp(108px,11vw,146px); width:100%; object-fit:contain; }
+.winter-menu a:hover, .winter-shelf li:hover { box-shadow:0 4px 14px #12334415; border-color:#2880a7; }
+.winter-stores { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:24px 0 0; }
+.winter-button { display:flex; justify-content:center; align-items:center; font-size:15px; font-weight:700; min-height:46px; padding:8px; border-radius:8px; text-align:center; }
+.winter-stores .winter-button { flex:1 1 222px; max-width:520px; }
+.winter-select { color:white; background:#04654c; }
+.winter-yahoo { color:white; background:#b40032; }
+.winter-rakuten { color:#9c1220; background:#fff6f4; border:1px solid #ba2030; }
+.winter-button:hover { filter:brightness(.91); }
+.winter-guide .rental-section { margin-top:56px; }
+.winter-guide .rental-section > h2 { padding-bottom:14px; border-bottom:3px solid #d6e8ef; }
+.winter-guide .rental-note { font-size:14px; }
+.winter-shelf { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:24px 0; }
+.winter-shelf li { display:flex; flex-direction:column; border:1px solid #d1dee4; border-radius:14px; overflow:hidden; background:white; }
+.winter-shelf a:focus-visible { outline:3px solid #db8c00; outline-offset:-3px; }
+.winter-detail { flex:1; }
+.winter-detail:hover h3 { text-decoration:underline; }
+.winter-photo { position:relative; aspect-ratio:1.16; border-bottom:1px solid #edf1f4; }
+.winter-photo img { object-fit:contain; padding:28px 8px 5px; }
+.winter-photo span { position:absolute; left:0; top:0; border-bottom-right-radius:10px; background:#113c57; color:white; font-size:14px; font-weight:bold; padding:4px 12px; }
+.winter-info { padding:16px; }
+.winter-info strong { font-size:clamp(16px,1.5vw,20px); color:#076283; }
+.winter-info h3 { font-size:17px; font-weight:750; line-height:1.5; margin:5px 0; }
+.winter-info div { font-size:13px; color:#526472; overflow-wrap:anywhere; }
+.winter-info p { font-size:15px; line-height:1.7; margin-top:10px; }
+.winter-buy { display:grid; gap:8px; padding:0 14px 14px; }
+.winter-feature { margin-top:44px; }
+.winter-feature h2 { font-size:clamp(22px,2vw,28px); font-weight:800; margin-bottom:10px; }
+.winter-feature a { display:block; margin-top:20px; border-radius:14px; overflow:hidden; background:#10334d; text-align:center; }
+.winter-feature img { width:100%; height:auto; }
+.winter-feature span { display:inline-block; background:#ffcf32; border-radius:9px; color:#102f47; font-weight:800; padding:14px 20px; margin:16px 0; }
+.winter-feature a:hover span { background:#ffe682; }
+.winter-widget { padding:24px; margin:24px 0; background:#eff6fa; border-radius:14px; }
+.winter-widget label { font-weight:bold; }
+.winter-widget :is(input,select) { background:white; padding:10px; min-height:46px; border:1px solid #7c9baa; border-radius:8px; font-size:16px; color:#082f47; }
+.winter-widget input { max-width:6em; text-align:center; }
+.winter-widget select { display:block; margin-top:6px; width:100%; }
+.winter-pair, .winter-widget output { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.winter-pair a { font-weight:700; color:#075979; text-align:center; text-decoration:underline; padding:10px 0; }
+.winter-widget table { width:100%; text-align:center; background:white; margin:16px 0 6px; font-variant-numeric:tabular-nums; }
+.winter-widget :is(th,td) { padding:9px 4px; border-bottom:1px solid #d6e8ef; }
+.winter-widget thead { background:#123f5a; color:white; }
+.winter-widget output { margin-top:16px; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:center; }
+.winter-widget output span { padding:14px 0; background:white; border-radius:8px; }
+.winter-widget strong { display:block; font-size:24px; color:#075979; }
+@media (max-width:899px) {
+  .winter-hero { grid-template-columns:minmax(0,1fr); gap:20px; }
+  .winter-shelf { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 10px; }
+  .winter-menu img { height:96px; }
+}
+@media (max-width:560px) {
+  .winter-guide .rental-section { margin-top:42px; }
+  .winter-menu { gap:8px; }
+  .winter-menu a, .winter-widget { font-size:14px; }
+  .winter-menu img { height:78px; }
+  .winter-hero h1 { font-size:clamp(24px,7.7vw,32px); }
+  .winter-hero p { font-size:16px; }
+  .winter-shelf { margin-inline:-6px; }
+  .winter-photo { aspect-ratio:1; }
+  .winter-photo span { font-size:12px; padding:3px 8px; }
+  .winter-info, .winter-widget { padding:10px; }
+  .winter-info strong { font-size:15px; }
+  .winter-info h3 { font-size:15px; }
+  .winter-info p { font-size:14px; }
+  .winter-info div { font-size:12px; }
+  .winter-buy { gap:6px; padding:0 7px 10px; }
+  .winter-buy .winter-button { font-size:13px; padding-inline:2px; }
+  .winter-widget output { gap:5px; }
+  .winter-widget input { max-width:5em; }
+  .winter-widget :is(th,td) { padding-inline:1px; font-size:13px; }
+  .winter-feature span { font-size:14px; }
+}
+
+.winter-info h3 span { display:inline-block; white-space:pre-wrap; max-width:100%; }
+.winter-widget > label { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.winter-shelf a, .winter-widget a { scroll-margin-block:100px; }

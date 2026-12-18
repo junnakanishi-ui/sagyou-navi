@@ -145,9 +145,9 @@ export default function Page() {
         </section>
 
         <section className="rental-section" id="compare">
-          <h2>ピタリングとピタリングライン、エイトの違い</h2>
+          <h2>ピタリングとライン・エイト・ジョイントの違い</h2>
           <p>発注時に見落としやすいのが「3 m」の意味です。オレンジのピタリングは9輪を組んだときの幅、反射する白い帯が付いたピタリングラインは5個で示せる線の長さです。資材表に「3 m」とあっても、同じ商品としては扱えません。</p>
-          <div className="ring-pair" data-pitaring-links="">
+          <div className="ring-cards ring-pair" data-pitaring-links="">
             <SafetyGuideLink article={guide.slug} destination={product.url} placement="compare-1118030301">
               <Image src={guide.thumbnail} alt="橙色のリングが千鳥状に並ぶピタリング" width={500} height={308} />
               <strong>ピタリング</strong>
@@ -155,15 +155,30 @@ export default function Page() {
               <p>9輪で幅3 m。音と振動による注意喚起が目的です。</p>
               <b>9輪入りの価格を見る ↗</b>
             </SafetyGuideLink>
-            <SafetyGuideLink article={guide.slug} destination={road.url + "#code-1118-0303-04"} placement="compare-1118030304">
+            <SafetyGuideLink article={guide.slug} destination="https://www.gc-select.com/products/1118030304" placement="compare-1118030304">
               <Image src={"/images/articles/" + guide.slug + "/1118-0303-04.jpg"} alt="ピタリングラインの1個分。黒い輪の中央に白い反射帯がある" width={500} height={500} />
               <strong>ピタリングライン</strong>
               <small>1118-0303-04</small>
               <p>写真は1個分。5個で幅150 mmの線を約3 m表示できます。</p>
-              <b>ラインの仕様と見積もり ↗</b>
+              <b>ラインの価格を見る ↗</b>
+            </SafetyGuideLink>
+            <SafetyGuideLink article={guide.slug} destination="https://www.gc-select.com/products/1118030303" placement="compare-1118030303">
+              <Image src={"/images/articles/" + guide.slug + "/1118-0303-03.jpg"} alt="ピタリング8の橙色の輪と青いジョイント" width={480} height={480} />
+              <strong>ピタリング8</strong>
+              <small>1118-0303-03</small>
+              <p>商品名は「8」ですが、通販の掲載品は10個連結。折り畳んで運べます。</p>
+              <b>10個連結の価格を見る ↗</b>
+            </SafetyGuideLink>
+            <SafetyGuideLink article={guide.slug} destination="https://www.gc-select.com/products/1118030302" placement="compare-1118030302">
+              <Image src={"/images/articles/" + guide.slug + "/1118-0303-02.jpg"} alt="ピタリングの輪をつなぐ黒いジョイント部品" width={480} height={480} />
+              <strong>ピタリングジョイント</strong>
+              <small>1118-0303-02</small>
+              <p>9輪タイプ用の連結部品が15個入っています。リング本体は別売りです。</p>
+              <b>部品の価格を見る ↗</b>
             </SafetyGuideLink>
           </div>
-          <p><SafetyGuideLink article={guide.slug} destination="https://www.gc-select.com/products/1118030304" placement="line-notes-1118030304">ピタリングラインの商品説明</SafetyGuideLink>では、5個から連結数を増減したり、2列につないだりする使い方を禁止しています。長さを調整したい場合は、必要な表示の範囲を伝えて相談してください。</p>
+          <p>上の写真から各商品の通販ページを開けます。<SafetyGuideLink article={guide.slug} destination={road.url + "#code-1118-0303-04"} placement="quote-1118030304">ピタリングラインの見積もり</SafetyGuideLink>は、グリーンクロスの路面資材一覧から依頼できます。</p>
+          <p>ピタリングラインの商品説明では、5個から連結数を増減したり、2列につないだりする使い方を禁止しています。長さを調整したい場合は、必要な表示の範囲を伝えて相談してください。</p>
           <h3>毎日撤去して車に積むなら、収納方法も確認</h3>
           <p><SafetyGuideLink article={guide.slug} destination={road.url + "#code-pitaring-eight"} placement="compare-eight">ピタリング・エイト</SafetyGuideLink>は、ジョイントを外さずに8の字に折り畳めるタイプです。夜間だけ規制し、朝には撤去と積み込みを繰り返す現場なら、積載スペースに収まるか、収納したときの寸法も確認しておくと安心です。</p>
           <SafetyGuideLink article={guide.slug} destination={list.url} placement="compare-list" className="rental-button rental-button-dark">通販でピタリングの一覧を見る ↗</SafetyGuideLink>

@@ -7,6 +7,8 @@
 "use client";
 
 import Image from "next/image";
+import { aedGuide } from "@/lib/aed";
+import { AedLinks } from "@/components/article/aed-links";
 import { intercomGuide } from "@/lib/intercom";
 import { IntercomLinks } from "@/components/article/intercom-links";
 import { pitaringGuide } from "@/lib/pitaring";
@@ -72,6 +74,7 @@ const SHOPS: ShopLink[] = [
 
 export function StickyShopBar() {
   const pathname = usePathname();
+  if (pathname === aedGuide.path) return <AedLinks placement="sticky" />;
   if (pathname === intercomGuide.path) return <IntercomLinks placement="sticky" />;
   if (pathname === pitaringGuide.path) return <PitaringLinks placement="sticky" />;
   if (pathname === deskGuide.path) return <DeskShops placement="sticky" />;

@@ -40,6 +40,7 @@ export default function Page() {
       { title: "着工時に土のう袋やブルーシートを点検し、補充数を調べる", href: "/articles/flood-supply-inspection-checklist" },
       { title: "夏の着工前に、熱中症対策手順書と休憩所の用品を準備する", href: "/articles/construction-heatstroke-procedure" },
       { title: "料金やレンタル期間の比較を詳しく確認する", href: "/articles/safety-supplies-rental-guide" },
+      { title: "工期に合わせてAEDと安全保安用品をまとめて手配する", href: "/articles/construction-site-aed-rental" },
       { title: "搬入口や荷下ろし場で使うインカムとレンタル台数を決める", href: "/articles/construction-intercom-rental" },
       { title: "工事名入り看板の原稿・校正を準備する", href: "/articles/custom-construction-sign-order-guide" },
       { title: "現場の安全通路に使う用品を確認する", href: "/articles/safety-walkway-setup" },

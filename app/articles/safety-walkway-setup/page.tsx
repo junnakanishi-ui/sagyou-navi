@@ -569,6 +569,7 @@ export default function Page() {
         <H3>単管・角部・設備周りには安全カバー・安心クッション</H3>
         <p className={cls.body}>単管や角部、設備周りの保護には、単管用安全カバーや安心クッションが役立ちます。</p>
         <H3>誘導・合図が必要な場所には合図灯・トランシーバー</H3>
+        <p className={cls.body}>出入口と荷下ろし場の間で声を掛け合う場合は、<Link className="underline" href="/articles/construction-intercom-rental">工事現場のインカムで同時通話できる人数と通信範囲の確認方法</Link>も参考にしてください。</p>
         <p className={cls.body}>誘導や合図が必要な場所では、電子警笛付LED合図灯やトランシーバーもあわせて検討できます。</p>
 
         <ProductGrid items={SAFETY_ITEMS} />

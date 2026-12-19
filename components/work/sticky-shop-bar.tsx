@@ -7,6 +7,8 @@
 "use client";
 
 import Image from "next/image";
+import { intercomGuide } from "@/lib/intercom";
+import { IntercomLinks } from "@/components/article/intercom-links";
 import { pitaringGuide } from "@/lib/pitaring";
 import { PitaringLinks } from "@/components/article/pitaring-links";
 import { deskGuide } from "@/lib/trusco-desk-case";
@@ -70,6 +72,7 @@ const SHOPS: ShopLink[] = [
 
 export function StickyShopBar() {
   const pathname = usePathname();
+  if (pathname === intercomGuide.path) return <IntercomLinks placement="sticky" />;
   if (pathname === pitaringGuide.path) return <PitaringLinks placement="sticky" />;
   if (pathname === deskGuide.path) return <DeskShops placement="sticky" />;
   if (pathname === winterGuides.poles.path) return <WinterBar topic="poles" />;

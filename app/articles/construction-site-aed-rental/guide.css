@@ -1,0 +1,90 @@
+.aed-guide { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.aed-guide :is(h1,h2,h3,summary) { text-wrap: balance; line-break: strict; }
+.aed-guide :is(a,button,input,select,textarea,summary) { scroll-margin-block: 100px; }
+.aed-hero { display:grid; grid-template-columns: 1.42fr 1fr; align-items:center; gap:32px; padding:clamp(22px,3.4vw,46px); background:#eff6f1; border-radius:24px; }
+.aed-hero h1 { font-size:clamp(29px,3.35vw,46px); font-weight:900; letter-spacing:-.04em; line-height:1.45; margin:16px 0 20px; }
+.aed-hero h1 span { display:block; margin-top:6px; font-size:.63em; color:#165b48; letter-spacing:0; }
+.aed-hero p:not(.rental-eyebrow) { line-height:1.9; font-size:17px; margin-bottom:24px; }
+.aed-shortcuts { display:flex; flex-wrap:wrap; gap:10px 20px; margin-top:20px; font-size:15px; color:#14543e; font-weight:bold; text-decoration:underline; }
+.aed-feature { background:white; border-radius:16px; text-align:center; overflow:hidden; }
+.aed-feature img { width:100%; height:clamp(240px,25vw,334px); object-fit:contain; }
+.aed-feature span { display:block; background:#143d32; padding:14px 6px; color:white; font-size:15px; font-weight:700; }
+.aed-spec, .aed-sheet { padding:28px; border-radius:16px; border:1px solid #cedfd8; display:flex; align-items:center; gap:28px; justify-content:space-between; margin-block:28px; background:#f3f7f3; }
+.aed-spec a, .aed-sheet a { flex-shrink:0; }
+.aed-spec h3, .aed-sheet h3, .aed-builder h3 { font-weight:800; font-size:22px; margin-bottom:8px; }
+.aed-spec p, .aed-sheet p, .aed-guide .rental-compare p { line-height:1.9; }
+.aed-spec .rental-eyebrow, .aed-sheet .rental-eyebrow { margin-bottom:6px; }
+.aed-checklist, .aed-scenes { font-size:17px; line-height:1.9; }
+.aed-checklist li, .aed-scenes > div { display:grid; grid-template-columns:11em 1fr; gap:16px; border-top:1px solid #dce7df; padding:17px 4px; }
+.aed-checklist strong, .aed-scenes dt { color:#185b48; font-weight:700; }
+.aed-pack, .aed-signs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin:26px 0 36px; }
+.aed-pack a, .aed-signs li { display:flex; flex-direction:column; padding:17px; height:100%; border:1px solid #d7e3dc; border-radius:16px; }
+.aed-feature:hover, .aed-pack a:hover, .aed-signs li:hover { box-shadow:0 0 0 2px #1e7256; }
+.aed-pack img, .aed-signs img { width:100%; height:auto; aspect-ratio:1.25; object-fit:contain; border-radius:8px; margin-bottom:14px; }
+.aed-signs img { aspect-ratio:1; }
+.aed-pack small { align-self:flex-start; padding:4px 8px; color:#155b46; background:#eff6f1; font-weight:bold; border-radius:5px; margin-bottom:8px; }
+.aed-pack strong, .aed-signs strong { line-height:1.6; font-weight:bold; font-size:18px; display:block; }
+.aed-pack p, .aed-signs p { margin:10px 0 16px; font-size:15px; line-height:1.8; }
+.aed-signs small { margin:4px 0 12px; color:#466053; font-size:13px; }
+.aed-signs b { font-size:15px; }
+.aed-pack b, .aed-price { margin-top:auto; padding-top:14px; border-top:1px solid #dae7df; font-size:14px; font-weight:bold; color:#13553d; }
+.aed-price { background:#eaf5ed; padding:14px 4px; border:none; text-align:center; border-radius:8px; }
+.aed-price:hover { background:#d6ebdc; }
+.aed-builder { padding:clamp(18px,3vw,34px); background:#f1f6f3; border:1px solid #d6e4db; border-radius:20px; line-height:1.8; }
+.aed-builder fieldset { min-width:0; margin:20px 0; }
+.aed-builder label, .aed-builder legend { font-size:16px; font-weight:bold; min-width:0; }
+.aed-fields, .aed-builder fieldset div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.aed-builder :is(select,textarea,input:not([type=checkbox])) { display:block; width:100%; border-radius:8px; background:white; border:1px solid #92ae9e; min-height:48px; padding:9px 11px; margin-top:6px; font-weight:400; font-size:16px; }
+.aed-builder :is(input,textarea)::placeholder { color:#62726b; }
+.aed-builder fieldset div { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:10px; gap:10px; }
+.aed-builder fieldset label { cursor:pointer; display:flex; align-items:center; gap:8px; padding:11px; border:1px solid #bed0c5; background:white; border-radius:8px; font-size:15px; }
+.aed-builder fieldset label:has(:checked) { border-color:#15714e; background:#daf0e3; }
+.aed-builder input[type=checkbox] { width:18px; height:18px; flex-shrink:0; accent-color:#146648; }
+.aed-builder h3 { margin-top:22px; }
+.aed-message { white-space:pre-line; overflow-wrap:anywhere; background:white; padding:16px; border-left:4px solid #226247; }
+.aed-actions { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0; }
+.aed-builder small { display:block; line-height:1.8; color:#42594c; font-size:14px; }
+.aed-builder p[role=status]:not(:empty) { font-weight:bold; margin-bottom:10px; }
+.aed-route { margin:30px 0; background:#f5f7f4; border-radius:16px; padding:26px; }
+.aed-route figcaption { font-weight:bold; font-size:19px; margin-bottom:18px; }
+.aed-route div { display:grid; grid-template-columns:auto 1fr auto 1fr auto 1fr; align-items:center; gap:12px; margin-top:10px; text-align:center; color:#134e36; font-weight:bold; }
+.aed-route span { background:#dcf0e2; border-radius:8px; padding:16px 8px; }
+.aed-route i { font-style:normal; font-size:21px; }
+.aed-route div+div { color:#882d17; }
+.aed-route div+div span { background:#ffe9de; }
+.aed-route p { margin-top:18px; line-height:1.8; }
+.aed-guide .rental-note a { text-decoration:underline; color:#056343; }
+@media (max-width: 1000px) {
+  .aed-builder fieldset div { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 859px) {
+  .aed-hero { grid-template-columns:minmax(0,1fr); gap:22px; }
+  .aed-feature { width:100%; max-width:420px; margin:auto; }
+  .aed-spec, .aed-sheet { flex-direction:column; align-items:flex-start; padding:20px; gap:18px; }
+  .aed-pack, .aed-signs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+}
+@media (max-width: 639px) {
+  .aed-hero { padding:16px; gap:18px; }
+  .aed-hero h1 { font-size:clamp(22px,6.6vw,34px); }
+  .aed-hero h1 span { font-size:.72em; }
+  .aed-hero p:not(.rental-eyebrow) { font-size:16px; margin-bottom:16px; line-height:1.8; }
+  .aed-shortcuts { margin-top:16px; font-size:13px; gap:10px; }
+  .aed-feature img { height:190px; }
+  .aed-feature span { padding:12px 3px; font-size:13px; }
+  .aed-guide .rental-button { width:100%; font-size:14px; padding-inline:8px; }
+  .aed-builder fieldset div, .aed-fields, .aed-checklist li, .aed-scenes > div { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .aed-fields { gap:14px; }
+  .aed-pack a, .aed-signs li { padding:10px; }
+  .aed-pack strong, .aed-signs strong { font-size:16px; }
+  .aed-signs b, .aed-pack p, .aed-signs p { font-size:14px; }
+  .aed-signs small, .aed-pack b, .aed-price { font-size:12px; }
+  .aed-route { padding:16px; }
+  .aed-route div { grid-template-columns:2.1em 1fr auto 1.3fr auto 1.3fr; font-size:13px; gap:3px; }
+  .aed-route i { font-size:15px; }
+  .aed-route span { display:grid; align-items:center; padding:10px 4px; min-height:80px; text-wrap:balance; }
+}
+
+@media (max-width: 359px) {
+  .aed-guide .rental-button { font-size:13px; padding-inline:4px; text-align:center; text-wrap:balance; }
+  .aed-shortcuts { font-size:12px; gap:6px; }
+}

@@ -342,6 +342,7 @@ export default function SummerFestivalTentArticle() {
           風の流れをつくり、ミストの気化熱で体感温度を下げます。待機列・休憩所・屋台裏など、人が集まる場所に配置しましょう。屋外で電源が取りづらい場合はエア駆動式や充電式も選択肢です。
         </HeatSection>
 
+        <p className="my-5 leading-loose">来場者とスタッフの休憩場所を分けて借りるなら、<Link className="font-bold text-emerald-800 underline" href="/articles/worksite-shade-tent-rental#event">日よけテントのレンタル料金例と張数の計算方法</Link>を参考にしてください。</p>
         <p className="my-5 leading-loose">夏祭りの開催日だけ借りる場合は、<Link className="font-bold text-emerald-800 underline" href="/articles/mist-fan-rental">ミストファンのレンタル料金例と給水量の計算</Link>で、開場前の準備と途中の水の補給を計画できます。</p>
         <HeatSection id="cooler" title="② 本部・救護所をしっかり冷やす｜スポットクーラー・電源" items={byCat("C")} cta={CTA.cooler}>
           涼しい空間が必要な運営本部や救護所には、スポットクーラーや保冷ボックスが有効。屋外で電源がない会場では、ポータブル電源とセットで用意すると安心です。

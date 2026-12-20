@@ -238,6 +238,7 @@ export default function Page() {
           <h2>現場での測定と暑さ対策を詳しく知る</h2>
           <Link href="/articles/black-globe-wbgt-meter-selection-guide">黒球式WBGT計の仕組みと温度計との違い →</Link>
           <Link href="/articles/wbgt-work-rest-time-guideline">作業の負荷に応じた休憩と作業時間の考え方 →</Link>
+          <Link href="/articles/worksite-shade-tent-rental">休憩所の日よけテントのレンタル料金例と必要数の試算 →</Link>
           <Link href="/articles/mist-fan-rental">屋外の休憩所に置くミストファンの台数と給水量 →</Link>
           <Link href="/articles/construction-spot-cooler-rental">スポットクーラーのレンタル料金と仮設電源の確認 →</Link>
         </nav>

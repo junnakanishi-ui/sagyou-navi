@@ -1,0 +1,151 @@
+.shade-guide {
+  --ink: #103f37;
+  --deep: #105e50;
+  --light: #eef6f2;
+  --edge: #cbded6;
+  padding-bottom: 96px;
+  color: #142f2a;
+  overflow-wrap: anywhere;
+}
+.shade-guide :is(h1,h2,h3) { color: var(--ink); text-wrap: balance; word-break: auto-phrase; }
+.shade-guide :is(a,button,input,select,textarea,summary) { scroll-margin-block: 100px; }
+.shade-guide .rental-breadcrumb { display: block; line-height: 1.8; }
+.shade-guide .rental-toc { margin-top: 30px; }
+.shade-guide .rental-button { text-align: center; background: #ffda56; color: #103731; }
+.shade-guide .rental-button:hover { background: #ffc62c; }
+.shade-guide .rental-button-dark { background: var(--deep); color: white; }
+.shade-guide .rental-button-dark:hover { background: var(--ink); }
+.shade-hero, .shade-layout, .shade-event, .shade-price, .shade-calculator {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(20px,3vw,40px);
+  padding: clamp(20px,2.5vw,36px);
+  background: var(--light);
+  border-radius: 18px;
+  margin-block: 28px;
+  align-items: center;
+}
+.shade-hero { margin: 0; padding: 0; gap: 0; align-items: stretch; grid-template-columns: 1.03fr 1fr; overflow: hidden; }
+.shade-hero > div { padding: clamp(28px,3.2vw,42px); }
+.shade-hero h1 { font-weight: 900; letter-spacing: -.03em; font-size: clamp(31px,3.4vw,41px); line-height: 1.38; margin-block: 16px 20px; }
+.shade-hero h1, .shade-items h3 { word-break: keep-all; text-wrap: wrap; }
+.shade-hero h1 span { font-size: .54em; letter-spacing: 0; display: block; line-height: 1.5; margin-top: 14px; color: var(--deep); }
+.shade-hero p:not(.rental-eyebrow) { font-size: 17px; line-height: 1.9; margin-bottom: 24px; }
+.shade-cover { position: relative; }
+.shade-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 26% center; }
+.shade-cover span { position: absolute; inset: auto 0 0; text-align: center; background: #0b433bf2; color: white; padding: 16px 10px; font-size: 15px; font-weight: bold; }
+.shade-cover:hover span { background: var(--deep); }
+.shade-shortcuts { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; font-weight: bold; margin-top: 16px; }
+.shade-shortcuts a, .shade-price a, .shade-guide .rental-note-box a, .shade-example { color: var(--deep); text-decoration: underline; text-underline-offset: 4px; }
+.shade-layout { grid-template-columns: minmax(0,.72fr) minmax(0,1fr); }
+.shade-layout svg { display: block; width: 100%; max-width: 420px; margin-inline: auto; }
+.shade-guide :is(.shade-layout, .shade-cases, .shade-price) span { color: var(--deep); font-size: 14px; font-weight: bold; }
+.shade-guide :is(.shade-layout, .shade-cases, .shade-event, .shade-price) h3 { font-size: clamp(20px,2vw,24px); font-weight: 700; line-height: 1.6; margin: 10px 0 14px; }
+.shade-guide :is(.shade-layout, .shade-cases, .shade-event, .shade-price) p { font-size: 17px; line-height: 1.95; }
+.shade-guide :is(.shade-layout, .shade-event) p + p { margin-top: 16px; }
+.shade-layout small, .shade-price small, .shade-calculator p { display: block; font-size: 14px; color: #405e53; line-height: 1.85; }
+.shade-layout small { margin-top: 16px; }
+.shade-cases { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-block: 26px; }
+.shade-cases > div { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--edge); border-top: 4px solid var(--deep); border-radius: 0 0 12px 12px; }
+.shade-cases p { margin-bottom: 16px; }
+.shade-cases b { font-size: 18px; color: var(--ink); margin-top: auto; padding: 14px; background: var(--light); border-radius: 8px; }
+.shade-event img { width: 100%; height: auto; border-radius: 12px; }
+.shade-event .rental-button { margin-top: 20px; }
+.shade-items { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-block: 28px; }
+.shade-items > div { display: flex; flex-direction: column; padding: 16px; border-radius: 14px; border: 1px solid var(--edge); }
+.shade-photo { display: block; overflow: hidden; }
+.shade-guide #tent .shade-items > div:first-child .shade-photo img { scale: 1.48; }
+.shade-photo img { width: 100%; height: auto; aspect-ratio: 1.18; object-fit: contain; }
+.shade-photo:hover img { transform: scale(1.035); }
+.shade-items h3 { font-size: 19px; font-weight: bold; line-height: 1.5; margin-block: 14px 4px; }
+.shade-items b { color: var(--deep); font-size: 14px; line-height: 1.6; }
+.shade-items p { font-size: 15px; line-height: 1.85; margin-block: 12px 18px; }
+.shade-items .rental-button { margin-top: auto; font-size: 14px; padding: 10px 3px; min-height: 48px; }
+.shade-price { background: #fbf6e9; row-gap: 20px; }
+.shade-price dl { display: grid; gap: 8px; }
+.shade-price dl > div { background: white; padding: 14px 16px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.shade-price dl > div:last-child { background: var(--ink); color: white; }
+.shade-price dt { font-size: 15px; }
+.shade-price dd { font-size: 22px; font-weight: bold; }
+.shade-price small { grid-column: 1/-1; }
+.shade-calculator { align-items: start; }
+.shade-calculator :is(legend,label) { display: block; font-size: 16px; font-weight: bold; line-height: 1.65; }
+.shade-calculator fieldset { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.shade-calculator fieldset label { display: flex; align-items: center; cursor: pointer; gap: 7px; font-weight: normal; min-height: 42px; }
+.shade-calculator :is(input[type=checkbox],input[type=radio]) { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--deep); }
+.shade-calculator :is(input:not([type]),select,textarea) {
+  width: 100%; background: #fff; border: 1px solid #7a9e90; border-radius: 7px;
+  padding: 10px 12px; font-size: 16px; line-height: 1.6; font-weight: 400; min-width: 0;
+  color: #173f38; display: block; margin: 4px 0 14px;
+}
+.shade-calculator :is(input,textarea)::placeholder { color: #53665e; }
+.shade-calculator textarea { resize: vertical; }
+.shade-calculator input[aria-invalid=true] { border: 2px solid #a2331c; }
+.shade-example { display: block; font-size: 14px; font-weight: bold; padding-block: 8px 18px; cursor: pointer; }
+.shade-people { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px; }
+.shade-people label:last-child { grid-column: 1/-1; }
+.shade-result { display: grid; gap: 6px; background: var(--ink); color: white; padding: 18px; border-radius: 10px; font-size: 16px; line-height: 1.75; }
+.shade-result b { font-size: 22px; color: #ffdf7d; }
+.shade-calculator p { margin: 10px 0; }
+.shade-feedback { min-height: 1.85em; }
+.shade-addons { margin-bottom: 14px; }
+.shade-calculator .rental-button { width: 100%; }
+.shade-calculator button:disabled { opacity: .6; cursor: not-allowed; }
+.shade-sheet { display: flex; gap: 24px; align-items: center; padding: 24px; background: var(--light); border-radius: 14px; border: 1px solid var(--edge); line-height: 1.85; }
+.shade-sheet:hover { border-color: var(--deep); }
+.shade-paper { width: 128px; height: 88px; flex-shrink: 0; border-radius: 4px; background: #fff; padding: 9px; box-shadow: 0 2px 6px #153b3726; transform: rotate(-4deg); }
+.shade-paper i { display: block; width: 100%; height: 100%; border-top: 7px solid var(--deep); background: repeating-linear-gradient(#cedcd8 0 1px,transparent 1px 9px),repeating-linear-gradient(90deg,#cedcd8 0 1px,transparent 1px 9px); }
+.shade-sheet b { display: block; font-size: 21px; line-height: 1.6; margin: 4px 0; }
+.shade-sheet small, .shade-sheet strong { font-weight: bold; color: var(--deep); }
+.shade-sheet strong { flex-shrink: 0; text-decoration: underline; margin-left: auto; }
+.shade-guide .rental-cta h2 { color: white; }
+.shade-guide .rental-sources li { margin-bottom: 6px; }
+@media (max-width:979px) {
+  .shade-hero { grid-template-columns: minmax(0,1fr); }
+  .shade-cover { aspect-ratio: 2.1; }
+  .shade-items { gap: 10px; }
+  .shade-items > div { padding: 12px; }
+  .shade-people, .shade-cases { grid-template-columns: minmax(0,1fr); }
+  .shade-cases > div { padding: 16px; }
+  .shade-cases b { padding: 10px 12px; }
+  .shade-sheet { gap: 16px; }
+}
+@media (max-width:799px) {
+  .shade-guide .rental-breadcrumb { font-size: 12px; }
+  .shade-hero > div { padding: 24px 18px; }
+  .shade-hero h1 { font-size: clamp(23px,6.9vw,36px); }
+  .shade-hero h1 span { font-size: clamp(16px,4.5vw,20px); }
+  .shade-hero p:not(.rental-eyebrow) { font-size: 16px; }
+  .shade-cover { aspect-ratio: 1.42; }
+  .shade-cover span { padding: 12px 4px; font-size: 13px; }
+  .shade-shortcuts { gap: 10px 16px; font-size: 13px; }
+  .shade-guide .rental-toc { padding: 18px 14px; }
+  .shade-guide .rental-toc a { gap: 8px; font-size: 14px; }
+  .shade-guide .rental-section > h2 { font-size: 24px; }
+  .shade-guide .rental-section > h3 { font-size: 20px; }
+  .shade-guide .rental-button { width: 100%; padding-inline: 10px; }
+  .shade-layout, .shade-event, .shade-price, .shade-calculator { grid-template-columns: minmax(0,1fr); padding: 18px; gap: 16px; }
+  .shade-guide :is(.shade-layout, .shade-event, .shade-cases, .shade-price) p { font-size: 16px; }
+  .shade-items { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .shade-items h3 { font-size: 16px; }
+  .shade-items b { font-size: 13px; }
+  .shade-items p { font-size: 14px; }
+  .shade-items .rental-button { font-size: 13px; padding-inline: 2px; }
+  .shade-price dl > div { padding: 12px; }
+  .shade-price dt { font-size: 14px; }
+  .shade-price dd { font-size: 19px; }
+  .shade-sheet { display: block; padding: 18px; font-size: 15px; }
+  .shade-paper { display: none; }
+  .shade-sheet strong { display: block; margin-top: 12px; }
+}
+@media (max-width:380px) {
+  .shade-hero > div { padding: 20px 12px; }
+  .shade-hero .rental-button { font-size: 14px; padding-inline: 4px; }
+  .shade-hero .rental-eyebrow { letter-spacing: .03em; }
+  .shade-cover span { font-size: 12px; }
+  .shade-shortcuts { font-size: 12px; gap: 10px; }
+  .shade-guide .rental-section > h2 { font-size: 22px; }
+  .shade-items > div { padding: 10px 8px; }
+  .shade-items .rental-button { font-size: 12px; }
+  .shade-layout, .shade-event, .shade-calculator, .shade-price { padding: 14px; }
+}

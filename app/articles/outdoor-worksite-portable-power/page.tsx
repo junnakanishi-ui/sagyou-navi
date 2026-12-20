@@ -539,6 +539,7 @@ export default function Page() {
         <p className={cls.body}>
           工場扇の消費電力・起動電力・使いたい時間を確認します。複数台なら合計消費電力を見て、定格出力に余裕があるか確認しましょう。
         </p>
+        <p className={cls.body}>複数の場所で使う場合は、<Link className="font-bold text-emerald-800 underline" href="/articles/industrial-fan-rental#quote">工場扇の台数と消費電力を集計するツール</Link>で、送風に使う電力量の目安を計算できます。</p>
         <H3>冷温庫は保冷用途と電源用途を分けて考える</H3>
         <p className={cls.body}>
           冷温庫は飲料などを冷やす機器で、他機器へ給電する電源ではありません。屋外で使う場合はその電源としてポータブル電源を検討します。

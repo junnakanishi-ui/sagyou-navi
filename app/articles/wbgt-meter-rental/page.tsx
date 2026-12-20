@@ -236,6 +236,7 @@ export default function Page() {
         </aside>
         <nav className="rental-related" aria-label="暑さ指数と現場の熱中症対策の関連記事">
           <h2>現場での測定と暑さ対策を詳しく知る</h2>
+          <Link href="/articles/industrial-fan-rental">作業場所と休憩所で使う工場扇のレンタルと電力の試算 →</Link>
           <Link href="/articles/black-globe-wbgt-meter-selection-guide">黒球式WBGT計の仕組みと温度計との違い →</Link>
           <Link href="/articles/wbgt-work-rest-time-guideline">作業の負荷に応じた休憩と作業時間の考え方 →</Link>
           <Link href="/articles/worksite-shade-tent-rental">休憩所の日よけテントのレンタル料金例と必要数の試算 →</Link>

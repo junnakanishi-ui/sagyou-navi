@@ -343,6 +343,7 @@ export default function SummerFestivalTentArticle() {
         </HeatSection>
 
         <p className="my-5 leading-loose">来場者とスタッフの休憩場所を分けて借りるなら、<Link className="font-bold text-emerald-800 underline" href="/articles/worksite-shade-tent-rental#event">日よけテントのレンタル料金例と張数の計算方法</Link>を参考にしてください。</p>
+        <p className="my-5 leading-loose">受付や待機列で水を使わずに風を送りたい場合は、<Link className="font-bold text-emerald-800 underline" href="/articles/industrial-fan-rental#outdoor">屋外イベントで大型扇風機をレンタルする前の確認事項</Link>もご覧ください。</p>
         <p className="my-5 leading-loose">夏祭りの開催日だけ借りる場合は、<Link className="font-bold text-emerald-800 underline" href="/articles/mist-fan-rental">ミストファンのレンタル料金例と給水量の計算</Link>で、開場前の準備と途中の水の補給を計画できます。</p>
         <HeatSection id="cooler" title="② 本部・救護所をしっかり冷やす｜スポットクーラー・電源" items={byCat("C")} cta={CTA.cooler}>
           涼しい空間が必要な運営本部や救護所には、スポットクーラーや保冷ボックスが有効。屋外で電源がない会場では、ポータブル電源とセットで用意すると安心です。

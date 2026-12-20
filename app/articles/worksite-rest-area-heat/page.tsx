@@ -450,6 +450,7 @@ export default function Page() {
           大型のDCモーター工場扇は、広い休憩所や倉庫、ヤードの送風に向いています。
         </p>
         <H3>工場扇は換気・風向き・転倒防止・電源容量も確認する</H3>
+        <p className={cls.body}>テントの下で借りた扇風機を使う場合は、<Link className="font-bold text-emerald-800 underline" href="/articles/industrial-fan-rental#outdoor">工場扇のレンタルと屋外使用の確認事項</Link>を参考に、雨の吹き込みや配線の条件を貸出元に伝えましょう。</p>
         <p className={cls.body}>
           設置時は、換気、風向き、転倒防止、電源容量、雨風の影響も確認してください。メーカーの注意事項や社内ルールに沿って使用しましょう。
         </p>

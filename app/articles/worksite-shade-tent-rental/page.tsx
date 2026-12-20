@@ -261,6 +261,7 @@ export default function Page() {
         </aside>
         <nav className="rental-related" aria-label="休憩所とイベントの関連記事">
           <h2>工事現場と屋外イベントの暑さ対策を詳しく知る</h2>
+          <Link href="/articles/industrial-fan-rental">休憩テントで大型扇風機を借りるときの屋外使用条件と料金例 →</Link>
           <Link href="/articles/worksite-rest-area-heat">現場の休憩所にそろえる保冷用品と送風機 →</Link>
           <Link href="/articles/summer-festival-heat-tent">夏祭りの受付・屋台・救護所で使うテントの選び方 →</Link>
           <Link href="/articles/construction-heatstroke-procedure">建設業の熱中症対策手順書と現場の連絡体制 →</Link>

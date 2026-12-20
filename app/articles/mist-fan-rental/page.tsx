@@ -280,6 +280,7 @@ export default function Page() {
         </aside>
         <nav className="rental-related" aria-label="工事現場・イベントの関連記事">
           <h2>設置場所や休憩所を計画するときに</h2>
+          <Link href="/articles/industrial-fan-rental">水を使わずに風を送る工場扇のレンタルと置き場所 →</Link>
           <Link href="/articles/worksite-rest-area-heat">工事現場の休憩所にそろえる日よけ・冷却用品 →</Link>
           <Link href="/articles/summer-festival-heat-tent">夏祭りの受付や救護所に合うテントの選び方 →</Link>
           <Link href="/articles/event-queue-guidance-equipment">イベント会場の待機列の作り方と案内表示 →</Link>

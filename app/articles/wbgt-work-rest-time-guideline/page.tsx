@@ -912,6 +912,7 @@ export default function Page() {
           「大丈夫」という本人の申告だけで作業を継続させず、体調不良者は一人にせず、必要に応じて医療機関へ搬送してください。
         </MedicalAlert>
 
+        <p className="my-5 leading-loose">測定値と実際に取った休憩・作業変更を一緒に残すには、<Link className="font-bold text-emerald-800 underline" href="/articles/wbgt-meter-rental#record">工事現場のWBGT測定記録表（Excel・PDF）</Link>を使えます。</p>
         <h2 className={cls.h2}>よくある質問（FAQ）</h2>
         <div className="space-y-4">
           {FAQ.map((item, idx) => (

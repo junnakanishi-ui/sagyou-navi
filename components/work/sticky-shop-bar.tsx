@@ -8,6 +8,7 @@
 
 import Image from "next/image";
 import { spotGuide } from "@/lib/spot-cooler";
+import { wbgtGuide } from "@/lib/wbgt-rental";
 import { mistGuide } from "@/lib/mist-fan";
 import { HeatRentalBar } from "@/components/article/heat-rental-bar";
 import { aedGuide } from "@/lib/aed";
@@ -77,6 +78,7 @@ const SHOPS: ShopLink[] = [
 
 export function StickyShopBar() {
   const pathname = usePathname();
+  if (pathname === wbgtGuide.path) return <HeatRentalBar article={wbgtGuide.slug} name="WBGT測定器" shortcut="依頼文を作る" />;
   if (pathname === mistGuide.path) return <HeatRentalBar article={mistGuide.slug} name="ミストファン" shortcut="給水量を計算" />;
   if (pathname === spotGuide.path) return <HeatRentalBar article={spotGuide.slug} name="スポットクーラー" shortcut="依頼文を作る" />;
   if (pathname === aedGuide.path) return <AedLinks placement="sticky" />;

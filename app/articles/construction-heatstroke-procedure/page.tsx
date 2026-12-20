@@ -137,6 +137,7 @@ export default function Page() {
           <p>普段お使いのモールでも取り扱っています。 {malls.map(([label, href, code]) => <a key={code} href={safetyGuideUrl(href, guide.slug, code)}>{label} ↗</a>)}</p></div>
       </section>
       <nav className="rental-related" aria-label="関連する準備ガイド"><h2>夏の現場の準備に</h2>
+        <Link href="/articles/wbgt-meter-rental">工事現場のWBGT測定器レンタルと測定記録表（Excel・PDF）→</Link>
         <Link href="/articles/mist-fan-rental">屋外休憩所のミストファンレンタルと給水計画シート →</Link>
         <Link href="/articles/construction-spot-cooler-rental">スポットクーラーのレンタル料金例と工事現場の下見シート →</Link>
         <Link href="/articles/construction-site-aed-rental">工事現場のAEDレンタルと設置場所・日常点検表 →</Link>

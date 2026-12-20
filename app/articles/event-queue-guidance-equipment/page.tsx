@@ -24,6 +24,7 @@ export default function Page() {
       { title: "フェンスの種類・枚数・レンタル費用を整理する", href: "/articles/event-fence-rental-planning" },
       { title: "駐車場から会場までの案内用品を準備する", href: "/articles/temporary-parking-guidance-signs" },
       { title: "マラソン大会の受付・コース・ゴール周辺の備品", href: "/articles/marathon-event-safety-equipment" },
+      { title: "給水の列と休憩席を分けて日よけテントを手配する", href: "/articles/worksite-shade-tent-rental#event" },
       { title: "夏祭りの休憩場所・暑さ対策テントを考える", href: "/articles/summer-festival-heat-tent" },
     ]}>
     <GuideSection id="flow" number="01 / 人の動き" title="列の形より先に、入口と出口を決める">

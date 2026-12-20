@@ -283,6 +283,7 @@ export default function Page() {
           <Link href="/articles/worksite-rest-area-heat">工事現場の休憩所にそろえる日よけ・冷却用品 →</Link>
           <Link href="/articles/summer-festival-heat-tent">夏祭りの受付や救護所に合うテントの選び方 →</Link>
           <Link href="/articles/event-queue-guidance-equipment">イベント会場の待機列の作り方と案内表示 →</Link>
+          <Link href="/articles/worksite-shade-tent-rental">日よけテントを借りるときの休憩席と給水場所の分け方 →</Link>
           <Link href="/articles/wbgt-meter-rental">作業場所の暑さ指数を測る機器のレンタルと記録表 →</Link>
           <Link href="/articles/construction-heatstroke-procedure">建設業の熱中症対策手順書と朝礼での伝え方 →</Link>
           <Link href="/articles/construction-spot-cooler-rental">屋内用スポットクーラーのレンタル料金例と仮設電源 →</Link>

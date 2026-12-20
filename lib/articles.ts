@@ -1,6 +1,7 @@
 import { SAFETY_GUIDES } from "@/lib/safety-guides";
 import { EC_GUIDES, EC_GUIDE_DATE } from "@/lib/ec-guides";
 
+import { tentGuide } from "@/lib/shade-tent";
 import { wbgtGuide } from "@/lib/wbgt-rental";
 import { mistGuide } from "@/lib/mist-fan";
 import { spotGuide } from "@/lib/spot-cooler";
@@ -27,6 +28,7 @@ export type Article = {
 };
 
 export const ARTICLES: Article[] = [
+  { ...tentGuide, category: "guide", categoryLabel: "現場・イベントの暑さ対策", readTime: "約8分", available: true },
   { ...wbgtGuide, category: "guide", categoryLabel: "暑さ指数の測定・記録", readTime: "約8分", available: true },
   { ...mistGuide, category: "guide", categoryLabel: "現場・イベントの暑さ対策", readTime: "約8分", available: true },
   { ...spotGuide, category: "guide", categoryLabel: "現場の暑さ対策", readTime: "約8分", available: true },

@@ -267,6 +267,7 @@ export default function Page() {
           <Link href="/articles/mist-fan-rental">屋外でミストファンを借りるときの台数と給水量の計算 →</Link>
           <Link href="/articles/spot-cooler-rest-area">スポットクーラーや工場扇で休憩所を涼しくする方法 →</Link>
           <Link href="/articles/worksite-rest-area-heat">屋外の休憩場所に必要な暑さ対策と備品 →</Link>
+          <Link href="/articles/worksite-shade-tent-rental">屋外の休憩所に日よけテントを借りるときの配置と張数 →</Link>
           <Link href="/articles/wbgt-meter-rental">作業場所の暑さ指数を測る機器のレンタルと記録表 →</Link>
           <Link href="/articles/construction-heatstroke-procedure">建設業の熱中症対策手順書の作り方 →</Link>
           <Link href="/articles/safety-supplies-rental-guide">現場の安全用品をレンタルするか購入するかの判断基準 →</Link>

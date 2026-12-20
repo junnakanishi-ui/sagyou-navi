@@ -784,6 +784,7 @@ export default function Page() {
         </Caution>
 
         {/* H2: FAQ */}
+        <p className="my-5 leading-loose">夏の工期だけ使う場合は、<Link className="font-bold text-emerald-800 underline" href="/articles/wbgt-meter-rental">WBGT測定器のレンタル料金例と見積もりの取り方</Link>で、黒球センサーや三脚の手配、データの保存方法を確認できます。</p>
         <h2 className="text-xl font-bold text-gray-900 border-l-4 border-gray-900 pl-3 mt-10 mb-4">
           よくある質問（FAQ）
         </h2>

@@ -1,0 +1,125 @@
+.wb-guide { --navy: #123552; --deep: #14527a; --soft: #eff6fb; --edge: #ccdee9; color: #182f43; overflow-wrap: anywhere; padding-bottom: 88px; }
+.wb-guide :is(h1,h2,h3) { color: var(--navy); text-wrap: balance; word-break: auto-phrase; }
+.wb-guide :is(a, button, input, select, textarea, summary) { scroll-margin-block: 100px; }
+.wb-guide .rental-breadcrumb { display: block; line-height: 1.8; }
+.wb-guide .rental-eyebrow { color: var(--deep); }
+.wb-guide .rental-toc { margin-top: 30px; }
+.wb-guide .rental-button { background: #ffda55; color: #0b2a44; text-align: center; }
+.wb-guide .rental-button:hover { background: #ffc520; }
+.wb-guide .rental-button-dark { background: var(--deep); color: #fff; }
+.wb-guide .rental-button-dark:hover { background: var(--navy); }
+.wb-hero, .wb-machines, .wb-asks, .wb-brief, .wb-files, .wb-log { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+.wb-hero { grid-template-columns: 1.08fr 1fr; gap: 0; background: var(--soft); overflow: hidden; border-radius: 20px; }
+.wb-hero > div { padding: clamp(28px,3.35vw,42px); }
+.wb-hero h1 { font-size: clamp(31px,3.48vw,42px); margin: 14px 0 18px; line-height: 1.38; font-weight: 900; letter-spacing: -.035em; word-break: keep-all; text-wrap: wrap; }
+.wb-hero h1 :is(small,span) { display: block; }
+.wb-hero h1 small { font-size: .77em; }
+.wb-hero h1 span { margin-top: 12px; font-size: .52em; line-height: 1.5; letter-spacing: -.01em; }
+.wb-hero p:not(.rental-eyebrow) { font-size: 17px; line-height: 1.9; margin-bottom: 22px; }
+.wb-cover { position: relative; }
+.wb-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 33% center; position: absolute; inset: 0; }
+.wb-cover span { position: absolute; inset: auto 0 0; color: white; background: #0d3151ef; text-align: center; padding: 15px 8px; font-weight: bold; font-size: 15px; }
+.wb-cover:hover span { background: var(--deep); }
+.wb-shortcuts { display: flex; gap: 12px 22px; margin-top: 16px; flex-wrap: wrap; font-size: 14px; font-weight: bold; }
+.wb-shortcuts a, .wb-price a, .wb-guide .rental-note-box a { text-decoration: underline; color: var(--deep); }
+.wb-cases, .wb-machines, .wb-brief, .wb-log, .wb-asks, .wb-products, .wb-price, .wb-files { margin-block: 26px; }
+.wb-price, .wb-machines > div, .wb-brief, .wb-files a, .wb-log { padding: 28px; border: 1px solid var(--edge); border-radius: 15px; line-height: 1.85; }
+.wb-price, .wb-brief, .wb-log { background: var(--soft); }
+.wb-price h3 { font-size: 21px; font-weight: 700; margin-bottom: 10px; line-height: 1.6; }
+.wb-price dl, .wb-cases { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.wb-price dl { margin-block: 16px; }
+.wb-price dl > div { background: #fff; border-radius: 10px; padding: 18px; }
+.wb-price dl > div:last-child { background: var(--navy); color: white; }
+.wb-price dd { font-size: 25px; font-weight: 800; line-height: 1.45; }
+.wb-price small, .wb-log small, .wb-brief p { font-size: 14px; color: #435868; display: block; }
+.wb-cases > div, .wb-asks > div { display: flex; flex-direction: column; background: var(--soft); border-top: 3px solid var(--deep); padding: 20px; line-height: 1.9; font-size: 16px; }
+.wb-cases span, .wb-machines span { font-size: 13px; font-weight: bold; color: var(--deep); }
+.wb-cases h3, .wb-asks b { font-size: 19px; line-height: 1.6; font-weight: 700; margin-block: 6px 12px; }
+.wb-cases p { margin-bottom: 15px; }
+.wb-cases strong { font-size: 14px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--edge); color: var(--navy); }
+.wb-machines > div { display: grid; grid-template-columns: 38% minmax(0,1fr); align-items: center; gap: 16px; }
+.wb-machines > div > :is(p,.rental-button) { grid-column: 1/-1; }
+.wb-machines .rental-button { align-self: end; }
+.wb-machines h3 { font-size: clamp(18px,1.9vw,23px); font-weight: bold; line-height: 1.5; margin-top: 6px; word-break: keep-all; }
+.wb-machines small, .wb-products small { display: block; font-size: 14px; color: var(--deep); margin-top: 6px; }
+.wb-photo img { width: 100%; height: auto; object-fit: contain; aspect-ratio: 1.1; }
+.wb-photo:hover img { transform: scale(1.025); }
+.wb-brief { gap: 32px; }
+.wb-brief :is(label,legend) { display: block; font-weight: 700; font-size: 16px; }
+.wb-points { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.wb-brief :is(select,input:not([type=checkbox]),textarea) {
+  display: block; width: 100%; min-width: 0; font-size: 16px; font-weight: 400; line-height: 1.55;
+  padding: 11px 12px; border-radius: 8px; background: white; color: var(--navy); border: 1px solid #8ba7b9; margin-block: 4px 12px;
+}
+.wb-brief textarea { resize: vertical; }
+.wb-brief :is(input,textarea)::placeholder { color: #566a78; }
+.wb-brief fieldset { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-bottom: 14px; }
+.wb-brief fieldset label { font-weight: normal; min-height: 42px; display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.wb-brief input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--deep); flex-shrink: 0; }
+.wb-brief p { margin-block: 8px; }
+.wb-brief [role=status] { min-height: 1.85em; }
+.wb-brief .rental-button { width: 100%; }
+.wb-files a { display: flex; flex-direction: column; align-items: flex-start; color: #12533e; border-color: #b2d3c1; gap: 8px; background: #eef9f3; }
+.wb-files a + a { background: var(--soft); border-color: var(--edge); color: var(--deep); }
+.wb-files a:hover { border-color: currentColor; }
+.wb-files span { background: white; font-size: 14px; padding: 2px 14px; border-radius: 5px; font-weight: bold; }
+.wb-files b { font-size: 21px; line-height: 1.6; }
+.wb-files small { font-size: 15px; margin-bottom: 10px; }
+.wb-files strong { margin-top: auto; text-decoration: underline; }
+.wb-log { grid-template-columns: 1.3fr 1fr; align-items: center; }
+.wb-log dl > div { display: grid; grid-template-columns: 8em 1fr; gap: 12px; border-bottom: 1px solid var(--edge); padding-block: 8px; }
+.wb-log dt { font-weight: bold; }
+.wb-log small { margin-top: 12px; }
+.wb-log img { width: 100%; height: auto; border-radius: 12px; }
+.wb-products { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.wb-products > div { display: flex; flex-direction: column; padding: 16px; border: 1px solid var(--edge); border-radius: 12px; }
+.wb-products h3 { margin: 16px 0 10px; font-size: 18px; font-weight: bold; line-height: 1.5; word-break: keep-all; }
+.wb-products p { font-size: 15px; margin-bottom: 16px; line-height: 1.85; }
+.wb-products .rental-button { margin-top: auto; padding: 10px 5px; min-height: 48px; font-size: 14px; }
+.wb-guide .rental-cta { background: var(--navy); }
+.wb-guide .rental-cta h2 { color: white; }
+.wb-guide .rental-cta .rental-eyebrow { color: #d0e8f9; }
+.wb-guide .rental-sources li { margin-bottom: 6px; }
+@media (max-width: 990px) {
+  .wb-hero, .wb-log { grid-template-columns: 1fr; }
+  .wb-cover { aspect-ratio: 2; }
+  .wb-cases { grid-template-columns: 1fr; }
+  .wb-products { gap: 10px; }
+  .wb-products > div { padding: 12px; }
+  .wb-points { grid-template-columns: 1fr; gap: 0; }
+  .wb-log img { max-height: 300px; object-fit: cover; }
+}
+@media (max-width: 799px) {
+  .wb-guide .rental-breadcrumb { font-size: 12px; }
+  .wb-hero > div { padding: 22px 18px; }
+  .wb-hero h1 { font-size: clamp(23px,7.25vw,34px); }
+  .wb-hero h1 span { font-size: clamp(16px,4.55vw,19px); }
+  .wb-hero p:not(.rental-eyebrow) { font-size: 16px; }
+  .wb-cover { aspect-ratio: 1.45; }
+  .wb-cover span { padding: 12px 4px; font-size: 14px; }
+  .wb-shortcuts { gap: 8px 12px; font-size: 13px; }
+  .wb-guide .rental-button { width: 100%; padding-inline: 10px; }
+  .wb-guide .rental-toc { padding: 20px 14px; }
+  .wb-guide .rental-toc a { gap: 8px; font-size: 14px; }
+  .wb-guide .rental-section > h2 { font-size: 24px; }
+  .wb-guide .rental-section > h3 { font-size: 20px; }
+  .wb-price dl, .wb-asks, .wb-machines, .wb-brief, .wb-files { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .wb-price, .wb-brief, .wb-machines > div, .wb-files a, .wb-log { padding: 16px; }
+  .wb-price dl > div { display: flex; justify-content: space-between; gap: 6px; padding: 12px; align-items: center; flex-wrap: wrap; }
+  .wb-price dt { font-size: 14px; }
+  .wb-price dd { font-size: 20px; }
+  .wb-machines img { max-height: 175px; }
+  .wb-log dl > div { grid-template-columns: 1fr; gap: 0; }
+  .wb-products { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .wb-products h3 { font-size: 16px; }
+  .wb-products p { font-size: 14px; }
+  .wb-products .rental-button { font-size: 13px; padding-inline: 3px; }
+  .wb-brief fieldset { display: flex; flex-wrap: wrap; column-gap: 18px; }
+}
+@media (max-width: 380px) {
+  .wb-hero > div { padding-inline: 12px; }
+  .wb-shortcuts { font-size: 12px; gap: 8px; }
+  .wb-guide .rental-section > h2 { font-size: 22px; }
+  .wb-products > div { padding: 10px 8px; }
+  .wb-products .rental-button { font-size: 12px; }
+}

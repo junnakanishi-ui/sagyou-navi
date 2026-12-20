@@ -620,6 +620,7 @@ export default function Page() {
           </table>
         </div>
 
+        <p className={cls.body}>仮設休憩所に冷房を借りる場合は、<Link className="font-bold text-emerald-800 underline" href="/articles/construction-spot-cooler-rental">工事現場のスポットクーラーレンタル</Link>で、同時に休む人数や排熱経路を見積もり依頼文にまとめられます。</p>
         <H2>チェックリスト</H2>
         <div className="my-4 overflow-x-auto">
           <table className={cls.table}>

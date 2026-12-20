@@ -1,0 +1,151 @@
+.spot-guide {
+  --sea: #0a577c;
+  --ink: #0b354d;
+  --ice: #eff7fb;
+  --line: #d2e1eb;
+  color: #172f3a;
+  overflow-wrap: anywhere;
+  padding-bottom: 88px;
+}
+.spot-guide :is(h1,h2,h3,h4) { color: var(--ink); text-wrap: balance; word-break: auto-phrase; }
+.spot-guide :is(a,button,input,select,textarea,summary) { scroll-margin-block: 100px; }
+.spot-guide .rental-eyebrow, .spot-guide .rental-toc a span, .spot-guide .rental-related a { color: var(--sea); }
+.spot-guide .rental-button { background: #ffda50; color: #102e40; text-align: center; }
+.spot-guide .rental-button:hover { background: #ffcc1f; }
+.spot-guide .rental-button-dark, .spot-guide .rental-cta { background: var(--ink); color: white; }
+.spot-guide .rental-button-dark:hover { background: var(--sea); }
+.spot-guide .rental-cta h2 { color: white; }
+.spot-guide .rental-cta .rental-eyebrow { color: #bce2f4; }
+.spot-guide .rental-note-box a, .spot-price a, .spot-shortcuts a { color: var(--sea); text-decoration: underline; font-weight: 700; }
+.spot-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: clamp(26px, 4vw, 48px);
+  border-radius: 22px;
+  background: linear-gradient(120deg, #eff9ff, #dceff8);
+}
+.spot-hero h1 { word-break: keep-all; text-wrap: wrap; font-size: clamp(33px, 3.45vw, 43px); line-height: 1.4; font-weight: 900; letter-spacing: -.04em; margin: 16px 0; }
+.spot-hero h1 small { display: block; font-size: .84em; }
+.spot-hero h1 span { display: block; font-size: .58em; line-height: 1.55; margin-top: 14px; letter-spacing: -.02em; }
+.spot-hero h1 span b { display: inline-block; font-weight: inherit; }
+.spot-hero p:not(.rental-eyebrow) { font-size: 17px; line-height: 1.9; margin: 16px 0 22px; }
+.spot-shortcuts { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 20px; font-size: 14px; }
+.spot-hero-photo, .spot-model-photo {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  padding: 20px 12px;
+  border-radius: 16px;
+  color: var(--sea);
+  text-align: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+.spot-hero-photo small { color: #506571; font-size: 12px; font-weight: 400; margin-top: 8px; }
+.spot-hero-photo img, .spot-model-photo img { object-fit: contain; margin-bottom: 14px; width: 100%; height: auto; max-height: 320px; }
+.spot-hero-photo:hover span, .spot-model-photo:hover { text-decoration: underline; }
+.spot-guide .rental-toc { margin-top: 36px; }
+.spot-price, .spot-download, .spot-model, .spot-builder {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 20px 36px;
+  background: var(--ice);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-block: 28px;
+  line-height: 1.85;
+}
+.spot-price strong { display: block; color: var(--sea); margin-bottom: 6px; font-size: 18px; }
+.spot-price div + div { text-align: center; color: var(--ink); font-size: 15px; font-weight: bold; }
+.spot-price b { display: block; font-size: clamp(23px, 3vw, 34px); line-height: 1.55; }
+.spot-price small { grid-column: 1/-1; padding-top: 14px; border-top: 1px solid #c0d7e4; font-size: 14px; }
+.spot-dates { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 6px; margin-block: 28px; }
+.spot-dates li { padding: 20px 8px; text-align: center; color: var(--sea); background: var(--ice); border-radius: 10px; font-size: 16px; }
+.spot-dates li:nth-child(2) { color: #fff; background: var(--sea); }
+.spot-dates b { display: block; margin-bottom: 6px; font-size: 1.25em; }
+.spot-scenes > div { background: var(--ice); border-top-color: var(--sea); }
+.spot-scenes span { color: var(--sea); font-weight: 700; }
+.spot-model { grid-template-columns: 26% 1fr; }
+.spot-model-photo img { max-height: 210px; }
+.spot-model h3, .spot-download h3 { font-size: 21px; line-height: 1.65; font-weight: 700; margin-bottom: 12px; }
+.spot-model dl > div { display: grid; grid-template-columns: 8em 1fr; gap: 12px; padding-block: 8px; border-top: 1px solid var(--line); }
+.spot-model dt { font-weight: bold; }
+.spot-model p { font-size: 14px; margin-top: 8px; }
+.spot-builder { grid-template-columns: 1fr 1fr; align-items: start; }
+.spot-builder :is(label,legend) { display: block; font-weight: 700; }
+.spot-builder :is(input:not([type=checkbox]),select,textarea) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  margin: 4px 0 12px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid #92adbd;
+  color: #173545;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.spot-builder textarea { resize: vertical; min-height: 240px; padding: 16px; }
+.spot-builder input::placeholder { color: #586c77; }
+.spot-builder fieldset label { font-weight: 400; display: inline-flex; align-items: center; min-height: 42px; gap: 7px; margin-right: 15px; cursor: pointer; }
+.spot-builder input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--sea); }
+.spot-preview p { color: #395367; margin: 4px 0 10px; font-size: 14px; }
+.spot-preview p[role=status] { min-height: 1.85em; }
+.spot-preview .rental-button { width: 100%; }
+.spot-products { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; margin-block: 24px 48px; }
+.spot-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.spot-photo { display: block; padding: 14px; border-bottom: 1px solid #eaf2f7; }
+.spot-photo img { width: 100%; height: auto; aspect-ratio: 1.12; object-fit: contain; }
+.spot-photo:hover img { transform: scale(1.035); }
+.spot-card > div { flex: 1; display: flex; flex-direction: column; padding: 18px; }
+.spot-card span { align-self: flex-start; font-weight: 700; font-size: 12px; color: var(--sea); padding: 4px 9px; background: var(--ice); border-radius: 5px; }
+.spot-card h4 { font-size: 18px; font-weight: 700; line-height: 1.6; margin: 12px 0; }
+.spot-card h4 b { display: inline-block; font-weight: inherit; }
+.spot-card small { display: block; font-size: .85em; color: var(--sea); }
+.spot-card p { margin-bottom: 16px; line-height: 1.8; font-size: 15px; }
+.spot-card-link { display: grid; place-items: center; min-height: 48px; margin-top: auto; color: white; font-size: 14px; font-weight: 700; background: var(--sea); border-radius: 7px; text-align: center; padding: 10px 6px; }
+.spot-card-link:hover { background: var(--ink); }
+.spot-guide .rental-sources li { margin-bottom: 6px; }
+@media (max-width: 879px) {
+  .spot-hero { grid-template-columns: 1fr; gap: 24px; }
+  .spot-hero-photo img { max-height: 235px; }
+  .spot-download, .spot-builder { grid-template-columns: 1fr; }
+  .spot-builder > * { min-width: 0; }
+  .spot-products { gap: 10px; }
+  .spot-card > div { padding: 12px; }
+}
+@media (max-width: 799px) {
+  .spot-products { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .spot-model, .spot-price { grid-template-columns: minmax(0,1fr); }
+  .spot-model-photo img { max-height: 160px; }
+  .spot-hero, .spot-model, .spot-price, .spot-builder, .spot-download { padding: 22px 18px; }
+  .spot-hero h1 { font-size: clamp(22px,6.8vw,34px); }
+  .spot-hero h1 small { display: block; font-size: .84em; }
+.spot-hero h1 span { font-size: max(.6em,17px); }
+  .spot-hero p:not(.rental-eyebrow) { font-size: 16px; }
+  .spot-shortcuts { font-size: 13px; gap: 10px 14px; }
+  .spot-guide .rental-button { padding-inline: 10px; width: 100%; }
+  .spot-dates { gap: 3px; }
+  .spot-dates li { padding: 14px 3px; font-size: clamp(11px, 3.3vw, 15px); }
+  .spot-model dl > div { grid-template-columns: 6em 1fr; font-size: 14px; }
+  .spot-guide .rental-toc { padding: 20px 16px; }
+  .spot-guide .rental-toc a { font-size: 14px; gap: 7px; }
+  .spot-guide .rental-section > h2 { font-size: 24px; }
+  .spot-guide .rental-section > h3 { font-size: 20px; }
+  .spot-card h4 { font-size: 16px; margin-block: 8px; }
+  .spot-card p { font-size: 14px; }
+  .spot-card-link { font-size: 13px; text-wrap: balance; }
+  .spot-photo { padding: 8px; }
+}
+@media (max-width: 380px) {
+  .spot-guide .rental-button { font-size: 14px; }
+  .spot-card > div { padding: 10px 8px; }
+  .spot-shortcuts { gap: 10px; font-size: 12px; }
+  .spot-guide .rental-section > h2 { font-size: 22px; }
+  .spot-hero, .spot-builder { padding-inline: 13px; }
+}

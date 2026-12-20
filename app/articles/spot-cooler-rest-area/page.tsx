@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
 import {
   ArticleLayout,
@@ -935,6 +936,7 @@ export default function Page() {
           <li>水分・塩分補給品、氷、冷たいおしぼりなどを休憩所に置く</li>
           <li>WBGT確認・休憩時間・作業時間管理とセットで運用する</li>
         </ul>
+        <p className="my-5 leading-loose">夏の工期だけ借りたい方は、<Link className="font-bold text-emerald-800 underline" href="/articles/construction-spot-cooler-rental">スポットクーラーの1か月の料金例と下見シート</Link>で、仮設電源や排水先を確認できます。</p>
         <ArticleFigure
           src="/images/articles/heatstroke-equipment-procurement-checklist.jpg"
           alt="熱中症対策備品の購入・導入時に確認するチェックリストのイメージ"

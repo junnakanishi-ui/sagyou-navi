@@ -137,6 +137,7 @@ export default function Page() {
           <p>普段お使いのモールでも取り扱っています。 {malls.map(([label, href, code]) => <a key={code} href={safetyGuideUrl(href, guide.slug, code)}>{label} ↗</a>)}</p></div>
       </section>
       <nav className="rental-related" aria-label="関連する準備ガイド"><h2>夏の現場の準備に</h2>
+        <Link href="/articles/construction-spot-cooler-rental">スポットクーラーのレンタル料金例と工事現場の下見シート →</Link>
         <Link href="/articles/construction-site-aed-rental">工事現場のAEDレンタルと設置場所・日常点検表 →</Link>
         <Link href="/articles/construction-safety-supplies-order-checklist">工事現場の安全用品を一括手配するチェックリスト →</Link>
         <Link href="/articles/outdoor-work-heatstroke-measures">屋外作業の熱中症対策を詳しく読む →</Link></nav>

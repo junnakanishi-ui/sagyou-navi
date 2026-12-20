@@ -1,6 +1,7 @@
 import { SAFETY_GUIDES } from "@/lib/safety-guides";
 import { EC_GUIDES, EC_GUIDE_DATE } from "@/lib/ec-guides";
 
+import { spotGuide } from "@/lib/spot-cooler";
 import { aedGuide } from "@/lib/aed";
 import { intercomGuide } from "@/lib/intercom";
 import { pitaringGuide } from "@/lib/pitaring";
@@ -24,6 +25,7 @@ export type Article = {
 };
 
 export const ARTICLES: Article[] = [
+  { ...spotGuide, category: "guide", categoryLabel: "現場の暑さ対策", readTime: "約8分", available: true },
   { ...aedGuide, category: "guide", categoryLabel: "現場の救急・安全用品", readTime: "約10分", available: true },
   { ...intercomGuide, category: "guide", categoryLabel: "工事現場の連絡用品", readTime: "約8分", available: true },
   { ...pitaringGuide, category: "guide", categoryLabel: "道路工事の安全用品", readTime: "約6分", available: true },

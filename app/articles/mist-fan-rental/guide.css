@@ -1,0 +1,184 @@
+.mist-guide {
+  --ink: #0c3739;
+  --teal: #076256;
+  --pale: #eff8f5;
+  --line: #cce1db;
+  padding-bottom: 88px;
+  color: #1d3534;
+  overflow-wrap: anywhere;
+}
+.mist-guide :is(a, button, input, select, textarea, summary) { scroll-margin-block: 100px; }
+.mist-guide :is(h1, h2, h3) { color: var(--ink); word-break: auto-phrase; text-wrap: balance; }
+.mist-guide .rental-button { text-align: center; color: #18322f; background: #ffd558; }
+.mist-guide .rental-button:hover { background: #ffc72c; }
+.mist-guide .rental-button-dark { background: var(--teal); color: white; }
+.mist-guide .rental-button-dark:hover { background: var(--ink); }
+.mist-guide .rental-eyebrow { color: var(--teal); }
+.mist-guide .rental-toc { margin-top: 30px; }
+.mist-hero, .mist-event { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; }
+.mist-hero { background: var(--pale); overflow: hidden; border-radius: 20px; gap: 0; }
+.mist-hero > div { padding: clamp(26px,3.3vw,42px); }
+.mist-guide .rental-breadcrumb { display: block; line-height: 1.8; }
+.mist-hero h1 small { display: block; margin-bottom: 16px; font-weight: 700; }
+.mist-hero h1 { margin: 0 0 16px; font-size: clamp(32px,3.42vw,41px); line-height: 1.48; letter-spacing: -.04em; font-weight: 900; word-break: keep-all; text-wrap: wrap; }
+.mist-hero h1 span { display: block; font-size: .56em; letter-spacing: -.025em; margin-top: 6px; }
+.mist-hero p:not(.rental-eyebrow) { font-size: 17px; line-height: 1.85; margin-bottom: 22px; }
+.mist-shortcuts { display: flex; flex-wrap: wrap; gap: 14px 24px; font-size: 14px; font-weight: bold; margin-top: 20px; }
+.mist-shortcuts a, .mist-rate a { text-decoration: underline; color: var(--teal); }
+.mist-cover { position: relative; align-self: stretch; min-height: 360px; }
+.mist-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 23% 50%; }
+.mist-cover span, .mist-event figure span {
+  display: block;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  padding: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.mist-cover span { position: absolute; inset: auto 0 0; background: #083b36ed; }
+.mist-cover:hover span, .mist-event figure a:hover span { background: var(--teal); }
+.mist-compare, .mist-models, .mist-brief, .mist-results, .mist-rate dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.mist-compare, .mist-models, .mist-extras, .mist-event, .mist-rate, .mist-download, .mist-planner { margin-block: 26px; }
+.mist-compare > div, .mist-model, .mist-rate, .mist-download, .mist-planner {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--pale);
+  padding: 28px;
+  line-height: 1.9;
+  font-size: 16px;
+}
+.mist-compare > div { display: flex; flex-direction: column; }
+.mist-compare > div + div { background: #eff6fb; border-color: #cfdfec; }
+.mist-compare span, .mist-model small, .mist-extras small { color: var(--teal); font-weight: 700; font-size: 14px; display: block; }
+.mist-compare h3, .mist-rate h3, .mist-download h3, .mist-planner > h3 {
+  font-size: 21px; font-weight: bold; margin-bottom: 10px; line-height: 1.6;
+}
+.mist-compare h3 { margin-top: 8px; }
+.mist-compare p { margin-bottom: 16px; }
+.mist-compare strong { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; }
+.mist-event { grid-template-columns: 1.24fr 1fr; }
+.mist-event p { font-size: 18px; line-height: 1.95; }
+.mist-event p + p { margin-top: 16px; }
+.mist-event figure { border-radius: 14px; overflow: hidden; }
+.mist-event figure img { width: 100%; height: auto; }
+.mist-route { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; counter-reset: zone; margin: 28px 0; }
+.mist-route li { padding: 20px; font-size: 16px; line-height: 1.8; background: var(--pale); border-top: 3px solid var(--teal); }
+.mist-route b { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--ink); margin-bottom: 10px; }
+.mist-route b::before { counter-increment: zone; content: counter(zone); display: grid; place-items: center; background: var(--teal); color: white; font-size: 14px; width: 26px; height: 26px; border-radius: 50%; }
+.mist-model { display: grid; grid-template-columns: 41% minmax(0,1fr); gap: 14px 20px; align-items: center; background: #fff; }
+.mist-model > p, .mist-model > .rental-button { grid-column: 1/-1; }
+.mist-model > .rental-button { align-self: end; }
+.mist-model h3 { font-size: 26px; font-weight: bold; line-height: 1.55; }
+.mist-model div > p { font-size: 13px; color: #46625c; }
+.mist-model dl { margin-top: 12px; }
+.mist-model dl div { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 6px 0; border-top: 1px solid var(--line); }
+.mist-model dt { font-size: 14px; }
+.mist-model dd { font-size: 17px; font-weight: 700; }
+.mist-photo img { width: 100%; height: auto; object-fit: contain; }
+.mist-model img { max-height: 244px; }
+.mist-photo:hover img { transform: scale(1.025); }
+.mist-controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.mist-planner :is(label,legend) { display: block; font-weight: 700; color: var(--ink); }
+.mist-planner :is(input,select,textarea) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  margin: 4px 0 12px;
+  border-radius: 8px;
+  padding: 11px;
+  border: 1px solid #86a9a2;
+  background: white;
+  color: #183e3a;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.mist-planner textarea { resize: vertical; }
+.mist-planner :is(input,textarea)::placeholder { color: #576f6c; }
+.mist-results { gap: 16px; margin: 12px 0; }
+.mist-results > div { background: var(--ink); color: white; border-radius: 14px; padding: 20px 24px; }
+.mist-results > div:only-child { grid-column: 1/-1; }
+.mist-results h3 { font-size: 19px; font-weight: 700; color: white; margin-bottom: 6px; }
+.mist-results h3 span { display: inline-block; margin-left: 6px; font-size: 14px; color: #b5e7de; }
+.mist-results strong { display: inline-block; color: #ffdd73; font-size: 28px; line-height: 1.5; padding-inline: 5px; }
+.mist-results p:last-child { padding-top: 8px; margin-top: 10px; border-top: 1px solid #ffffff50; }
+.mist-results b { white-space: nowrap; }
+.mist-haul { padding: 12px 16px; margin: 12px 0; border-radius: 10px; background: white; font-size: 15px; }
+.mist-calc-note, .mist-brief p { font-size: 14px; color: #3b5752; line-height: 1.8; }
+.mist-planner > h3 { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 24px; }
+.mist-brief { margin-top: 20px; }
+.mist-brief .rental-button { width: 100%; }
+.mist-brief p { margin: 8px 0; }
+.mist-brief [role=status] { min-height: 1.8em; }
+.mist-rate { text-align: left; }
+.mist-rate dl { margin: 14px 0; gap: 12px; }
+.mist-rate dl > div { background: white; padding: 15px 24px; border-radius: 10px; }
+.mist-rate dd { font-size: 25px; font-weight: bold; line-height: 1.6; color: var(--teal); }
+.mist-rate p:last-child { font-size: 14px; }
+.mist-download { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.mist-download a { flex-shrink: 0; }
+.mist-extras { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.mist-extras > div { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--line); border-radius: 14px; }
+.mist-extras img { aspect-ratio: 1.1; }
+.mist-extras h3 { font-size: 18px; font-weight: bold; line-height: 1.6; margin: 14px 0 8px; }
+.mist-extras h3 span { display: inline-block; }
+.mist-extras p { line-height: 1.85; font-size: 15px; margin-bottom: 14px; }
+.mist-extras .rental-button { margin-top: auto; font-size: 14px; padding: 8px 5px; min-height: 48px; }
+.mist-guide .rental-cta h2 { color: white; }
+.mist-guide .rental-cta .rental-eyebrow { color: #bce9d6; }
+.mist-guide .rental-sources li { margin-bottom: 6px; }
+@media (max-width: 960px) {
+  .mist-model { padding: 16px; gap: 10px; }
+  .mist-model dd { font-size: 15px; }
+  .mist-extras { gap: 10px; }
+  .mist-extras > div { padding: 12px; }
+  .mist-event p { font-size: 17px; }
+}
+@media (max-width: 900px) {
+  .mist-hero { grid-template-columns: 1fr; }
+  .mist-cover { min-height: 0; aspect-ratio: 2; }
+  .mist-download { flex-direction: column; align-items: flex-start; }
+  .mist-route { grid-template-columns: 1fr; gap: 10px; }
+  .mist-route b { margin-bottom: 4px; }
+  .mist-route li { padding: 14px 18px; }
+}
+@media (max-width: 799px) {
+  .mist-compare, .mist-models, .mist-event, .mist-brief, .mist-results { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .mist-extras { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mist-hero > div { padding: 24px 18px; }
+  .mist-hero h1 { font-size: clamp(22px,6.55vw,34px); }
+  .mist-hero h1 span { font-size: clamp(15px,4.2vw,20px); }
+  .mist-hero p:not(.rental-eyebrow) { font-size: 16px; }
+  .mist-shortcuts { font-size: 13px; gap: 12px 20px; }
+  .mist-cover { aspect-ratio: 1.55; }
+  .mist-cover span, .mist-event figure span { font-size: 14px; padding: 12px 8px; }
+  .mist-guide .rental-toc { padding: 20px 16px; }
+  .mist-guide .rental-toc a { font-size: 14px; gap: 8px; }
+  .mist-guide .rental-section > h2 { font-size: 24px; }
+  .mist-guide .rental-section > h3, .mist-compare h3, .mist-rate h3, .mist-download h3, .mist-planner > h3 { font-size: 20px; }
+  .mist-compare > div, .mist-rate, .mist-download { padding: 18px; }
+  .mist-guide .rental-button { width: 100%; padding-inline: 10px; }
+  .mist-model h3 { font-size: 22px; }
+  .mist-model small { font-size: 13px; }
+  .mist-model img { max-height: 210px; }
+  .mist-planner { padding: 18px 14px; }
+  .mist-controls { grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .mist-controls > div:last-child { grid-column: 1/-1; }
+  .mist-results > div { padding: 16px; }
+  .mist-rate dl { grid-template-columns: 1fr; }
+  .mist-rate dl > div { padding: 12px; }
+  .mist-extras h3 { font-size: 16px; }
+  .mist-extras p { font-size: 14px; }
+  .mist-extras .rental-button { font-size: 13px; padding-inline: 4px; }
+}
+@media (max-width: 380px) {
+  .mist-hero > div { padding-inline: 13px; }
+  .mist-hero .rental-eyebrow { font-size: 11px; letter-spacing: .03em; }
+  .mist-model { padding: 12px; }
+  .mist-model div > p { font-size: 12px; }
+  .mist-extras > div { padding: 10px 8px; }
+  .mist-controls { grid-template-columns: minmax(0,1fr); }
+  .mist-guide .rental-button { font-size: 14px; }
+  .mist-extras .rental-button { font-size: 12px; }
+}

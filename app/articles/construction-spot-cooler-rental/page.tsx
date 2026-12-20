@@ -99,7 +99,7 @@ const supplies = [
 ];
 
 function ProductGrid({ items }: { items: typeof equipment }) {
-  return <div className="spot-products" data-spot-links="">
+  return <div className="spot-products" data-heat-links="">
     {items.map(({ file, anchor, code, action, use, name, model, detail }) => {
       const destination = spotUrl + "#" + anchor;
       return <div className="spot-card" key={code}>
@@ -136,7 +136,7 @@ export default function Page() {
         <Link href="/">ホーム</Link> / <Link href="/articles">記事一覧</Link> / {guide.shortTitle}
       </nav>
       <article>
-        <header className="spot-hero" data-spot-links="">
+        <header className="spot-hero" data-heat-links="">
           <div>
             <p className="rental-eyebrow">工事現場の暑さ対策　／　下見シート付き</p>
             <h1><small>工事現場の</small>スポットクーラーレンタル<span>1か月の料金例と<wbr /><b>100V電源・台数の決め方</b></span></h1>
@@ -177,7 +177,7 @@ export default function Page() {
             <li><b>8月1日</b><span>回収・引き渡し</span></li>
           </ol>
           <p>この日程をそのまま見せて、「月額の対象日はいつからいつまでですか。前日納品と翌日回収の分は別料金ですか」と聞けば、日額と月額のどちらで計算されるかを確かめられます。土日休工でも機器を置いたままにするなら、その日数の扱いも確認しましょう。</p>
-          <div className="spot-inline" data-spot-links="">
+          <div className="spot-inline" data-heat-links="">
             <SafetyGuideLink article={guide.slug} destination={spotUrl} placement="cost-rental" className="rental-button">工期と納品先を伝えて費用を相談する ↗</SafetyGuideLink>
           </div>
         </section>
@@ -198,7 +198,7 @@ export default function Page() {
         <section className="rental-section" id="check">
           <h2>仮設100Vで使える？ 電源・排熱・排水の確認方法</h2>
           <p>100Vのコンセントを見つけたら、そこから設置予定位置までの経路を測ります。直線なら近くても、機械や通路を避けると付属の電源コードが届かないことがあります。</p>
-          <div className="spot-model" data-spot-links="">
+          <div className="spot-model" data-heat-links="">
             <SafetyGuideLink article={guide.slug} destination={spotUrl + "#shelter"} placement="check-spc-25acnt" className="spot-model-photo">
               <Image src={guide.thumbnail} alt="SPC-25ACNTの冷風口と上部の排熱ダクト" width={480} height={480} sizes="(max-width: 740px) 170px, 230px" />
               冷房機器の掲載欄へ ↗
@@ -221,7 +221,7 @@ export default function Page() {
           <p>吹出口の前は涼しくても、排熱が室内にこもると部屋が暑くなることがあります。窓や開口部までの距離を測り、ダクトを通せるか、熱い風が本体の吸込口や隣の人に戻らないかを確認します。延長できる長さや曲げ方は機種ごとに貸出元へ確認してください。</p>
           <h3>③ ドレン水は誰が、どこへ捨てるか決める</h3>
           <p>タンク式は、満水になる前に引き出して水を捨てられるスペースが必要です。連続排水に対応する機種なら、許可された排水先までホースが届くか、通路を横切らずに済むかを確認します。排水先のない上階と、排水口のある1階では、同じ機械でも管理の手間が変わります。</p>
-          <aside className="spot-download" data-spot-links="">
+          <aside className="spot-download" data-heat-links="">
             <div><h3>現場を一周するときに使える下見シート</h3>
               <p>設置場所ごとに1枚。電源、排熱先、排水先、搬入口を記入し、余白に人と機械の位置を描けます。印刷しても相談先を開けるQRコード付きです。</p>
             </div>
@@ -229,7 +229,7 @@ export default function Page() {
           </aside>
         </section>
 
-        <section className="rental-section" id="quote" data-spot-links="">
+        <section className="rental-section" id="quote" data-heat-links="">
           <h2>スポットクーラーの見積もり依頼文を作る</h2>
           <p>分かっている項目だけ入力してください。依頼文をコピーして、グリーンクロスの熱中症対策ページにある「現場に合う対策を相談する」から、相談内容に貼り付けて使えます。</p>
           <QuoteBuilder />
@@ -254,7 +254,7 @@ export default function Page() {
           <h2>工事現場のスポットクーラーレンタルでよくある質問</h2>
           {faq.map(([q, a]) => <details key={q}><summary>{q}<span aria-hidden="true">＋</span></summary><p>{a}</p></details>)}
         </section>
-        <aside className="rental-cta" data-spot-links="">
+        <aside className="rental-cta" data-heat-links="">
           <div>
             <p className="rental-eyebrow">グリーンクロス　／　全国の現場に対応</p>
             <h2>「この現場で借りられる機種は？」から相談できます</h2>
@@ -264,6 +264,7 @@ export default function Page() {
         </aside>
         <nav className="rental-related" aria-label="工事現場の暑さ対策の関連記事">
           <h2>現場の準備を進めるときに</h2>
+          <Link href="/articles/mist-fan-rental">屋外でミストファンを借りるときの台数と給水量の計算 →</Link>
           <Link href="/articles/spot-cooler-rest-area">スポットクーラーや工場扇で休憩所を涼しくする方法 →</Link>
           <Link href="/articles/worksite-rest-area-heat">屋外の休憩場所に必要な暑さ対策と備品 →</Link>
           <Link href="/articles/construction-heatstroke-procedure">建設業の熱中症対策手順書の作り方 →</Link>

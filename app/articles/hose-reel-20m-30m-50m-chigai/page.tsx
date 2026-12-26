@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "hose-reel-20m-30m-50m-chigai";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "ホースリールは20m・30m・50mのどれを選ぶかを冒頭で即答。必要長さの測り方、ホース内径と水量、長さと水圧の関係、樹脂・金属・ステンレス、フルカバーとオープンドラム、ホース付きと本体のみ、手巻き・自動巻きまでを実務フローで解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/hose-reel-20m-30m-50m-chigai",
     title: "ホースリール20m・30m・50mの違い｜工場・現場で失敗しない選び方",
     description:
       "ホースリールは20m・30m・50mのどれを選ぶかを冒頭で即答。必要長さの測り方、ホース内径と水量、長さと水圧の関係、樹脂・金属・ステンレス、フルカバーとオープンドラム、ホース付きと本体のみ、手巻き・自動巻きまでを実務フローで解説します。",

@@ -1,3 +1,4 @@
+import { FieldConsult } from "@/components/article/field-consult";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import fs from "fs";
@@ -695,6 +696,11 @@ export default function Page() {
               屋外では、回転するレーザー光を目で追うのではなく、受光器の矢印・ブザー・数値表示で高さを合わせます。測点が多く差分を素早く判断したい場合はデジタル受光器、価格と単純操作を優先する場合は標準受光器が向きます。
             </p>
           </section>
+
+          <FieldConsult slug={slug}
+            title="受光器や三脚も一緒に手配したい方へ"
+            text="手持ちの機器の型番と、測りたい距離・使用期間を伝えると、足りない付属品やレンタルの可否をまとめて相談できます。"
+            label="測量器具の販売・レンタルを相談する" />
 
           <H2 id="why-rotary">
             なぜローテーティングレーザーなら一人で高さを確認できるのか

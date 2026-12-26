@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "welding-shade-glass-number-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 };
 
 export const metadata: Metadata = {
-  title: "溶接の遮光ガラスは何番？#7〜#13の選び方と電流別の目安｜作業用品ナビ",
+  title: "溶接の遮光ガラスは何番？#7〜#13の選び方と電流別の目安",
   description:
     "溶接の遮光ガラスは何番を使えばよいかを冒頭で即答。#7〜#13を溶接方法・電流別に比較し、遮光ガラスと素ガラスの違い、溶接面のタイプ、交換の目安、周辺作業者の遮光まで解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/welding-shade-glass-number-selection",
     title: "溶接の遮光ガラスは何番？#7〜#13の選び方と電流別の目安",
     description:
       "溶接の遮光ガラスは何番を使えばよいかを冒頭で即答。#7〜#13を溶接方法・電流別に比較し、遮光ガラスと素ガラスの違い、溶接面のタイプ、交換の目安、周辺作業者の遮光まで解説します。",

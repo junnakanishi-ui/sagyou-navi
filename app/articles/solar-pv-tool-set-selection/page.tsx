@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "solar-pv-tool-set-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -19,11 +19,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "太陽光発電用工具セットの選び方｜MC4コネクタ施工・PVケーブル加工に必要なKNIPEX工具｜作業用品ナビ",
+    "太陽光発電用工具セットの選び方｜MC4コネクタ施工・PVケーブル加工に必要なKNIPEX工具",
   description:
     "太陽光発電用工具セットの選び方を、MC4コネクタ施工とPVケーブル加工の工程から解説。KNIPEX 979101・979104V01・979101LEの違い、圧着ダイス・ロケーター・絶縁工具・ツールケース、法人での工具準備チェックリストまで紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/solar-pv-tool-set-selection",
     title:
       "太陽光発電用工具セットの選び方｜MC4コネクタ施工・PVケーブル加工に必要なKNIPEX工具",
     description:

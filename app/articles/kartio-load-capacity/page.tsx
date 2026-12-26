@@ -24,13 +24,15 @@ const YQ = STORE_LINKS.yahoo;
 
 export const metadata: Metadata = {
   title:
-    "カルティオは何kgまで載せられる？均等荷重200kgの正しい意味と過積載のリスク｜作業用品ナビ",
+    "カルティオは何kgまで載せられる？均等荷重200kgの正しい意味と過積載のリスク",
   description:
     "カルティオの耐荷重は均等荷重200kg。その正しい読み方と、過積載だけでなく偏荷重・高積み・斜面使用といったリスクを実務解説。カルティオビッグ・weegoとの耐荷重比較、導入前チェックリスト付き。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/kartio-load-capacity",
+    images: ["/images/articles/kartio-load-capacity-hero.jpg"],
     title:
       "カルティオは何kgまで載せられる？均等荷重200kgの正しい意味と過積載のリスク",
     description:

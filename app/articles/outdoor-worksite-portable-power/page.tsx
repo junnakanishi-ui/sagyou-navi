@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "outdoor-worksite-portable-power";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "屋外現場で使うポータブル電源の選び方｜工場扇・冷温庫・工具・災害時電源に使える業務用電源とは｜作業用品ナビ",
+    "屋外現場で使うポータブル電源の選び方｜工場扇・冷温庫・工具・災害時電源に使える業務用電源とは",
   description:
     "屋外現場で使うポータブル電源の選び方を解説。工場扇・冷温庫・照明・工具・災害時電源に必要な容量、出力、防水・防塵性能を比較し、蓄電丸・MEIHOポータブルパワーステーション・冷温庫・ポータブルトランスの使い分けを紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/outdoor-worksite-portable-power",
     title:
       "屋外現場で使うポータブル電源の選び方｜工場扇・冷温庫・工具・災害時電源に使える業務用電源とは",
     description:

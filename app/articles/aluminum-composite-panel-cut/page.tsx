@@ -55,13 +55,14 @@ const CUT_SAMPLES = [
 
 export const metadata: Metadata = {
   title:
-    "アルミ複合板のカット販売とは？指定寸法・角R・穴あけ加工を依頼する前のチェックポイント｜作業用品ナビ",
+    "アルミ複合板のカット販売とは？指定寸法・角R・穴あけ加工を依頼する前のチェックポイント",
   description:
     "アルミ複合板を指定寸法でカット販売してほしい方向けに、依頼前に決めるべきサイズ・厚み・色・角R・穴あけ位置・取付方法・枚数・屋内外用途・図面データの有無を解説。看板板材やプレート看板用のアルミ複合板を失敗なく注文するためのチェックリスト付き。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/aluminum-composite-panel-cut",
     title:
       "アルミ複合板のカット販売とは？指定寸法・角R・穴あけ加工を依頼する前のチェックポイント",
     description:
@@ -229,7 +230,7 @@ const articleJsonLd = {
   description:
     "アルミ複合板を指定寸法でカット販売してほしい方向けに、依頼前に決めるべきサイズ・厚み・色・角R・穴あけ位置・取付方法・枚数・屋内外用途・図面データの有無を解説。",
   image:
-    "https://sagyou-navi.com/images/articles/aluminum-composite-panel-cut-hero.jpg",
+    "https://www.sagyou-navi.com/images/articles/aluminum-composite-panel-cut-hero.jpg",
   datePublished: "2026-06-18",
   author: {
     "@type": "Organization",

@@ -1,3 +1,4 @@
+import { FieldConsult } from "@/components/article/field-consult";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -42,13 +43,14 @@ const TRUSCO_LIST_URL =
 
 export const metadata: Metadata = {
   title:
-    "作業台まわりの工具整理術｜工具を探す時間を減らすツールワゴン・収納用品の選び方｜作業用品ナビ",
+    "作業台まわりの工具整理術｜工具を探す時間を減らすツールワゴン・収納用品の選び方",
   description:
     "作業台まわりに工具が散らかる、必要な工具を探す時間が長い、使った工具が戻らない。そんな工場・倉庫・メンテナンス現場向けに、工具整理の考え方、ツールワゴン・パーツケース・工具箱の使い分け、法人導入時のチェックポイントを解説します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/workbench-tool-organization",
     title:
       "作業台まわりの工具整理術｜工具を探す時間を減らすツールワゴン・収納用品の選び方",
     description:
@@ -219,7 +221,7 @@ const articleJsonLd = {
   description:
     "作業台まわりに工具が散らかる、必要な工具を探す時間が長い、使った工具が戻らない。そんな工場・倉庫・メンテナンス現場向けに、工具整理の考え方、ツールワゴン・パーツケース・工具箱の使い分け、法人導入時のチェックポイントを解説します。",
   image:
-    "https://sagyou-navi.com/images/articles/workbench-tool-organization-hero.jpg",
+    "https://www.sagyou-navi.com/images/articles/workbench-tool-organization-hero.jpg",
   datePublished: "2026-06-18",
   author: {
     "@type": "Organization",
@@ -293,6 +295,11 @@ export default function WorkbenchToolOrganizationPage() {
             作業台の上にすべて置くと作業スペースが狭くなり、探す時間も増えます。固定棚だけでは取りに行く・戻す手間が残ります。その中間として、作業台横に置けて必要に応じて移動できるツールワゴンを使うと、工具整理と作業効率の両方を改善しやすくなります。
           </p>
         </ConclusionBox>
+
+        <FieldConsult slug={SLUG}
+          title="複数の作業台に同じ工具をそろえるなら"
+          text="1台分の工具リストと作業台の数を用意しておくと、台ごとに必要な工具と、共用で足りるものを分けて見積もりを頼めます。"
+          label="工具・消耗品のまとめ買いを相談する" />
 
         <div className="my-8 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
           商品の仕様・価格・在庫・型番・寸法・最大積載量・耐荷重・材質・キャスター仕様・納期は変わる場合があるため、各商品ページで最新情報をご確認ください。ツールワゴンの通路設置やキャスター・ストッパーの扱い、積載重量は、現場の安全ルール・社内基準に従ってください。
@@ -511,7 +518,7 @@ export default function WorkbenchToolOrganizationPage() {
             作業台に置く工具と現場へ持ち出す工具を分けると、持ち出し忘れや紛失を防げます。
           </ConclusionBox>
           <ArticleFigure
-            src="/images/articles/toolbox-field-carry-organization.jpg"
+            src="/images/articles/parts-case-toolbox-workflow.jpg"
             alt="現場持ち出し用の工具箱に工具を整理するメンテナンス担当者"
           />
           <H3>現場へ持ち出す工具は工具箱にまとめる</H3>

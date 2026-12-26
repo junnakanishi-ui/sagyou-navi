@@ -9,7 +9,7 @@ import { articleCls as cls } from "@/lib/article-typography";
 
 export const metadata: Metadata = {
   title:
-    "WBGTと作業時間の目安｜暑さ指数別の休憩時間早見表と現場の熱中症対策【2026年版】｜作業用品ナビ",
+    "WBGTと作業時間の目安｜暑さ指数別の休憩時間早見表と現場の熱中症対策【2026年版】",
   description:
     "「WBGT 作業時間 目安」を知りたい方向けに、暑さ指数（WBGT）別の連続作業時間と休憩時間の目安を早見表で解説。厚生労働省マニュアル・JIS Z 8504に基づき、WBGT基準値を1℃超過で15分/時、2℃で30分/時、3℃で45分/時、それ以上は作業中止という考え方を、身体作業強度別のWBGT基準値表とあわせて整理。2025年6月施行の義務化対応と、作業時間を守りながら現場を冷やす具体策も紹介します。",
   alternates: {
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
       "https://www.sagyou-navi.com/articles/wbgt-work-rest-time-guideline",
   },
   openGraph: {
+    url: "https://www.sagyou-navi.com/articles/wbgt-work-rest-time-guideline",
     title:
       "WBGTと作業時間の目安｜暑さ指数別の休憩時間早見表と現場の熱中症対策【2026年版】",
     description:
@@ -974,10 +975,6 @@ export default function Page() {
               publisher: {
                 "@type": "Organization",
                 name: "作業用品ナビ",
-                logo: {
-                  "@type": "ImageObject",
-                  url: "https://www.sagyou-navi.com/logo.png",
-                },
               },
               mainEntityOfPage: {
                 "@type": "WebPage",

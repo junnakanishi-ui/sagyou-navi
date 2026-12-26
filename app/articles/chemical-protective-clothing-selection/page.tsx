@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "chemical-protective-clothing-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "化学防護服の選び方｜薬品・洗浄・消毒作業で確認したい防護服・手袋・マスクの組み合わせ｜作業用品ナビ",
+    "化学防護服の選び方｜薬品・洗浄・消毒作業で確認したい防護服・手袋・マスクの組み合わせ",
   description:
     "化学防護服の選び方を、薬品作業・洗浄作業・消毒作業・廃棄物処理など現場別に解説。防護服だけでなく化学防護手袋・防じんマスク・防毒マスク・保護具の組み合わせ、選定時の注意点、法人向けチェックリストまで整理します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/chemical-protective-clothing-selection",
     title:
       "化学防護服の選び方｜薬品・洗浄・消毒作業で確認したい防護服・手袋・マスクの組み合わせ",
     description:

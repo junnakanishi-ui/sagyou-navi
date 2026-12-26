@@ -69,13 +69,15 @@ const selfEcHref = (url: string) =>
 
 export const metadata: Metadata = {
   title:
-    "LED投光器の選び方｜現場・倉庫の作業灯から看板照明まで｜作業用品ナビ",
+    "LED投光器の選び方｜現場・倉庫の作業灯から看板照明まで",
   description:
     "現場・倉庫・夜間作業のLED投光器（作業灯）の選び方を、明るさ（W・ルーメン）・配光角・設置タイプ（スタンド/三脚/バイス）・防水IP・電源で解説。TRUSCO DELKUROから外照式看板照明ビューフラッドまで、用途別に紹介します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/led-floodlight-selection",
+    images: ["/images/articles/night-work-lighting-hero.jpg"],
     title:
       "LED投光器の選び方｜現場・倉庫の作業灯から看板照明まで",
     description:

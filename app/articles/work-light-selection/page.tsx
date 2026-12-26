@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "work-light-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "作業用ライトの選び方｜ヘッドライト・懐中電灯・ワークランタン・防爆ライトの使い分け｜作業用品ナビ",
+    "作業用ライトの選び方｜ヘッドライト・懐中電灯・ワークランタン・防爆ライトの使い分け",
   description:
     "作業用ライトの選び方を、ヘッドライト・懐中電灯・ワークランタン・防爆ライトの違いから解説。夜間作業、設備点検、倉庫、工事現場、防災備蓄など現場別に、明るさ・点灯時間・防水防塵・充電方式の確認ポイントを紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/work-light-selection",
     title:
       "作業用ライトの選び方｜ヘッドライト・懐中電灯・ワークランタン・防爆ライトの使い分け",
     description:

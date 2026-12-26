@@ -24,13 +24,15 @@ const YQ = STORE_LINKS.yahoo;
 
 export const metadata: Metadata = {
   title:
-    "安全靴・プロテクティブスニーカーの違い｜JIS T8101とJSAA規格の見方｜作業用品ナビ",
+    "安全靴・プロテクティブスニーカーの違い｜JIS T8101とJSAA規格の見方",
   description:
     "安全靴(JIS T8101)とプロテクティブスニーカー(JSAA認定)の違いを、規格の見方・現場別早見表・法人導入チェックリストで整理。A種B種の違いや選定ミスの防ぎ方まで現場で使える形で解説します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/safety-shoes-jis-jsaa",
+    images: ["/images/articles/safety-shoes-jis-jsaa-hero.jpg"],
     title:
       "安全靴・プロテクティブスニーカーの違い｜JIS T8101とJSAA規格の見方",
     description:

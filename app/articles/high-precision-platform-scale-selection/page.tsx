@@ -25,7 +25,7 @@ import {
 import { buildUrl } from "@/lib/product-links";
 
 const SLUG = "high-precision-platform-scale-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 const IMAGES = {
   hero: "/images/articles/high-precision-platform-scale-factory-hero.jpg",
@@ -106,13 +106,14 @@ const articleJsonLd = {
 
 export const metadata: Metadata = {
   title:
-    "高精度電子台はかりの選び方｜0.1g計量・防水・工場用途に向くVIBRA FMA33K0.1Tを解説｜作業用品ナビ",
+    "高精度電子台はかりの選び方｜0.1g計量・防水・工場用途に向くVIBRA FMA33K0.1Tを解説",
   description:
     "高精度電子台はかりを選ぶときは、ひょう量、最小表示、防塵・防水、清掃性、振動への強さ、風袋引き、外部出力を確認することが重要です。食品工場・化学・粉体・品質管理向けに、VIBRA FMA33K0.1Tの特徴や用途、選び方を解説します。",
   alternates: {
     canonical: `${SITE_URL}/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/high-precision-platform-scale-selection",
     title:
       "高精度電子台はかりの選び方｜0.1g計量・防水・工場用途に向くVIBRA FMA33K0.1Tを解説",
     description:

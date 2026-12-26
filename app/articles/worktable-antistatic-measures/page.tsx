@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "worktable-antistatic-measures";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "作業台の静電気対策に必要なもの｜静電防止剤・導電マット・リストストラップの選び方｜作業用品ナビ",
+    "作業台の静電気対策に必要なもの｜静電防止剤・導電マット・リストストラップの選び方",
   description:
     "作業台の静電気対策に必要な用品を解説。静電防止剤、導電マット、リストストラップ、静電気除去シート、除電ブラシ、帯電防止バッグなど、工場・作業場・樹脂板加工・電子部品作業で使う静電気対策用品の選び方を紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/worktable-antistatic-measures",
     title:
       "作業台の静電気対策に必要なもの｜静電防止剤・導電マット・リストストラップの選び方",
     description:

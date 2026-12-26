@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "shujinki-bojin-mask-heiyou";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 };
 
 export const metadata: Metadata = {
-  title: "集塵機があれば防じんマスクはいらない？工場の粉じん対策と併用方法｜作業用品ナビ",
+  title: "集塵機があれば防じんマスクはいらない？工場の粉じん対策と併用方法",
   description:
     "集塵機があれば防じんマスクは不要かを冒頭で即答。集塵機・局所排気・空気清浄機の違い、集塵機で取り切れない理由、DS2・RL3・PAPRの選び方、P-PAPRとG-PAPR、作業別集塵機、フィット・保管までを実務フローで解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/shujinki-bojin-mask-heiyou",
     title: "集塵機があれば防じんマスクはいらない？工場の粉じん対策と併用方法",
     description:
       "集塵機があれば防じんマスクは不要かを冒頭で即答。集塵機・局所排気・空気清浄機の違い、集塵機で取り切れない理由、DS2・RL3・PAPRの選び方、P-PAPRとG-PAPR、作業別集塵機、フィット・保管までを実務フローで解説します。",

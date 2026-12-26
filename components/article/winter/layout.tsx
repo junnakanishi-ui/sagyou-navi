@@ -10,7 +10,7 @@ import type { Pole, Tool } from "./products";
 import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
 import "./winter.css";
 
-const base = "https://sagyou-navi.com";
+const base = "https://www.sagyou-navi.com";
 const published = "2026-12-18T12:55:00+09:00";
 
 export function winterMetadata(topic: WinterTopic): Metadata {
@@ -36,10 +36,10 @@ export function Stores({ group, placement }: { group: "poles" | "dump" | "shovel
   </div>;
 }
 
-export function Shelf({ items }: {items: Pole[] | Tool[]}) {
+export function Shelf({ items, campaign }: {items: Pole[] | Tool[]; campaign?: string}) {
   return <ul className="winter-shelf" data-winter-links="">{items.map(p => {
     const pole = "unit" in p;
-    const article = winterGuides[pole ? "poles" : "tools"].slug;
+    const article = campaign ?? winterGuides[pole ? "poles" : "tools"].slug;
     const href = pole ? "https://www.gc-select.com/products/" + p.id : "https://store.shopping.yahoo.co.jp/signcity-yshop/" + p.id + ".html";
     const shop = pole ? "GCセレクト" : "Yahoo!店";
     return <li id={"item-" + p.id} key={p.id}>

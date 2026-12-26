@@ -6,6 +6,12 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 export const metadata: Metadata = {
+  openGraph: {
+    type: "article",
+    title: "SL立看板とは？種類・サイズ・選び方の完全ガイド｜工事現場の必需品【2026年版】",
+    url: "/articles/sl-standing-sign-board-selection-guide",
+    images: ["/articles/sl-sign-board/hero.jpg"],
+  },
   title: "SL立看板とは？種類・サイズ・選び方の完全ガイド｜工事現場の必需品【2026年版】",
   description:
     "SL立看板（工事用立看板）の意味・サイズ（通常550/ハーフ275）・反射と無反射の違い・表示種類の選び方を、道路工事の保安基準に沿って現場担当者向けに解説。全面通行止・片側交互通行・工事中などの定番表示から、無地の書き込み用鉄枠看板、KYボード、マンガ標識まで用途別に紹介します。",
@@ -673,10 +679,6 @@ export default function Page() {
               publisher: {
                 "@type": "Organization",
                 name: "作業用品ナビ",
-                logo: {
-                  "@type": "ImageObject",
-                  url: "https://www.sagyou-navi.com/logo.png",
-                },
               },
               mainEntityOfPage: {
                 "@type": "WebPage",

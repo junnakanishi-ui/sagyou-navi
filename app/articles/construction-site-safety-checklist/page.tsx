@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "construction-site-safety-checklist";
-const ARTICLE_URL = `https://sagyou-navi.com/articles/${SLUG}`;
+const ARTICLE_URL = `https://www.sagyou-navi.com/articles/${SLUG}`;
 const UTM = "utm_source=sagyou_navi";
 const TITLE =
   "建設現場の安全対策チェックリスト｜朝礼前・作業中・片付けまで確認すべき項目【2026年版】";
@@ -365,12 +365,12 @@ const articleSchema = {
   datePublished: "2026-07-27",
   dateModified: "2026-07-27",
   mainEntityOfPage: ARTICLE_URL,
-  image: [`https://sagyou-navi.com${HERO}`],
+  image: [`https://www.sagyou-navi.com${HERO}`],
   author: { "@type": "Organization", name: "作業用品ナビ編集部" },
   publisher: {
     "@type": "Organization",
     name: "作業用品ナビ",
-    url: "https://sagyou-navi.com",
+    url: "https://www.sagyou-navi.com",
   },
 };
 
@@ -382,13 +382,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 1,
       name: "作業用品ナビ",
-      item: "https://sagyou-navi.com",
+      item: "https://www.sagyou-navi.com",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "記事一覧",
-      item: "https://sagyou-navi.com/articles",
+      item: "https://www.sagyou-navi.com/articles",
     },
     {
       "@type": "ListItem",

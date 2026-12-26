@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "drainage-pipe-leak-test-method";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 /* 記事画像（未配置のため本文はコメントアウト。配置後に有効化） */
@@ -21,11 +21,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "排水管の漏れ試験とは？満水試験・空圧試験の違いと記録方法を解説｜作業用品ナビ",
+    "排水管の漏れ試験とは？満水試験・空圧試験の違いと記録方法を解説",
   description:
     "排水管の漏れ試験について、満水試験と空圧試験の違い、現場条件に応じた選び方、試験前の準備、測定値・周囲温度・写真の記録方法を解説。排水管試験を自動計測・グラフ化できる試験器も紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/drainage-pipe-leak-test-method",
     title:
       "排水管の漏れ試験とは？満水試験・空圧試験の違いと記録方法を解説",
     description:

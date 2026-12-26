@@ -40,13 +40,14 @@ const PALLET_SEARCH_URL =
 
 export const metadata: Metadata = {
   title:
-    "はしごと脚立の違いとは？JIS・SG規格と「天板に乗ってはいけない」理由｜作業用品ナビ",
+    "はしごと脚立の違いとは？JIS・SG規格と「天板に乗ってはいけない」理由",
   description:
     "はしごと脚立の違い、脚立の天板に乗ってはいけない理由、JIS・SG・Aマークの見方を法人現場向けに解説。脚立・はしご・作業用踏台・足場台・手すり付き踏台の使い分けや、倉庫・工場・店舗での選定チェックリストも紹介します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/ladder-stepladder-difference",
     title:
       "はしごと脚立の違いとは？JIS・SG規格と「天板に乗ってはいけない」理由",
     description:
@@ -260,7 +261,7 @@ const articleJsonLd = {
     "はしごと脚立の違いとは？JIS・SG規格と「天板に乗ってはいけない」理由",
   description:
     "はしごと脚立の違い、脚立の天板に乗ってはいけない理由、JIS・SG・Aマークの見方を法人現場向けに解説。",
-  image: "https://sagyou-navi.com/ladder-stepladder-difference-hero.jpg",
+  image: "https://www.sagyou-navi.com/ladder-stepladder-difference-hero.jpg",
   datePublished: "2026-06-18",
   author: {
     "@type": "Organization",

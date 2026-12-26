@@ -6,6 +6,12 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 export const metadata: Metadata = {
+  openGraph: {
+    type: "article",
+    title: "黒球式熱中症指数計とは？選び方・使い方・義務化対応の完全ガイド【2026年版】",
+    url: "/articles/black-globe-wbgt-meter-selection-guide",
+    images: ["/articles/black-globe-wbgt/hero.jpg"],
+  },
   title: "黒球式熱中症指数計とは？選び方・使い方・義務化対応の完全ガイド【2026年版】",
   description:
     "黒球式熱中症指数計（WBGT計）は屋外の直射日光下でも正しく暑さ指数を測れる唯一のタイプ。2025年6月施行の熱中症対策義務化にも直結する必須アイテムです。仕組み・普通の温度計との違い・JIS B 7922:2023 クラス2の見方・工場や建設現場での選び方・配置台数の考え方までを、現場担当者向けに具体解説します。",
@@ -830,10 +836,6 @@ export default function Page() {
               publisher: {
                 "@type": "Organization",
                 name: "作業用品ナビ",
-                logo: {
-                  "@type": "ImageObject",
-                  url: "https://www.sagyou-navi.com/logo.png",
-                },
               },
               mainEntityOfPage: {
                 "@type": "WebPage",

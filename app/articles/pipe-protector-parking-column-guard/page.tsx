@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "パイププロテクター（柱ガード）の役割・サイズの選び方（Φ60.5〜Φ120）・設置方法を解説。駐車場の柱と車両を守る安全対策アイテムから、駐車禁止看板・車止めシール・EV充電案内まで必要なグッズを網羅しました。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: `${SITE_URL}/articles/${SLUG}`,
     title:
       "パイププロテクターとは？駐車場の柱ガード・安全対策アイテムを徹底解説",
     description:

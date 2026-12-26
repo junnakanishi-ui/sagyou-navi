@@ -10,7 +10,7 @@ import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
 import { ProductShelf, productCount } from "./product-shelf";
 import "./comparison.css";
 
-const site = "https://sagyou-navi.com";
+const site = "https://www.sagyou-navi.com";
 const url = site + guide.path;
 const published = guide.date + "T13:30:00+09:00";
 const images = "/images/articles/welding-spark-protection-sheet-selection/";

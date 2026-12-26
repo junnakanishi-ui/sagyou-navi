@@ -28,13 +28,15 @@ const YQ = STORE_LINKS.yahoo;
 
 export const metadata: Metadata = {
   title:
-    "脚立は2mまで？高所作業の法律と現場で選ぶべき足場台・踏み台の違い｜作業用品ナビ",
+    "脚立は2mまで？高所作業の法律と現場で選ぶべき足場台・踏み台の違い",
   description:
     "脚立は2m以上だと法律で禁止？労働安全衛生規則518条の考え方をもとに、脚立・踏み台・作業用踏台・足場台・手すり付き踏台の違いと、法人現場での安全な選び方をわかりやすく解説します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/stepladder-height-law",
+    images: ["/images/articles/stepladder-height-law-hero.jpg"],
     title:
       "脚立は2mまで？高所作業の法律と現場で選ぶべき足場台・踏み台の違い",
     description:

@@ -10,7 +10,7 @@ import "./rental-guide.css";
 
 const TITLE = "安全用品レンタルは短期でも使える？料金・購入比較と見積もりの準備";
 const DESCRIPTION = "工事・イベントの安全用品レンタルを検討する方へ。カラーコーン・バリケード・工事看板などの選び方、短期利用の確認点、配送回収を含む料金の比較、購入との使い分けを解説。見積もり依頼文のテンプレート付き。";
-const URL = `https://sagyou-navi.com${RENTAL_PATH}`;
+const URL = `https://www.sagyou-navi.com${RENTAL_PATH}`;
 const IMG = "/images/articles/safety-supplies-rental-guide/";
 const DATE = "2026-11-10";
 
@@ -51,8 +51,8 @@ function Cta({ placement, title, children }: { placement: string; title: string;
 
 export default function SafetySuppliesRentalGuide() {
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: DESCRIPTION, image: [`https://sagyou-navi.com${IMG}rental-yard.webp`], datePublished: `${DATE}T09:00:00+09:00`, dateModified: `${DATE}T09:00:00+09:00`, mainEntityOfPage: URL, author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://sagyou-navi.com/about" }, publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
-    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "ホーム", item: "https://sagyou-navi.com" }, { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://sagyou-navi.com/articles" }, { "@type": "ListItem", position: 3, name: "安全用品レンタルガイド", item: URL }] },
+    { "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: DESCRIPTION, image: [`https://www.sagyou-navi.com${IMG}rental-yard.webp`], datePublished: `${DATE}T09:00:00+09:00`, dateModified: `${DATE}T09:00:00+09:00`, mainEntityOfPage: URL, author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://www.sagyou-navi.com/about" }, publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "ホーム", item: "https://www.sagyou-navi.com" }, { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://www.sagyou-navi.com/articles" }, { "@type": "ListItem", position: 3, name: "安全用品レンタルガイド", item: URL }] },
   ];
   return <>
     <SiteHeader />

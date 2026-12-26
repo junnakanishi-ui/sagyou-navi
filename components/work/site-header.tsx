@@ -7,7 +7,7 @@ import { useState } from "react";
 const navItems = [
   { label: "カテゴリ", href: "/#categories" },
   { label: "記事一覧", href: "/articles" },
-  { label: "作業用品ナビとは", href: "/#about" },
+  { label: "現場別に探す", href: "/#field" },
   { label: "安全用品の手配", href: "/articles/safety-equipment-planning" },
   { label: "運営者情報", href: "/about" },
 ];
@@ -49,10 +49,10 @@ export function SiteHeader() {
 
         <div className="hidden md:flex">
           <Link
-            href="/articles"
+            href="/articles#find"
             className="rounded-lg bg-foreground px-4 py-2 text-sm font-bold text-brand transition hover:bg-foreground/90"
           >
-            記事を読む
+            記事を検索
           </Link>
         </div>
 
@@ -88,7 +88,7 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               className="mt-2 rounded-lg bg-foreground px-4 py-3 text-center text-sm font-bold text-brand"
             >
-              記事を読む
+              記事を検索
             </Link>
           </nav>
         </div>

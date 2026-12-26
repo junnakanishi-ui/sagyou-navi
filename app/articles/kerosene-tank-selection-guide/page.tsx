@@ -1,3 +1,5 @@
+import { SafetyGuideLink } from "@/components/article/safety-guide-link";
+import { FieldConsult } from "@/components/article/field-consult";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -13,14 +15,15 @@ const canonicalUrl = `${siteUrl}/articles/${slug}`;
 const imgBase = `/images/articles/${slug}`;
 const heroImage = `${imgBase}/kerosene-tank-selection-hero.webp`;
 const EXT_REL = "nofollow sponsored noopener noreferrer";
+const updated = productData.updatedAt;
 const published = "2026-09-18";
 
 const title =
-  "灯油タンクの選び方｜室内用・屋外用の違い、25L・50L・90Lの目安とホームタンクの選定ポイント【2026年版】";
+  "灯油タンクの容量は何リットル？屋外・室内用6機種の寸法と型番の見方";
 const h1 = title;
-const shortTitle = "灯油タンクの選び方｜室内用・屋外用と容量目安";
+const shortTitle = "灯油タンクの容量と寸法を6機種で比較";
 const description =
-  "灯油タンクの選び方を、室内用・屋外用の違い、25L・50L・90Lの容量目安、壁ピタ・レギュラー・ホームタンクの違いまで分かりやすく解説。設置場所から順に決めると失敗しにくいです。";
+  "灯油タンクの容量を銘板と品番で調べる方法を紹介。屋外用の95型は何リットル入る？ 屋外用88L・89Lと室内用22L・50L・90Lの6機種を、写真・間口・奥行・高さで比較できます。";
 
 export const metadata: Metadata = {
   title,
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "作業用品ナビ",
     type: "article",
     publishedTime: published,
-    modifiedTime: published,
+    modifiedTime: updated,
     images: [
       {
         url: `${siteUrl}${heroImage}`,
@@ -57,6 +60,7 @@ type Product = {
   short: string;
   type: string;
   capacity: string;
+  dimensions: string;
   place: string;
   shape: string;
   feature: string;
@@ -85,8 +89,8 @@ const selectAxes = [
   },
   {
     no: "2",
-    title: "容量（25L / 50L / 90L前後）",
-    body: "使用量と給油回数のバランスで選ぶ。迷ったら90L前後が比較しやすい。",
+    title: "容量（22L / 50L / 90L前後）",
+    body: "使用量と給油回数のバランスで選ぶ。給油記録から1週間の使用量を調べる。",
   },
   {
     no: "3",
@@ -102,15 +106,15 @@ const selectAxes = [
 
 const indoorOutdoorRows = [
   ["向く場所", "事務所・休憩室・バックヤード", "倉庫・工場・作業場・施設外壁"],
-  ["容量の目安", "25L / 50L / 90L", "88L〜95型など90L前後が多い"],
+  ["容量の目安", "22L / 50L / 90L", "掲載機種は88L・89L"],
   ["選び方の要点", "省スペース・室内動線", "壁ピタ／レギュラー・バルブ仕様"],
   ["向くニーズ", "少量〜中量、給油動線を短くしたい", "使用量が多い、屋内スペースを空けたい"],
 ];
 
 const capacityRows = [
-  ["25L前後", "使用量が少ない／省スペース優先", "DK25S"],
+  ["22L", "使用量が少ない／省スペース優先", "DK25S"],
   ["50L前後", "給油回数を減らしつつ大きすぎない", "DK50ST"],
-  ["90L前後", "使用量が多い／屋外設置を前提にしやすい", "DK90ST / OT95S系 / OT95SW系 / HT95系"],
+  ["90L前後", "使用量が多い。室内・屋外の区別に注意", "DK90ST / OT95S系 / OT95SW系 / HT95系"],
 ];
 
 const failItems = [
@@ -138,8 +142,8 @@ const faqs = [
     a: "室内用は室内設置を前提にした比較的コンパクトなモデルが中心です。屋外用はホームタンクとして容量が大きく、壁ピタ／レギュラーやバルブ仕様など、設置形状・供給仕様まで選びやすい傾向があります。",
   },
   {
-    q: "25L・50L・90Lはどう選べばいいですか？",
-    a: "少量運用・省スペースなら25L、扱いやすさと容量のバランスなら50L、使用量が多い・給油回数を減らしたいなら90L前後が目安です。",
+    q: "灯油タンクの25型・95型は、何リットル入りますか？",
+    a: "掲載したダイケンの25型DK25Sの容量は22L、95型HT95NSの容量は89Lです。機種ごとに銘板の品番で仕様表の容量を確認してください。",
   },
   {
     q: "壁ピタタイプとは何ですか？",
@@ -174,7 +178,7 @@ const articleJsonLd = {
   description,
   image: [`${siteUrl}${heroImage}`],
   datePublished: published,
-  dateModified: published,
+  dateModified: updated,
   author: {
     "@type": "Organization",
     name: "作業用品ナビ編集部",
@@ -271,7 +275,7 @@ function SectionImage({
           alt={alt}
           fill
           className={`object-cover${brighten ? " brightness-[1.05]" : ""}`}
-          sizes="(max-width: 1024px) 100vw, 850px"
+          sizes="(max-width: 1024px) 100vw, 1100px"
         />
       </div>
     </figure>
@@ -291,6 +295,26 @@ function PrimaryCta({ label }: { label?: string }) {
   );
 }
 
+function CapacityCards({ place }: { place: string }) {
+  return (
+    <ul data-field-panel="" className="my-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
+      {products.filter(p => p.place === place).map(p =>
+        <li key={p.id} className="min-w-0 max-sm:last:col-span-2 max-sm:last:[&>a]:grid max-sm:last:[&>a]:grid-cols-2 max-sm:last:[&_img]:row-span-4 max-sm:last:[&_img]:self-center">
+          <SafetyGuideLink article={slug} placement={"capacity-" + p.id} destination={p.url} sponsored
+            className="flex h-full flex-col rounded-xl border border-emerald-900/20 p-3 text-emerald-950 hover:border-emerald-700">
+            <Image src={p.image} alt={p.name} width={320} height={320} sizes="(max-width:640px) 43vw, 290px"
+              className="aspect-square h-auto w-full object-contain" />
+            <strong className="mt-2 text-xl">{p.capacity}</strong>
+            <span className="text-sm font-bold">{p.short}</span>
+            <span className="mb-3 mt-1 text-sm leading-6">{p.shape}<br />{p.dimensions}</span>
+            <span className="mt-auto rounded-lg bg-[#a2381c] px-1 py-2 text-center text-sm font-bold text-white">楽天で見る ↗</span>
+          </SafetyGuideLink>
+        </li>
+      )}
+    </ul>
+  );
+}
+
 function ProductCard({
   product,
   priority = false,
@@ -301,7 +325,8 @@ function ProductCard({
   return (
     <article className="rounded-2xl border border-gray-300 bg-white p-5 shadow-sm md:p-6">
       <div className="grid gap-5 md:grid-cols-[180px_1fr] md:items-start">
-        <div className="overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
+        <SafetyGuideLink destination={product.url} article={slug} placement={"image-" + product.id} sponsored
+          className="block overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
           <Image
             src={product.image}
             alt={`${product.short}の商品画像`}
@@ -310,7 +335,7 @@ function ProductCard({
             priority={priority}
             className="h-auto w-full object-contain p-3"
           />
-        </div>
+        </SafetyGuideLink>
         <div>
           <div className="flex flex-wrap gap-2">
             <span className="inline-flex rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-950">
@@ -342,14 +367,11 @@ function ProductCard({
               </div>
             ) : null}
           </dl>
-          <a
-            href={product.url}
-            target="_blank"
-            rel={EXT_REL}
+          <SafetyGuideLink destination={product.url} article={slug} placement={"button-" + product.id} sponsored
             className="mt-5 inline-flex min-h-12 items-center justify-center rounded-xl bg-orange-600 px-5 py-3 text-[16px] font-bold text-white hover:bg-orange-700"
           >
-            商品ページを見る →
-          </a>
+            楽天市場で仕様と価格を見る →
+          </SafetyGuideLink>
         </div>
       </div>
     </article>
@@ -358,10 +380,7 @@ function ProductCard({
 
 function ProductTableCell({ product }: { product: Product }) {
   return (
-    <a
-      href={product.url}
-      target="_blank"
-      rel={EXT_REL}
+    <SafetyGuideLink destination={product.url} article={slug} placement={"table-" + product.id} sponsored
       className="group flex min-w-[16rem] items-start gap-3 text-gray-900 no-underline"
     >
       <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white">
@@ -381,7 +400,7 @@ function ProductTableCell({ product }: { product: Product }) {
           {product.type} / {product.capacity}
         </span>
       </span>
-    </a>
+    </SafetyGuideLink>
   );
 }
 
@@ -428,59 +447,46 @@ export default function Page() {
           </nav>
         </div>
 
-        <article className="mx-auto max-w-[850px] px-4 pb-16 sm:px-6">
+        <article className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
           <header>
             <div className="inline-flex rounded-full bg-orange-100 px-3 py-1 text-sm font-bold text-orange-950">
-              作業用品ナビ編集部 / 2026年9月18日更新
+              作業用品ナビ編集部 / 2026年12月26日更新
             </div>
             <h1 className={cls.h1}>{h1}</h1>
             <P>
-              冬場の事務所や倉庫、作業場、店舗で石油ストーブや石油ファンヒーターを使っていると、灯油の補充が意外と手間になります。ポリタンクでその都度給油していると、運搬の回数が増えたり、保管スペースが散らかったり、給油のタイミング管理が面倒になったりしがちです。
+              屋外の灯油タンクが何リットル入るかを調べるには、本体の銘板にある品番と、仕様表の<strong>「容量（L）」</strong>を照合します。たとえばダイケンの<strong>HT95NSは95型で、容積99L、容量89L</strong>。型名の数字や容積とは異なります。
             </P>
             <P>
-              そこで検討したいのが、据え置き型の
-              <Mark>灯油タンク</Mark>
-              です。ただし「何でも同じ」ではありません。室内向きの角型タンクもあれば、屋外に設置するホームタンクもあり、容量も
-              <Mark>25L・50L・90L前後</Mark>
-              で大きく変わります。
+              すでに灯油が残っていれば、入る量はさらに少なくなります。給油の際は残量とメーカーの指示を確認してください。設置済みのタンクなら、品番を撮って給油業者に見せると確認がスムーズです。
             </P>
-            <P>
-              この記事では、まず
-              <strong>室内用か屋外用か</strong>
-              を決め、次に容量、そのうえで壁ピタ・レギュラー・バルブ仕様まで順番に整理します。灯油タンク一覧へ進む前に、「自分に合う選び方」をここで固めていきましょう。
-            </P>
-            <SectionImage
-              src={heroImage}
-              alt="室内用角型灯油タンクと屋外用ホームタンクの設置イメージ"
-            />
+            <nav className="my-5 flex flex-wrap gap-x-5 gap-y-3 font-bold text-emerald-800 underline underline-offset-4">
+              <a href="#key-points">屋外用の容量・寸法を見る</a>
+              <a href="#indoor-size">室内用の容量を見る</a>
+              <a href="#products">6機種の仕様を比較する</a>
+            </nav>
           </header>
-
-          {/* 要点ボックス */}
-          <section className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-6">
-            <H2 id="key-points">まず結論｜灯油タンクは「室内用か屋外用か」を先に決める</H2>
+          <section className="my-8">
+            <H2 id="key-points">屋外用の容量と寸法を比較</H2>
             <P>
-              灯油タンク選びで最初に見るべきなのは、容量ではなく
-              <Mark>設置場所</Mark>
-              です。
+              壁際の通路が狭い場合、容量の差が1Lでも、機種によって奥行きは大きく変わります。下の壁ピタタイプは奥行312mm、レギュラータイプは482mmで、差は17cmです。給油口の上や配管・点検に必要な空間も施工店と確認しましょう。
             </P>
-            <Ul>
-              <li>
-                室内に置くなら、<strong>室内用角型灯油タンク</strong>
-                （25L / 50L / 90L）
-              </li>
-              <li>
-                屋外に置くなら、<strong>ホームタンク</strong>
-                （88L〜95型など90L前後）
-              </li>
-              <li>
-                迷ったら<strong>90L前後</strong>が比較しやすい基準になる
-              </li>
-              <li>
-                屋外用は<strong>壁ピタかレギュラーか</strong>
-                、バルブ仕様・小出し方法まで確認する
-              </li>
-            </Ul>
-            <PrimaryCta />
+            <CapacityCards place="屋外" />
+            <p className="text-sm leading-7 text-slate-700">寸法は間口 × 奥行 × 高さ（mm）です。HT95NSの高さは脚の設定で変わります。価格と在庫は各商品の楽天市場店でご確認ください。</p>
+            <H3 id="indoor-size">室内用の25型・50型・90型は何リットル？</H3>
+            <P>ダイケンのDK25Sは25型で容積25L、容量22Lです。DK50STとDK90STは間口と奥行が同じで、高さが313mm違います。床の寸法だけで決めず、給油する人の手が届くかも確認しましょう。</P>
+            <CapacityCards place="室内" />
+            <p className="mt-5 text-sm leading-7 text-slate-700">
+              容量・寸法は各品番の販売仕様を参照。メーカーの
+              <a className="underline" href="https://www.daiken.ne.jp/blog/detail.html?id=11688">ダイケンのホームタンク解説</a>と
+              <a className="underline" href="https://www.ot-matto.co.jp/oiltank/">オーティ・マットーの仕様表</a>もご確認ください。
+              貯蔵量・場所によって設備や届出の条件が変わります。
+              <a className="underline" href="https://www.city.otaru.lg.jp/docs/2020101100568/">小樽市の案内</a>は一例です。新設・増設前に、設置場所を管轄する消防署と施工業者にご確認ください。
+            </p>
+            <FieldConsult slug={slug}
+              title="現場の詰所や倉庫で冬支度を進める方へ"
+              text="暖房器具のほか、防寒着や出入口の凍結対策品も必要なら、人数・拠点数・希望納期をまとめてグリーンクロスにご相談ください。"
+              label="防寒用品の一括手配を相談する" />
+            <SectionImage src={heroImage} alt="室内用角型灯油タンクと屋外用ホームタンクの設置イメージ" />
           </section>
 
           {/* 選定4チェック */}
@@ -600,16 +606,11 @@ export default function Page() {
 
           {/* 容量 */}
           <section>
-            <H2 id="capacity">容量はどう選ぶ？25L・50L・90Lの目安</H2>
+            <H2 id="capacity">必要な容量の目安は？ 給油記録から計算する方法</H2>
             <P>
-              設置場所が決まったら、次は容量です。ここでは大まかな目安を整理します。
+              前回と同じ残量になるまでに使った灯油の量を、使用した日数で割ります。たとえば7日間で28Lなら1日平均4L。次の給油まで10日空くと、単純計算で40Lを使う見込みです。容量22Lの機種では途中の給油が必要です。50Lの機種でも、寒い日の消費量や配送の遅れを見込んで給油時期を決めましょう。
             </P>
-            <SectionImage
-              src={`${imgBase}/kerosene-tank-capacity.webp`}
-              alt="25L・50L・90L前後の灯油タンク容量比較イメージ"
-            />
-
-            <H3 id="cap-25">25Lが向くケース</H3>
+            <H3 id="cap-25">25型（DK25S・容量22L）が向くケース</H3>
             <Ul>
               <li>使用量が少ない</li>
               <li>小型暖房機器が中心</li>
@@ -619,7 +620,7 @@ export default function Page() {
 
             <H3 id="cap-50">50Lが向くケース</H3>
             <Ul>
-              <li>25Lでは少し心許ない</li>
+              <li>22Lでは給油の頻度が高すぎる</li>
               <li>給油回数を減らしたい</li>
               <li>ただし90Lほど大きくなくてよい</li>
               <li>室内に置きつつ運用効率も上げたい</li>
@@ -627,7 +628,7 @@ export default function Page() {
 
             <H3 id="cap-90">90L前後が向くケース</H3>
             <Ul>
-              <li>屋外設置を前提にしたい</li>
+              <li>屋外用を探している場合は、設置条件に合う屋外専用機を選ぶ</li>
               <li>暖房シーズンにしっかり使う</li>
               <li>倉庫・工場・農業施設・作業場で運用したい</li>
               <li>給油回数をできるだけ減らしたい</li>
@@ -921,7 +922,7 @@ export default function Page() {
             </P>
             <Ol>
               <li>設置場所</li>
-              <li>容量（25L / 50L / 90L前後）</li>
+              <li>容量（22L / 50L / 90L前後）</li>
               <li>形状（壁ピタ / レギュラー / 角型）</li>
               <li>給油・小出しのしやすさ</li>
             </Ol>

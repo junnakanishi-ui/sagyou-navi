@@ -25,13 +25,15 @@ const HEAT_LIST_URL = `${YQ}eab32ec7ce6.html`;
 
 export const metadata: Metadata = {
   title:
-    "倉庫作業の熱中症対策｜工場扇・スポットクーラー・冷却ベストで現場を守る方法｜作業用品ナビ",
+    "倉庫作業の熱中症対策｜工場扇・スポットクーラー・冷却ベストで現場を守る方法",
   description:
     "倉庫作業の熱中症対策を、WBGT測定・工場扇・スポットクーラー・冷却ベスト・休憩所整備・2025年義務化対応の観点で解説。エリア別に法人が準備すべき暑さ対策用品と運用チェックリストを整理します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/warehouse-heatstroke-taisaku",
+    images: ["/images/articles/warehouse-heatstroke-prevention-hero.jpg"],
     title:
       "倉庫作業の熱中症対策｜工場扇・スポットクーラー・冷却ベストで現場を守る方法",
     description:

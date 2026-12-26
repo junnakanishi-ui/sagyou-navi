@@ -46,13 +46,14 @@ const HEATSTROKE_LIST_URL =
 
 export const metadata: Metadata = {
   title:
-    "プラチェーンとコーンバーの違い｜駐車場・通路・立入禁止エリアの区画用品はどっちが良い？｜作業用品ナビ",
+    "プラチェーンとコーンバーの違い｜駐車場・通路・立入禁止エリアの区画用品はどっちが良い？",
   description:
     "プラチェーンとコーンバーの違いを、駐車場・通路・工事現場・イベント・立入禁止エリアの用途別に解説。直線区画に向くコーンバー、長距離や曲線導線に向くプラチェーンの選び方、色・長さ・ジョイント・コーンリングの注意点まで法人向けに整理します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/plastic-chain-vs-cone-bar",
     title:
       "プラチェーンとコーンバーの違い｜駐車場・通路・立入禁止エリアの区画用品はどっちが良い？",
     description:
@@ -236,7 +237,7 @@ const articleJsonLd = {
   description:
     "プラチェーンとコーンバーの違いを、駐車場・通路・工事現場・イベント・立入禁止エリアの用途別に解説。直線区画に向くコーンバー、長距離や曲線導線に向くプラチェーンの選び方を整理します。",
   image:
-    "https://sagyou-navi.com/images/articles/plastic-chain-cone-bar-selection-hero.jpg",
+    "https://www.sagyou-navi.com/images/articles/plastic-chain-cone-bar-selection-hero.jpg",
   datePublished: "2026-06-18",
   author: {
     "@type": "Organization",

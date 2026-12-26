@@ -6,16 +6,17 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "kartio-folding-fixed-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles/kartio-folding-fixed-selection";
 
 export const metadata: Metadata = {
   title:
-    "カルティオは折りたたみ・固定どっちを選ぶ？ストッパー付き・ビッグ・ミニの使い分け｜作業用品ナビ",
+    "カルティオは折りたたみ・固定どっちを選ぶ？ストッパー付き・ビッグ・ミニの使い分け",
   description:
     "カルティオの折りたたみハンドル・固定ハンドル・ストッパー付きの違いを解説。通常カルティオ、カルティオビッグ、カルティオミニweego、オフロード仕様の使い分けを、倉庫・工場・店舗バックヤード・施設管理など現場別にわかりやすく紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/kartio-folding-fixed-selection",
     title:
       "カルティオは折りたたみ・固定どっちを選ぶ？ストッパー付き・ビッグ・ミニの使い分け",
     description:

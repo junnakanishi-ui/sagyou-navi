@@ -6,16 +6,17 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "farm-forest-bear-safety";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 export const metadata: Metadata = {
   title:
-    "農作業・山林作業の熊対策用品｜鈴・ホイッスル・スプレー・電気柵の備え｜作業用品ナビ",
+    "農作業・山林作業の熊対策用品｜鈴・ホイッスル・スプレー・電気柵の備え",
   description:
     "農作業・山林作業・現場巡回で備えたい熊対策用品を解説。熊よけ鈴、電子ホイッスル、強力ライト、熊よけスプレー、忌避剤、電気柵、防獣機器まで、遭遇リスクを下げる備品と現場ルールを法人向けに整理します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/farm-forest-bear-safety",
     title:
       "農作業・山林作業の熊対策用品｜鈴・ホイッスル・スプレー・電気柵の備え",
     description:

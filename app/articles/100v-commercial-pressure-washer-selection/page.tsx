@@ -8,7 +8,7 @@ import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "100v-commercial-pressure-washer-selection";
 const UTM = "utm_source=sagyou_navi";
-const ARTICLE_URL = `https://sagyou-navi.com/articles/${SLUG}`;
+const ARTICLE_URL = `https://www.sagyou-navi.com/articles/${SLUG}`;
 
 function buildUrl(url: string, utm: string): string {
   if (!url) return url;
@@ -423,7 +423,7 @@ const articleSchema = {
   description:
     "工場・車両・ビルメン向けに、100V業務用高圧洗浄機を圧力、水量、周波数、自吸、連続使用、ホース、排水から比較する実務ガイド。",
   image: [
-    `https://sagyou-navi.com/images/${SLUG}/commercial-pressure-washer-factory-hero.jpg`,
+    `https://www.sagyou-navi.com/images/${SLUG}/commercial-pressure-washer-factory-hero.jpg`,
   ],
   datePublished: "2026-07-23",
   dateModified: "2026-07-23",
@@ -435,7 +435,7 @@ const articleSchema = {
   publisher: {
     "@type": "Organization",
     name: "作業用品ナビ",
-    url: "https://sagyou-navi.com/",
+    url: "https://www.sagyou-navi.com/",
   },
 };
 
@@ -447,13 +447,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 1,
       name: "作業用品ナビ",
-      item: "https://sagyou-navi.com/",
+      item: "https://www.sagyou-navi.com/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "記事一覧",
-      item: "https://sagyou-navi.com/articles",
+      item: "https://www.sagyou-navi.com/articles",
     },
     {
       "@type": "ListItem",

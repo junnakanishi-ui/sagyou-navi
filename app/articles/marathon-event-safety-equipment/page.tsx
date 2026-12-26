@@ -12,7 +12,7 @@ import "./marathon.css";
 
 const TITLE = "マラソン大会の運営備品チェックリスト｜コーン・フェンス・案内看板の準備";
 const DESCRIPTION = "マラソン大会の主催者・運営担当者向けに、安全保安用品を使う場所別に整理。コーンとフェンスの使い分け、案内看板の原稿、必要数の確認、レンタル・納品・撤去の打ち合わせまで、準備の順番に沿って解説します。";
-const URL = `https://sagyou-navi.com${MARATHON_PATH}`;
+const URL = `https://www.sagyou-navi.com${MARATHON_PATH}`;
 const IMG = "/images/articles/marathon-event-safety-equipment/";
 const DATE = "2026-11-14";
 const POLICE = "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html";
@@ -68,12 +68,12 @@ function Cta({ placement, title, children }: { placement: string; title: string;
 export default function MarathonEventSafetyEquipment() {
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: DESCRIPTION,
-      image: [`https://sagyou-navi.com${IMG}course-crossing.webp`], datePublished: `${DATE}T09:00:00+09:00`, dateModified: `${DATE}T09:00:00+09:00`, mainEntityOfPage: URL,
-      author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://sagyou-navi.com/about" },
+      image: [`https://www.sagyou-navi.com${IMG}course-crossing.webp`], datePublished: `${DATE}T09:00:00+09:00`, dateModified: `${DATE}T09:00:00+09:00`, mainEntityOfPage: URL,
+      author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://www.sagyou-navi.com/about" },
       publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "ホーム", item: "https://sagyou-navi.com" },
-      { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://sagyou-navi.com/articles" },
+      { "@type": "ListItem", position: 1, name: "ホーム", item: "https://www.sagyou-navi.com" },
+      { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://www.sagyou-navi.com/articles" },
       { "@type": "ListItem", position: 3, name: "マラソン大会の運営備品", item: URL },
     ] },
   ];

@@ -55,13 +55,14 @@ const GC_FAN_URL =
 
 export const metadata: Metadata = {
   title:
-    "倉庫作業の夏服装はどう選ぶ？動きやすい作業着・冷却ベスト・空調服と効率化用品の選び方｜作業用品ナビ",
+    "倉庫作業の夏服装はどう選ぶ？動きやすい作業着・冷却ベスト・空調服と効率化用品の選び方",
   description:
     "夏の倉庫作業では、涼しさだけでなく動きやすさ・安全性・汗処理・作業効率を考えた服装選びが重要です。冷感インナー、空調服、冷却ベスト、空調つなぎの使い分けから、台車・ハンドパレット・作業台による負担軽減まで、法人担当者向けに実務チェックリスト付きで解説します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/warehouse-summer-workwear",
     title:
       "倉庫作業の夏服装はどう選ぶ？動きやすい作業着・冷却ベスト・空調服と効率化用品の選び方",
     description:
@@ -78,7 +79,7 @@ const articleJsonLd = {
     "倉庫作業の夏服装はどう選ぶ？動きやすい作業着・冷却ベスト・空調服と効率化用品の選び方",
   description:
     "夏の倉庫作業では、涼しさだけでなく動きやすさ・安全性・汗処理・作業効率を考えた服装選びが重要です。冷感インナー、空調服、冷却ベスト、空調つなぎの使い分けから、台車・ハンドパレット・作業台による負担軽減まで、法人担当者向けに実務チェックリスト付きで解説します。",
-  image: "https://sagyou-navi.com/images/articles/warehouse-summer-workwear-hero.jpg",
+  image: "https://www.sagyou-navi.com/images/articles/warehouse-summer-workwear-hero.jpg",
   datePublished: "2026-06-17",
   author: {
     "@type": "Organization",
@@ -88,14 +89,10 @@ const articleJsonLd = {
   publisher: {
     "@type": "Organization",
     name: "作業用品ナビ",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://sagyou-navi.com/logo.png",
-    },
   },
   mainEntityOfPage: {
     "@type": "WebPage",
-    "@id": `https://sagyou-navi.com/articles/${SLUG}`,
+    "@id": `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
 };
 

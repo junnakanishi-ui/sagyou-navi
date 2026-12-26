@@ -12,14 +12,17 @@ const sites: Record<string, string> = {
   "item.rakuten.co.jp": "rakuten",
 };
 
-export function SafetyGuideLink({ destination, article, placement, className, children }: {
+export function SafetyGuideLink({ destination, article, placement, className, sponsored, children }: {
   destination: string;
   article: string;
   placement: string;
   className?: string;
+  sponsored?: boolean;
   children: ReactNode;
 }) {
-  return <a href={safetyGuideUrl(destination, article, placement)} className={className} onClick={() => {
+  return <a href={safetyGuideUrl(destination, article, placement)} className={className}
+    rel={sponsored ? "nofollow sponsored noopener noreferrer" : undefined}
+    target={sponsored ? "_blank" : undefined} onClick={() => {
     if (process.env.NODE_ENV === "production") {
       const url = new URL(destination);
       track("safety_guide_outbound_click", {

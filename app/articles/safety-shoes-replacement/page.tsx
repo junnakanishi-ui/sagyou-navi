@@ -102,13 +102,14 @@ const cartProducts: ArticleProduct[] = [
 
 export const metadata: Metadata = {
   title:
-    "安全靴の交換時期はいつ？靴底・先芯・破れの見分け方と買い替え目安｜作業用品ナビ",
+    "安全靴の交換時期はいつ？靴底・先芯・破れの見分け方と買い替え目安",
   description:
     "安全靴の交換時期を、靴底の摩耗・先芯の露出・破れ・靴底の剥がれ・強い衝撃などのチェックポイントから解説。現場責任者・購買担当者向けに、点検チェックリスト、交換ルール、買い替え候補、台車活用による負担軽減まで整理します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/safety-shoes-replacement",
     title:
       "安全靴の交換時期はいつ？靴底・先芯・破れの見分け方と買い替え目安",
     description:
@@ -126,7 +127,7 @@ const articleJsonLd = {
   description:
     "安全靴の交換時期を、靴底の摩耗・先芯の露出・破れ・靴底の剥がれ・強い衝撃などのチェックポイントから解説。現場責任者・購買担当者向けに、点検チェックリスト、交換ルール、買い替え候補、台車活用による負担軽減まで整理します。",
   image:
-    "https://sagyou-navi.com/images/articles/safety-shoes-replacement-hero.jpg",
+    "https://www.sagyou-navi.com/images/articles/safety-shoes-replacement-hero.jpg",
   datePublished: "2026-06-18",
   author: {
     "@type": "Organization",
@@ -136,14 +137,10 @@ const articleJsonLd = {
   publisher: {
     "@type": "Organization",
     name: "作業用品ナビ",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://sagyou-navi.com/logo.png",
-    },
   },
   mainEntityOfPage: {
     "@type": "WebPage",
-    "@id": `https://sagyou-navi.com/articles/${SLUG}`,
+    "@id": `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
 };
 

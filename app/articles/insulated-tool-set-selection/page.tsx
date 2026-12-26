@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "insulated-tool-set-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "絶縁工具セットの選び方｜電気工事・制御盤作業・EV整備で必要な工具一覧｜作業用品ナビ",
+    "絶縁工具セットの選び方｜電気工事・制御盤作業・EV整備で必要な工具一覧",
   description:
     "絶縁工具セットの選び方を、電気工事・制御盤作業・設備保全・EV整備などの現場別に解説。1000V対応、IEC60900、ドライバー・ペンチ・レンチ・圧着工具の使い分け、購入前の確認ポイント、法人向け備品チェックリストまで整理します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/insulated-tool-set-selection",
     title:
       "絶縁工具セットの選び方｜電気工事・制御盤作業・EV整備で必要な工具一覧",
     description:

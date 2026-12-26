@@ -11,7 +11,7 @@ import { FitCheck } from "./fit-check";
 import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
 import "./guide.css";
 
-const site = "https://sagyou-navi.com";
+const site = "https://www.sagyou-navi.com";
 const url = site + guide.path;
 const published = guide.date + "T16:30:00+09:00";
 const catalogue = "https://trusco.meclib.jp/library/books/orangebook2025_10/book/pdf/0715.pdf#page=1";

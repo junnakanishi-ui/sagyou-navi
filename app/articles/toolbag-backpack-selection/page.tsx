@@ -38,13 +38,14 @@ const TRUSCO_LIST_URL =
 
 export const metadata: Metadata = {
   title:
-    "ツールバッグとバックパックどっちが良い？工具の持ち運びを軽くする選び方｜作業用品ナビ",
+    "ツールバッグとバックパックどっちが良い？工具の持ち運びを軽くする選び方",
   description:
     "ツールバッグと工具用バックパックの違いを、電工・設備点検・屋外作業・イベント設営・出張作業向けに解説。工具の重量、移動距離、両手を空けたいか、出し入れのしやすさ、防水性、キャスター付きの必要性まで、法人現場向けの選び方チェックリスト付きで紹介します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/toolbag-backpack-selection",
     title:
       "ツールバッグとバックパックどっちが良い？工具の持ち運びを軽くする選び方",
     description:
@@ -157,7 +158,7 @@ const articleJsonLd = {
     "ツールバッグとバックパックどっちが良い？工具の持ち運びを軽くする選び方",
   description:
     "ツールバッグと工具用バックパックの違いを、電工・設備点検・屋外作業・イベント設営・出張作業向けに解説。",
-  image: "https://sagyou-navi.com/toolbag-backpack-selection-hero.jpg",
+  image: "https://www.sagyou-navi.com/toolbag-backpack-selection-hero.jpg",
   datePublished: "2026-06-18",
   author: {
     "@type": "Organization",

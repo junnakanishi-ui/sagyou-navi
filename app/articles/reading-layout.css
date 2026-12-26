@@ -31,3 +31,5 @@
   outline: 3px solid #047857;
   outline-offset: 4px;
 }
+
+.article-route :is(a, button, summary, input, textarea, select) { scroll-margin-block: 7rem; }

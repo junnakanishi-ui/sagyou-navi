@@ -23,13 +23,15 @@ const YQ = STORE_LINKS.yahoo;
 
 export const metadata: Metadata = {
   title:
-    "カルティオ MPK-720とMPK-780の違いは？新旧サイズ早見表で選ぶ軽量台車｜作業用品ナビ",
+    "カルティオ MPK-720とMPK-780の違いは？新旧サイズ早見表で選ぶ軽量台車",
   description:
     "カルティオMPK-720とMPK-780の違いを新旧比較表で整理。サイズ・荷重は同じで本質は「軽さ」。用途別早見表・選び方表・導入前チェックリストで現場に合う軽量台車を選べます。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/caritio-720-780-compare",
+    images: ["/images/articles/kartio-mpk720-mpk780-hero.jpg"],
     title:
       "カルティオ MPK-720とMPK-780の違いは？新旧サイズ早見表で選ぶ軽量台車",
     description:

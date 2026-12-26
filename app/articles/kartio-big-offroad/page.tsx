@@ -26,13 +26,15 @@ const YQ = STORE_LINKS.yahoo;
 
 export const metadata: Metadata = {
   title:
-    "カルティオビッグ・オフロードとは？悪路・段差に強い大型樹脂台車の使いどころ｜作業用品ナビ",
+    "カルティオビッグ・オフロードとは？悪路・段差に強い大型樹脂台車の使いどころ",
   description:
     "カルティオビッグ オフロードは悪路・段差に強い大型樹脂台車。ただし均等荷重100kgで、通常のカルティオビッグ400kgとは役割が違います。標準カルティオとの違い、路面別・シチュエーション別の選び方、選定ミス防止まで実務解説。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/kartio-big-offroad",
+    images: ["/images/articles/kartio-big-offroad-hero.jpg"],
     title:
       "カルティオビッグ・オフロードとは？悪路・段差に強い大型樹脂台車の使いどころ",
     description:

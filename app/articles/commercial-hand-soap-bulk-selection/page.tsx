@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: "業務用ハンドソープを箱買いする前に｜18L・20L・油汚れ用の選び方",
   description:
     "業務用ハンドソープを工場・法人で箱買いする際の選び方を解説。18L・20L・17kg BIB、泡・液体・スクラブ・固形、油・インキ・塗料汚れの違い、本体と詰替、使用量計算まで比較します。",
-  alternates: { canonical: "https://sagyou-navi.com/articles/commercial-hand-soap-bulk-selection" },
+  alternates: { canonical: "https://www.sagyou-navi.com/articles/commercial-hand-soap-bulk-selection" },
   openGraph: {
     title: "業務用ハンドソープを箱買いする前に｜18L・20L・油汚れ用の選び方",
     description:
       "工場・整備・印刷・塗装・多拠点法人向けに、大容量ハンドソープの選定と発注を実務目線で整理します。",
-    url: "https://sagyou-navi.com/articles/commercial-hand-soap-bulk-selection",
+    url: "https://www.sagyou-navi.com/articles/commercial-hand-soap-bulk-selection",
     type: "article",
     images: [{ url: "/images/commercial-hand-soap-bulk-selection/commercial-hand-soap-bulk-hero.jpg" }],
   },
@@ -27,8 +27,8 @@ function buildUrl(url: string, utm = UTM): string {
   return h === -1 ? append(url) : `${append(url.slice(0, h))}${url.slice(h)}`;
 }
 
-const PAGE_URL = "https://sagyou-navi.com/articles/commercial-hand-soap-bulk-selection";
-const HOME_URL = "https://sagyou-navi.com/";
+const PAGE_URL = "https://www.sagyou-navi.com/articles/commercial-hand-soap-bulk-selection";
+const HOME_URL = "https://www.sagyou-navi.com/";
 const IMG_BASE = "/products/";
 const HERO_BASE = "/images/commercial-hand-soap-bulk-selection/";
 

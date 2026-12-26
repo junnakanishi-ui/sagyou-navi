@@ -18,6 +18,13 @@ import { buildUrl } from '@/lib/product-links';
 const SLUG = 'hand-lift-precautions';
 
 export const metadata = {
+  alternates: { canonical: "/articles/hand-lift-precautions" },
+  openGraph: {
+    type: "article",
+    title: "ハンドリフトの注意点｜事故を防ぐ使い方とハンドパレット・ハンドリフターの選び分け",
+    url: "/articles/hand-lift-precautions",
+    images: ["/images/articles/hand-lift-safety-hero.jpg"],
+  },
   title:
     'ハンドリフトの注意点｜事故を防ぐ使い方とハンドパレット・ハンドリフターの選び分け',
   description:
@@ -115,8 +122,8 @@ const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://sagyou-navi.com/' },
-    { '@type': 'ListItem', position: 2, name: '倉庫・物流', item: 'https://sagyou-navi.com/' },
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://www.sagyou-navi.com/' },
+    { '@type': 'ListItem', position: 2, name: '倉庫・物流', item: 'https://www.sagyou-navi.com/' },
     { '@type': 'ListItem', position: 3, name: 'ハンドリフトの注意点' },
   ],
 };

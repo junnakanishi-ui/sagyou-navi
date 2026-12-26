@@ -6,6 +6,13 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { buildUrl, STORE_LINKS } from "@/lib/product-links";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    title: "運営者情報",
+    url: "/about",
+    images: ["/images/top/about.jpg"],
+  },
   title: "運営者情報",
   description:
     "作業用品ナビの運営会社・編集方針・運営ストアについて。株式会社トレード（グリーンクロスグループ）が、看板・安全用品の販売実績をもとに作業用品の選び方を解説しています。",

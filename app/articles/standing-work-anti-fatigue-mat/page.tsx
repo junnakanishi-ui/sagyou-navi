@@ -5,9 +5,15 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "standing-work-anti-fatigue-mat";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 export const metadata: Metadata = {
+  openGraph: {
+    type: "article",
+    title: "立ち仕事の疲労軽減マットの選び方｜工場・レジ・作業場で足腰の負担を減らすには",
+    url: "/articles/standing-work-anti-fatigue-mat",
+    images: ["/images/standing-work-anti-fatigue-mat-hero.jpg"],
+  },
   title: "立ち仕事の疲労軽減マットの選び方｜工場・レジ・作業場で足腰の負担を減らすには",
   description:
     "立ち仕事で足腰が疲れやすい工場、レジ、作業台、製造ラインでは、足元に疲労軽減マットを敷くことで体重負担の分散や底冷え対策に役立つ場合があります。TRUSCO足腰マット、帯電防止タイプ、エラストマットESD-II・STD-IIの違いと選び方を解説します。",

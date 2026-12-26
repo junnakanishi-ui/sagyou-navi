@@ -1,3 +1,4 @@
+import { FieldConsult } from "@/components/article/field-consult";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -44,13 +45,14 @@ const HEATSTROKE_LIST_URL =
 
 export const metadata: Metadata = {
   title:
-    "カラーコーンの選び方｜駐車場・工事現場・イベントで使うコーン・バー・チェーンの使い分け｜作業用品ナビ",
+    "カラーコーンの選び方｜駐車場・工事現場・イベントで使うコーン・バー・チェーンの使い分け",
   description:
     "カラーコーンの選び方を駐車場・工事現場・イベント会場別に解説。カラーコーン単体でよいケース、コーンバーが必要なケース、プラチェーンが向くケース、表示カバー・重石・反射テープ付きコーンの使い分けを、法人担当者向けにわかりやすく紹介します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/color-cone-selection",
     title:
       "カラーコーンの選び方｜駐車場・工事現場・イベントで使うコーン・バー・チェーンの使い分け",
     description:
@@ -248,7 +250,7 @@ const articleJsonLd = {
     "カラーコーンの選び方｜駐車場・工事現場・イベントで使うコーン・バー・チェーンの使い分け",
   description:
     "カラーコーンの選び方を駐車場・工事現場・イベント会場別に解説。コーン単体・コーンバー・プラチェーン・表示カバー・重石・反射テープ付きの使い分けを整理します。",
-  image: "https://sagyou-navi.com/images/articles/color-cone-selection-hero.jpg",
+  image: "https://www.sagyou-navi.com/images/articles/color-cone-selection-hero.jpg",
   datePublished: "2026-06-18",
   author: {
     "@type": "Organization",
@@ -402,6 +404,11 @@ export default function ColorConeSelectionPage() {
         <div className="my-8 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
           カラーコーンは注意喚起・区画整理の用品であり、危険箇所の安全を完全に保証するものではありません。工事現場・車両動線・歩行者通路・夜間作業では、現場ルール・安全管理基準・必要な標識や誘導体制に従ってください。商品の仕様・価格・在庫・寸法・適合品は変わる場合があるため、各商品ページで最新情報をご確認ください。
         </div>
+
+        <FieldConsult slug="color-cone-selection"
+          title="駐車場に必要なコーンとバーは何本？"
+          text="一直線に6本のコーンを置くと、間は5か所。1か所を出入口として空け、ほかを1本ずつつなぐとバーは4本です。区間ごとに数えたら、手持ちの分を引いて見積もりに進めます。"
+          label="コーン・バー・重りの必要数を試算する" />
 
         <ArticleSection>
           <H2>カラーコーンはどんな場面で使う安全用品？</H2>

@@ -6,19 +6,19 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sagyou-navi.com"),
+  metadataBase: new URL("https://www.sagyou-navi.com"),
   title: "防爆工具の選び方｜材質・種類・用途とHAMACO製品を現場別に比較",
   description:
     "防爆工具を材質、使用場所、作業内容から選ぶ方法を解説。スパナ、メガネレンチ、モンキー、パイプレンチ、ハンマー、タガネ、ショベルなどを比較し、誤使用を防ぐ点検・管理までまとめます。",
   alternates: {
-    canonical: "https://sagyou-navi.com/articles/explosion-proof-tools-selection",
+    canonical: "https://www.sagyou-navi.com/articles/explosion-proof-tools-selection",
   },
   openGraph: {
     type: "article",
     title: "防爆工具の選び方｜材質・種類・用途とHAMACO製品を現場別に比較",
     description:
       "火花を抑える工具を、危険物・作業内容・サイズ・材質から選ぶ法人向けガイド。",
-    url: "https://sagyou-navi.com/articles/explosion-proof-tools-selection",
+    url: "https://www.sagyou-navi.com/articles/explosion-proof-tools-selection",
     images: ["/images/explosion-proof-tools-selection/explosion-proof-tools-selection-hero.jpg"],
   },
 };
@@ -39,8 +39,8 @@ const HERO = (file: string) =>
   `/images/explosion-proof-tools-selection/${file}`;
 
 const PAGE_URL =
-  "https://sagyou-navi.com/articles/explosion-proof-tools-selection";
-const HOME_URL = "https://sagyou-navi.com/";
+  "https://www.sagyou-navi.com/articles/explosion-proof-tools-selection";
+const HOME_URL = "https://www.sagyou-navi.com/";
 
 type Product = {
   id: string;

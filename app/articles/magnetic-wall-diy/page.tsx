@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "magnetic-wall-diy";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 const IMAGES = {
   hero: "/images/articles/magnetic-wall-steel-paper-installation-hero.jpg",
@@ -18,11 +18,12 @@ const IMAGES = {
 
 export const metadata: Metadata = {
   title:
-    "マグネットがつく壁を作るには？スチールペーパー・粘着付きマグネットシート・掲示板シートの使い分け｜作業用品ナビ",
+    "マグネットがつく壁を作るには？スチールペーパー・粘着付きマグネットシート・掲示板シートの使い分け",
   description:
     "壁にマグネットを付けたいときは、スチールペーパーや掲示板シートを使ってマグネット対応面を作る方法があります。スチールペーパー、粘着付きマグネットシート、強力マグネットシート、車両用・ホワイトボード用・掲示板用の使い分けを法人向けに解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/magnetic-wall-diy",
     title:
       "マグネットがつく壁を作るには？スチールペーパー・粘着付きマグネットシート・掲示板シートの使い分け",
     description:

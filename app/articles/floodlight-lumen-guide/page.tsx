@@ -1,3 +1,4 @@
+import { FieldConsult } from "@/components/article/field-consult";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -69,13 +70,15 @@ const selfEcHref = (url: string) =>
 
 export const metadata: Metadata = {
   title:
-    "投光器のルーメン目安は？屋外作業・駐車場・工事現場で必要な明るさを解説｜作業用品ナビ",
+    "投光器のルーメン目安は？屋外作業・駐車場・工事現場で必要な明るさを解説",
   description:
     "投光器のルーメン目安を、手元作業・倉庫・屋外作業・駐車場・看板照明など用途別に解説。20W・50Wの違い、ルーメンとワット・ルクスの考え方、照射角度・設置高さ・防水・まぶしさ対策まで、明るさ選びで失敗しないポイントを紹介します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/floodlight-lumen-guide",
+    images: ["/images/articles/floodlight-lumen-guide-hero.jpg"],
     title:
       "投光器のルーメン目安は？屋外作業・駐車場・工事現場で必要な明るさを解説",
     description:
@@ -362,6 +365,11 @@ export default function FloodlightLumenGuidePage() {
             します。照らす範囲・設置高さ・照射角度・影・まぶしさ・防水・コード長まで確認しましょう。看板照明では、明るさに加えて色温度・配光・見た目も重要です。
           </p>
         </AeoBox>
+
+        <FieldConsult slug={SLUG}
+          title="夜間工事で電源が取れないときは"
+          text="18時から翌3時までの作業に、準備と片付けが各30分なら計10時間。充電式投光器の点灯時間と、予備機が必要かをレンタル前に確認できます。"
+          label="点灯時間を試算してレンタルを相談する" />
 
         <Lead>
           LED投光器を選ぶときに迷いやすいのが、「何ルーメンあれば足りるのか」という点です。商品ページには20W・50W・4500lm・6500lmなどの表記が並びますが、数字だけを見ても、実際にどれくらい明るいのか、どの現場に合うのかは判断しにくいものです。

@@ -29,13 +29,15 @@ const YQ = STORE_LINKS.yahoo;
 
 export const metadata: Metadata = {
   title:
-    "軽量作業台と重量作業台の違い｜耐荷重と天板素材で選ぶ用途別ガイド｜作業用品ナビ",
+    "軽量作業台と重量作業台の違い｜耐荷重と天板素材で選ぶ用途別ガイド",
   description:
     "軽量・中量・重荷重作業台の違いを、耐荷重・天板素材（ポリ化粧/ダップ化粧）・作業内容から整理。現場別早見表・導入失敗例・チェックリストで、自社に合う業務用作業台の選び方を解説します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/workbench-erabikata",
+    images: ["/images/articles/workbench-load-capacity-hero.jpg"],
     title:
       "軽量作業台と重量作業台の違い｜耐荷重と天板素材で選ぶ用途別ガイド",
     description:

@@ -386,7 +386,7 @@ const TD = "border-b border-gray-200 px-3 py-3 align-top text-[15px] leading-7 t
    メタデータ・構造化データ
    ========================================================= */
 export const metadata: Metadata = {
-  title: `${TITLE} | 作業用品ナビ`,
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {

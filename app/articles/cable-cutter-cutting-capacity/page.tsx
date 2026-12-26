@@ -10,16 +10,16 @@ export const metadata: Metadata = {
     "ケーブルカッターの切断能力を、sq・仕上外径φ・線種・導体材質・単芯／多芯から読み解きます。銅線専用、ラチェット式、充電式、1000V絶縁、通信ケーブル用の違いと誤発注防止を解説。",
   alternates: {
     canonical:
-      "https://sagyou-navi.com/articles/cable-cutter-cutting-capacity",
+      "https://www.sagyou-navi.com/articles/cable-cutter-cutting-capacity",
   },
   openGraph: {
     type: "article",
     title: "ケーブルカッターの切断能力の見方｜sq・φ・銅線専用・CVT対応を確認",
     description:
       "sq・φ・線種・導体材質・心数から、ケーブルカッターの切断能力を正しく読み解きます。",
-    url: "https://sagyou-navi.com/articles/cable-cutter-cutting-capacity",
+    url: "https://www.sagyou-navi.com/articles/cable-cutter-cutting-capacity",
     images: [
-      "https://sagyou-navi.com/images/cable-cutter-cutting-capacity/cable-cutter-capacity-guide-hero.jpg",
+      "https://www.sagyou-navi.com/images/cable-cutter-cutting-capacity/cable-cutter-capacity-guide-hero.jpg",
     ],
   },
 };
@@ -39,8 +39,8 @@ const HERO = (file: string) =>
   `/images/cable-cutter-cutting-capacity/${file}`;
 
 const PAGE_URL =
-  "https://sagyou-navi.com/articles/cable-cutter-cutting-capacity";
-const HOME_URL = "https://sagyou-navi.com/";
+  "https://www.sagyou-navi.com/articles/cable-cutter-cutting-capacity";
+const HOME_URL = "https://www.sagyou-navi.com/";
 
 type ProductGroup =
   | "standard"

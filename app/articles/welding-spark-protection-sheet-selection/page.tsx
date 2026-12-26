@@ -1,3 +1,4 @@
+import { FieldConsult } from "@/components/article/field-consult";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -455,6 +456,11 @@ export default function Page() {
                 </ExternalButton>
               </div>
             </aside>
+
+            <FieldConsult slug="welding-spark-protection-sheet-selection"
+              title="火花を受ける範囲に合うシートを探す"
+              text="床と壁で覆いたい範囲を別々に測っておくと、定尺で足りるか、ロールで手配するかを相談できます。"
+              label="2号・4号・6号と原反の寸法を比較する" />
 
             <SectionHeading id="spark-path">
               火花養生は「飛散方向」と「落下経路」から考える

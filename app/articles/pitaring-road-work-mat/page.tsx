@@ -10,7 +10,7 @@ import { QuoteMemo } from "./quote-memo";
 import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
 import "./guide.css";
 
-const site = "https://sagyou-navi.com";
+const site = "https://www.sagyou-navi.com";
 const url = site + guide.path;
 const published = guide.date + "T17:00:00+09:00";
 const developer = "https://www.saquence.com/%E3%83%9B%E3%83%BC%E3%83%A0-%E5%95%86%E5%93%81%E7%B4%B9%E4%BB%8B/%E3%83%94%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0/";

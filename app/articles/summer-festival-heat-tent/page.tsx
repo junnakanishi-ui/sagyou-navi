@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "夏祭り・地域イベントの暑さ対策の要となるテント（日除け）の選び方を、用途・サイズ別の比較表つきで解説。受付・屋台・休憩所・救護所に合うサイズの選び方、遮熱・風対策のポイント、さらに送風機・スポットクーラー・冷却ベスト・冷感グッズ・WBGT計まで、会場全体の熱中症対策を網羅しました。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: `${SITE_URL}/articles/${SLUG}`,
     title:
       "夏祭りの暑さ対策テントの選び方｜用途・サイズ別のおすすめと会場を涼しくするコツ",
     description:

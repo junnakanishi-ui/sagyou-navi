@@ -10,16 +10,17 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "business-disaster-stockpile-checklist";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const CANONICAL = `${SITE_URL}/articles/${SLUG}`;
 
 export const metadata: Metadata = {
   title:
-    "事業所の防災備蓄チェックリスト｜72時間・帰宅困難者対策・BCP対応の完全ガイド【2026年】｜作業用品ナビ",
+    "事業所の防災備蓄チェックリスト｜72時間・帰宅困難者対策・BCP対応の完全ガイド【2026年】",
   description:
     "事業所（企業・オフィス・工事現場）の防災備蓄を、72時間・帰宅困難者対策条例・BCPの観点から徹底解説。食料/水/防災セット/トイレ/電源/テント/熱中症対策など8カテゴリのチェックリストと、選び方・保管・管理のポイントまで網羅します。",
   alternates: { canonical: CANONICAL },
   openGraph: {
+    url: "/articles/business-disaster-stockpile-checklist",
     title:
       "事業所の防災備蓄チェックリスト｜72時間・帰宅困難者対策・BCP対応の完全ガイド【2026年】",
     description:
@@ -346,7 +347,6 @@ const articleLd = {
   publisher: {
     "@type": "Organization",
     name: "作業用品ナビ",
-    logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
   },
   datePublished: "2026-07-16",
   dateModified: "2026-07-31",

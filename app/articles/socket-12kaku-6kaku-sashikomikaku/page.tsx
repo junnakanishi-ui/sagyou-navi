@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "socket-12kaku-6kaku-sashikomikaku";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "12角ソケットと6角の違い、12角はなめやすいのかに冒頭で即答。差込角6.35・9.5・12.7・19.0mmの選び方、手動用とインパクト用の区別、12角ソケットセット、大型単品、防爆・非磁性、総合工具セットと収納までを判断フローで解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/socket-12kaku-6kaku-sashikomikaku",
     title: "12角ソケットと6角の違い｜差込角・手動用・インパクト用まで比較",
     description:
       "12角ソケットと6角の違い、12角はなめやすいのかに冒頭で即答。差込角6.35・9.5・12.7・19.0mmの選び方、手動用とインパクト用の区別、12角ソケットセット、大型単品、防爆・非磁性、総合工具セットと収納までを判断フローで解説します。",

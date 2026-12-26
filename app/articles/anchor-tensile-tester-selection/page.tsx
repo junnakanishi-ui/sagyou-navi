@@ -5,6 +5,13 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles/anchor-tensile-tester-selection" },
+  openGraph: {
+    type: "article",
+    title: "アンカー引張試験機の選び方｜簡易型・非破壊型・付着力試験機の違い",
+    url: "/articles/anchor-tensile-tester-selection",
+    images: ["/images/anchor-tensile-tester-selection/anchor-tensile-tester-selection-hero.jpg"],
+  },
   title: "アンカー引張試験機の選び方｜簡易型・非破壊型・付着力試験機の違い",
   description:
     "アンカー引張試験機を、簡易型KT-6、非破壊型AT-10DⅡ、付着力用RTシリーズ、吊りボルト向けAPC-10Bに分けて比較。最大荷重、対象、治具、校正、誤発注防止まで解説します。",
@@ -28,8 +35,8 @@ const HERO_BASE = "/images/anchor-tensile-tester-selection/";
 const HERO = (file: string) => `${HERO_BASE}${file}`;
 
 const PAGE_URL =
-  "https://sagyou-navi.com/articles/anchor-tensile-tester-selection";
-const HOME_URL = "https://sagyou-navi.com/";
+  "https://www.sagyou-navi.com/articles/anchor-tensile-tester-selection";
+const HOME_URL = "https://www.sagyou-navi.com/";
 
 type Product = {
   code: string;

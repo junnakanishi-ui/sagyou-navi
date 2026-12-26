@@ -11,14 +11,14 @@ export const metadata: Metadata = {
     "パイプの円周溶接で使う回転治具を、ウェルドローラー・ポジショナー・ターニングロールに分けて解説。管径・重量・周速・アース・長尺支持の確認手順と、育良ISK-WR125Eが向く現場、誤発注を防ぐチェック項目を紹介します。",
   alternates: {
     canonical:
-      "https://sagyou-navi.com/articles/pipe-welding-rotator-weld-roller-selection",
+      "https://www.sagyou-navi.com/articles/pipe-welding-rotator-weld-roller-selection",
   },
   openGraph: {
     type: "article",
     title: "パイプ溶接の回転治具の選び方｜ウェルドローラーとポジショナーの違い",
     description:
       "管径・総重量・長さ・重心・周速・アースから、パイプ溶接用の回転治具を選ぶ方法を解説します。",
-    url: "https://sagyou-navi.com/articles/pipe-welding-rotator-weld-roller-selection",
+    url: "https://www.sagyou-navi.com/articles/pipe-welding-rotator-weld-roller-selection",
     images: [
       {
         url: "/images/pipe-welding-rotator-weld-roller-selection/pipe-welding-rotator-selection-hero.jpg",
@@ -48,8 +48,8 @@ const HERO_BASE = "/images/pipe-welding-rotator-weld-roller-selection/";
 const HERO = (file: string) => `${HERO_BASE}${file}`;
 
 const PAGE_URL =
-  "https://sagyou-navi.com/articles/pipe-welding-rotator-weld-roller-selection";
-const HOME_URL = "https://sagyou-navi.com/";
+  "https://www.sagyou-navi.com/articles/pipe-welding-rotator-weld-roller-selection";
+const HOME_URL = "https://www.sagyou-navi.com/";
 
 const product = {
   name: "育良精機 ウェルドローラー ISK-WR125E（40510）",

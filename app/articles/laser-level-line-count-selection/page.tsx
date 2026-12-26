@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "laser-level-line-count-selection";
-const ARTICLE_URL = `https://sagyou-navi.com/articles/${SLUG}`;
+const ARTICLE_URL = `https://www.sagyou-navi.com/articles/${SLUG}`;
 const UTM = "utm_source=sagyou_navi";
 
 function appendUtm(url: string, utm: string): string {
@@ -557,13 +557,13 @@ const articleSchema = {
   dateModified: "2026-07-27",
   mainEntityOfPage: ARTICLE_URL,
   image: [
-    `https://sagyou-navi.com/images/${SLUG}/laser-level-line-count-hero.jpg`,
+    `https://www.sagyou-navi.com/images/${SLUG}/laser-level-line-count-hero.jpg`,
   ],
   author: { "@type": "Organization", name: "作業用品ナビ編集部" },
   publisher: {
     "@type": "Organization",
     name: "作業用品ナビ",
-    url: "https://sagyou-navi.com",
+    url: "https://www.sagyou-navi.com",
   },
 };
 
@@ -575,13 +575,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 1,
       name: "作業用品ナビ",
-      item: "https://sagyou-navi.com",
+      item: "https://www.sagyou-navi.com",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "記事一覧",
-      item: "https://sagyou-navi.com/articles",
+      item: "https://www.sagyou-navi.com/articles",
     },
     {
       "@type": "ListItem",

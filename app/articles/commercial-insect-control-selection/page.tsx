@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "commercial-insect-control-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -19,11 +19,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "業務用殺虫器・捕虫器の選び方｜屋内・屋外・食品工場・店舗の虫対策に使う機器を比較｜作業用品ナビ",
+    "業務用殺虫器・捕虫器の選び方｜屋内・屋外・食品工場・店舗の虫対策に使う機器を比較",
   description:
     "業務用殺虫器・捕虫器の選び方を、電撃式・粘着式・薬剤蒸散タイプ・噴霧器の違いから解説。食品工場、店舗、倉庫、屋外作業場、現場休憩所など設置場所別に、虫対策用品の選定ポイントと注意点を紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/commercial-insect-control-selection",
     title:
       "業務用殺虫器・捕虫器の選び方｜屋内・屋外・食品工場・店舗の虫対策に使う機器を比較",
     description:

@@ -5,9 +5,15 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "workwear-heat-protection-clothing";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 export const metadata: Metadata = {
+  openGraph: {
+    type: "article",
+    title: "現場の暑さ対策は服装から｜冷感インナー・空調服・冷却ベストの選び方",
+    url: "/articles/workwear-heat-protection-clothing",
+    images: ["/images/articles/workwear-heat-protection-clothing-hero.jpg"],
+  },
   title: "現場の暑さ対策は服装から｜冷感インナー・空調服・冷却ベストの選び方",
   description:
     "現場の暑さ対策は、空調服や冷却ベストだけでなく、作業着の下に着る冷感インナー、アームカバー、ロングタイツ、クールインソールまで組み合わせて考えることが大切です。工事現場・工場・倉庫・屋外作業向けに、熱中症対策衣服の選び方を解説します。",

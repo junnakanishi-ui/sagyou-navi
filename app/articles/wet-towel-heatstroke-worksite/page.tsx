@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "wet-towel-heatstroke-worksite";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "熱中症対策に濡れタオルは使える？現場での正しい使い方と冷却タオル・瞬間冷却グッズの選び方｜作業用品ナビ",
+    "熱中症対策に濡れタオルは使える？現場での正しい使い方と冷却タオル・瞬間冷却グッズの選び方",
   description:
     "熱中症対策に濡れタオルは使えるのか、正しい使い方・冷やす場所・現場での注意点を解説。冷却タオル、瞬間冷却パック、ネッククーラー、冷却ジェル、製氷機など、工場・倉庫・建設現場・農作業で備えたい冷却用品も比較します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/wet-towel-heatstroke-worksite",
     title:
       "熱中症対策に濡れタオルは使える？現場での正しい使い方と冷却タオル・瞬間冷却グッズの選び方",
     description:

@@ -6,16 +6,17 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "large-bag-for-construction-waste";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles/large-bag-for-construction-waste";
 
 export const metadata: Metadata = {
   title:
-    "廃材を入れる大きい袋の選び方｜ガラ袋・トン袋・大型土のう・フレコンバッグの使い分け｜作業用品ナビ",
+    "廃材を入れる大きい袋の選び方｜ガラ袋・トン袋・大型土のう・フレコンバッグの使い分け",
   description:
     "廃材や土砂を入れる大きい袋の名前は、現場ではフレコンバッグ・トン袋・大型土のう袋などと呼ばれます。ガラ袋との違い、排出口あり・なし、耐候性タイプ、ハンドパレット・台車・作業台との組み合わせまで、現場別にわかりやすく解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/large-bag-for-construction-waste",
     title:
       "廃材を入れる大きい袋の選び方｜ガラ袋・トン袋・大型土のう・フレコンバッグの使い分け",
     description:
@@ -273,85 +274,85 @@ const HEAVY_BENCH: Item[] = [
 const NB_SHOES: Item[] = [
   {
     id: "155406",
-    name: "ニューバランス 安全靴（タイプA）",
-    col1: "安全靴",
-    col2: "台車・運搬作業の足元保護",
-    col3: "サイズ・規格は商品ページで確認",
+    name: "ポートランド PL-281",
+    col1: "作業靴",
+    col2: "26.5cm・黒・ひも式",
+    col3: "現場の指定規格を確認",
     url: "https://store.shopping.yahoo.co.jp/signcity-yshop/155406.html",
   },
   {
     id: "155335",
-    name: "ニューバランス 安全靴（タイプB）",
-    col1: "安全靴",
-    col2: "台車・運搬作業の足元保護",
-    col3: "サイズ・規格は商品ページで確認",
+    name: "ボストン BS-118",
+    col1: "作業靴",
+    col2: "28cm・白・BOA",
+    col3: "現場の指定規格を確認",
     url: "https://store.shopping.yahoo.co.jp/signcity-yshop/155335.html",
   },
   {
     id: "155361",
-    name: "ニューバランス 安全靴（タイプC）",
-    col1: "安全靴",
-    col2: "台車・運搬作業の足元保護",
-    col3: "サイズ・規格は商品ページで確認",
+    name: "ニューヨーク NY-181",
+    col1: "作業靴",
+    col2: "26cm・白・面ファスナー",
+    col3: "現場の指定規格を確認",
     url: "https://store.shopping.yahoo.co.jp/signcity-yshop/155361.html",
   },
   {
     id: "155329",
-    name: "ニューバランス 安全靴（タイプD）",
-    col1: "安全靴",
-    col2: "台車・運搬作業の足元保護",
-    col3: "サイズ・規格は商品ページで確認",
+    name: "ボストン BS-118",
+    col1: "作業靴",
+    col2: "25cm・白・BOA",
+    col3: "現場の指定規格を確認",
     url: "https://store.shopping.yahoo.co.jp/signcity-yshop/155329.html",
   },
   {
     id: "155391",
-    name: "ニューバランス 安全靴（タイプE）",
-    col1: "安全靴",
-    col2: "台車・運搬作業の足元保護",
-    col3: "サイズ・規格は商品ページで確認",
+    name: "ニューヨーク NY-618",
+    col1: "作業靴",
+    col2: "30cm・グリーン・面ファスナー",
+    col3: "現場の指定規格を確認",
     url: "https://store.shopping.yahoo.co.jp/signcity-yshop/155391.html",
   },
   {
     id: "155376",
-    name: "ニューバランス 安全靴（タイプF）",
-    col1: "安全靴",
-    col2: "台車・運搬作業の足元保護",
-    col3: "サイズ・規格は商品ページで確認",
+    name: "ニューヨーク NY-282",
+    col1: "作業靴",
+    col2: "26.5cm・黒・面ファスナー",
+    col3: "現場の指定規格を確認",
     url: "https://store.shopping.yahoo.co.jp/signcity-yshop/155376.html",
   },
   {
     id: "155420",
-    name: "ニューバランス 安全靴（タイプG）",
-    col1: "安全靴",
-    col2: "台車・運搬作業の足元保護",
-    col3: "サイズ・規格は商品ページで確認",
+    name: "ポートランド PL-331",
+    col1: "作業靴",
+    col2: "26.5cm・赤・ひも式",
+    col3: "現場の指定規格を確認",
     url: "https://store.shopping.yahoo.co.jp/signcity-yshop/155420.html",
   },
 ];
 
-const TRUSCO_SHOES: Item[] = [
+const FOOT_PROTECTION: Item[] = [
   {
     id: "235217",
-    name: "トラスコ中山 安全靴（コスパタイプA）※商品名確認",
-    col1: "安全靴",
-    col2: "コスト重視の足元保護",
-    col3: "商品名・規格は商品ページで確認",
+    name: "甲プロテクター IP-BK",
+    col1: "足元用品",
+    col2: "つま先・甲を覆う用品",
+    col3: "装着する靴との適合を確認",
     url: "https://store.shopping.yahoo.co.jp/signcity-yshop/235217.html",
   },
   {
     id: "235355",
-    name: "トラスコ中山 安全靴（コスパタイプB）※商品名確認",
-    col1: "安全靴",
-    col2: "コスト重視の足元保護",
-    col3: "商品名・規格は商品ページで確認",
+    name: "鉄先芯入PVC耐油長靴 ORSB250-BK",
+    col1: "足元用品",
+    col2: "25.0cm・黒",
+    col3: "作業場所に必要な耐油性を確認",
     url: "https://store.shopping.yahoo.co.jp/signcity-yshop/235355.html",
   },
   {
     id: "234829",
-    name: "トラスコ中山 安全靴（コスパタイプC）※商品名確認",
-    col1: "安全靴",
-    col2: "コスト重視の足元保護",
-    col3: "商品名・規格は商品ページで確認",
+    name: "茶がら入り抗菌消臭インソール CHAINS",
+    col1: "足元用品",
+    col2: "靴の中敷き",
+    col3: "交換可否と靴との適合を確認",
     url: "https://store.shopping.yahoo.co.jp/signcity-yshop/234829.html",
   },
 ];
@@ -950,16 +951,16 @@ export default function Page() {
           フレコン・台車・作業台とあわせて安全靴もまとめて手配すると、購買管理がしやすくなります。
         </p>
 
-        <H3>ニューバランス安全靴</H3>
+        <H3>ニューバランスの作業靴</H3>
         <ProductGrid items={NB_SHOES} />
         <CTA href={u(URL_NB_SHOES_LIST)}>
-          台車・運搬作業の足元対策にニューバランス安全靴も確認する
+          台車・運搬作業の足元対策にニューバランスの作業靴も確認する
         </CTA>
 
-        <H3>安価で高品質のトラスコ中山製品</H3>
-        <ProductGrid items={TRUSCO_SHOES} />
+        <H3>現場の条件に応じた長靴・甲プロテクター・中敷き</H3>
+        <ProductGrid items={FOOT_PROTECTION} />
         <CTA href={u(URL_SHOES_LIST)}>
-          コスト重視で選ぶなら安全靴一覧も確認する
+          安全靴の一覧でサイズと仕様を確認する
         </CTA>
 
         <H2>廃材を入れる大きい袋選びでよくある失敗</H2>

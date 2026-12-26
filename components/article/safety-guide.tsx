@@ -11,7 +11,7 @@ import "./safety-guide.css";
 
 export function safetyGuideMetadata(key: SafetyGuideKey): Metadata {
   const guide = SAFETY_GUIDES[key];
-  const url = `https://sagyou-navi.com/articles/${guide.slug}`;
+  const url = `https://www.sagyou-navi.com/articles/${guide.slug}`;
   // SVG is used in the article, while social cards use a raster photograph.
   const image = guide.image.endsWith(".svg") ? SAFETY_GUIDES.construction.image : guide.image;
   return {
@@ -51,11 +51,11 @@ export function SafetyGuide({ guideKey, summary, sections, faq, sources, related
   children: ReactNode;
 }) {
   const guide = SAFETY_GUIDES[guideKey];
-  const url = `https://sagyou-navi.com/articles/${guide.slug}`;
+  const url = `https://www.sagyou-navi.com/articles/${guide.slug}`;
   const dateLabel = new Intl.DateTimeFormat("ja-JP", { dateStyle: "long", timeZone: "Asia/Tokyo" }).format(new Date(guide.publishedAt));
-  const crumbs = [{ name: "ホーム", item: "https://sagyou-navi.com" }, { name: "記事一覧", item: "https://sagyou-navi.com/articles" }, ...(guideKey === "hub" ? [] : [{ name: "安全保安用品の手配", item: `https://sagyou-navi.com/articles/${SAFETY_GUIDES.hub.slug}` }]), { name: guide.shortTitle, item: url }];
+  const crumbs = [{ name: "ホーム", item: "https://www.sagyou-navi.com" }, { name: "記事一覧", item: "https://www.sagyou-navi.com/articles" }, ...(guideKey === "hub" ? [] : [{ name: "安全保安用品の手配", item: `https://www.sagyou-navi.com/articles/${SAFETY_GUIDES.hub.slug}` }]), { name: guide.shortTitle, item: url }];
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, image: [`https://sagyou-navi.com${guide.image.endsWith(".svg") ? SAFETY_GUIDES.construction.image : guide.image}`], datePublished: guide.publishedAt, dateModified: guide.publishedAt, mainEntityOfPage: url, inLanguage: "ja-JP", author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://sagyou-navi.com/about" }, publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
+    { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, image: [`https://www.sagyou-navi.com${guide.image.endsWith(".svg") ? SAFETY_GUIDES.construction.image : guide.image}`], datePublished: guide.publishedAt, dateModified: guide.publishedAt, mainEntityOfPage: url, inLanguage: "ja-JP", author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://www.sagyou-navi.com/about" }, publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })) },
   ];
   return <><SiteHeader /><main className={`rental-guide safety-guide safety-guide-${guideKey}`}>

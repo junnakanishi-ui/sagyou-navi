@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "long-distance-measuring-tools-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "長い距離を測る道具の選び方｜ウォーキングメジャー・巻尺の使い分け｜作業用品ナビ",
+    "長い距離を測る道具の選び方｜ウォーキングメジャー・巻尺の使い分け",
   description:
     "現場で長い距離を測る道具の選び方を解説。ウォーキングメジャー、ロードメジャー、デジタルカウントメジャー、30m・50m巻尺、セッティングメジャーの違いを、道路・駐車場・工場・倉庫など用途別に比較します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/long-distance-measuring-tools-selection",
     title:
       "長い距離を測る道具の選び方｜ウォーキングメジャー・巻尺の使い分け",
     description:

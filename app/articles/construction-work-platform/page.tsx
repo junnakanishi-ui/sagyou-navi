@@ -43,13 +43,14 @@ const TRUSCO_LIST_URL =
 
 export const metadata: Metadata = {
   title:
-    "建築現場の作業台はどう選ぶ？足場台・踏台・ペケ台・工具置き台の使い分け｜作業用品ナビ",
+    "建築現場の作業台はどう選ぶ？足場台・踏台・ペケ台・工具置き台の使い分け",
   description:
     "建築現場で使う作業台の選び方を、足場台・作業用踏台・ペケ台・工具置き台・台車まで整理。人が乗る作業台と材料を置く作業台の違い、高さ・天板寸法・段差対応・収納性のチェックポイントを法人・現場向けに解説します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/construction-work-platform",
     title:
       "建築現場の作業台はどう選ぶ？足場台・踏台・ペケ台・工具置き台の使い分け",
     description:
@@ -208,7 +209,7 @@ const articleJsonLd = {
   description:
     "建築現場で使う作業台の選び方を、足場台・作業用踏台・ペケ台・工具置き台・台車まで整理。人が乗る作業台と材料を置く作業台の違い、高さ・天板寸法・段差対応・収納性のチェックポイントを法人・現場向けに解説します。",
   image:
-    "https://sagyou-navi.com/images/articles/construction-site-work-platform-hero.jpg",
+    "https://www.sagyou-navi.com/images/articles/construction-site-work-platform-hero.jpg",
   datePublished: "2026-06-18",
   author: {
     "@type": "Organization",

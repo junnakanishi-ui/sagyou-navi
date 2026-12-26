@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "grease-lubricator-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "グリースルブリケーターの選び方｜手動式・エア式・電動式と容量・ホース長さの確認ポイント｜作業用品ナビ",
+    "グリースルブリケーターの選び方｜手動式・エア式・電動式と容量・ホース長さの確認ポイント",
   description:
     "グリースルブリケーターの選び方を、手動式・エア式・電動式・ポータブル式の違いから解説。8L/20L、16kg缶、グリースちょう度、吐出圧力、ホース長さ、設備保全・建機整備・車両整備での使い分けまで紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/grease-lubricator-selection",
     title:
       "グリースルブリケーターの選び方｜手動式・エア式・電動式と容量・ホース長さの確認ポイント",
     description:

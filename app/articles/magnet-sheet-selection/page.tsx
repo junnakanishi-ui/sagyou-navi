@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "magnet-sheet-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 const IMAGES = {
   hero: "/images/articles/magnet-sheet-selection-hero.jpg",
@@ -19,11 +19,12 @@ const IMAGES = {
 
 export const metadata: Metadata = {
   title:
-    "マグネットシートの選び方｜強力・車両用・印刷用・粘着付き・掲示板用の用途別比較｜作業用品ナビ",
+    "マグネットシートの選び方｜強力・車両用・印刷用・粘着付き・掲示板用の用途別比較",
   description:
     "マグネットシートは、車両表示、店舗POP、工場・倉庫の棚表示、掲示板、ホワイトボード、黒板、反射表示など用途によって選ぶ種類が変わります。強力タイプ、等方性・異方性、印刷用、粘着付き、スチールペーパーの違いと選び方をわかりやすく解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/magnet-sheet-selection",
     title:
       "マグネットシートの選び方｜強力・車両用・印刷用・粘着付き・掲示板用の用途別比較",
     description:

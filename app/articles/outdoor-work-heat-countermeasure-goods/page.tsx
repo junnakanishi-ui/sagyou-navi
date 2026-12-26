@@ -1,3 +1,4 @@
+import { InstagramEmbed } from "@/components/article/instagram-embed";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
@@ -21,9 +22,10 @@ export const metadata: Metadata = {
   description:
     "建設現場や屋外イベントの暑さ対策では、空調服や工場扇だけでなく休憩所を涼しくする設備づくりも重要です。作業中・休憩中・万が一の備えに分けて、空調ウェア・冷却ベスト・工場扇・スポットクーラー・1人用クールダウン設備・応急セットの選び方を解説します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/outdoor-work-heat-countermeasure-goods",
     title:
       "建設現場の暑さ対策グッズとは？空調服だけでは足りない酷暑現場の冷却設備と休憩所づくり",
     description:
@@ -229,13 +231,13 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "ホーム",
-      item: "https://sagyou-navi.com/",
+      item: "https://www.sagyou-navi.com/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "熱中症・暑さ対策",
-      item: "https://sagyou-navi.com/",
+      item: "https://www.sagyou-navi.com/",
     },
     {
       "@type": "ListItem",
@@ -644,20 +646,13 @@ export default function Page() {
         <p className="mb-4 rounded-md bg-gray-100 p-3 text-sm text-gray-600">
           「冷やす休憩スペース」という考え方は展示会でも注目されています。実際の様子はSNSの投稿も参考になります。
         </p>
-        <div className="my-6 flex justify-center">
-          <blockquote
-            className="instagram-media"
-            data-instgrm-permalink="https://www.instagram.com/reel/DZwMMAtBT9p/"
-            data-instgrm-version="14"
-            style={{ maxWidth: "540px", width: "100%" }}
-          />
-        </div>
+        <InstagramEmbed permalink="https://www.instagram.com/reel/DZwMMAtBT9p/" />
 
         <h2 className="mt-10 mb-3 text-xl font-bold text-gray-900">
           作業用品ナビとしておすすめしたい暑さ対策用品
         </h2>
         <p className="mb-4 rounded-md bg-gray-100 p-3 text-sm text-gray-600">
-          押し売りではなく、現場課題を解決する選択肢としてカテゴリ別に紹介します。価格・在庫・納期・仕様は変動するため、最新情報は各商品ページでご確認ください。
+          現場の状況に合わせて選べるよう、用途ごとに紹介します。価格・在庫・納期・仕様は変動するため、最新情報は各商品ページでご確認ください。
         </p>
 
         <figure className="mb-4">

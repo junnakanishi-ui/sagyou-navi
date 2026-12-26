@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "factory-breakroom-locker-room-odor-control";
 const UTM = "utm_source=sagyou_navi";
-const ARTICLE_URL = `https://sagyou-navi.com/articles/${SLUG}`;
+const ARTICLE_URL = `https://www.sagyou-navi.com/articles/${SLUG}`;
 
 function buildUrl(url: string, utm: string): string {
   if (!url) return url;
@@ -731,7 +731,7 @@ const articleSchema = {
   description:
     "工場の休憩室、更衣室、ロッカー、トイレの臭いを、汗・靴・衣類・便槽・空気のこもり別に改善。脱臭機、消臭剤、清掃用品、送風機、使い捨て保護服19商品を比較します。",
   image: [
-    `https://sagyou-navi.com/images/${SLUG}/factory-staff-space-odor-control-hero.jpg`,
+    `https://www.sagyou-navi.com/images/${SLUG}/factory-staff-space-odor-control-hero.jpg`,
   ],
   datePublished: "2026-07-23",
   dateModified: "2026-07-23",
@@ -743,7 +743,7 @@ const articleSchema = {
   publisher: {
     "@type": "Organization",
     name: "作業用品ナビ",
-    url: "https://sagyou-navi.com/",
+    url: "https://www.sagyou-navi.com/",
   },
 };
 
@@ -755,13 +755,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 1,
       name: "作業用品ナビ",
-      item: "https://sagyou-navi.com/",
+      item: "https://www.sagyou-navi.com/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "記事一覧",
-      item: "https://sagyou-navi.com/articles",
+      item: "https://www.sagyou-navi.com/articles",
     },
     {
       "@type": "ListItem",

@@ -281,13 +281,14 @@ function H2Summary({ children }: { children: React.ReactNode }) {
 // =====================================================================
 export const metadata: Metadata = {
   title:
-    "スポットクーラーで休憩所を涼しくするには？クーラーテント・工場扇・空調服の使い分け｜作業用品ナビ",
+    "スポットクーラーで休憩所を涼しくするには？クーラーテント・工場扇・空調服の使い分け",
   description:
     "スポットクーラーで休憩所を涼しくするには、冷風を逃がさない空間づくりが重要です。クーラーテント、工場扇、冷却ベスト、空調服、らくらくテントの使い分けを、工場・倉庫・現場休憩所向けに解説します。",
   alternates: {
-    canonical: "https://sagyou-navi.com/articles/spot-cooler-rest-area",
+    canonical: "https://www.sagyou-navi.com/articles/spot-cooler-rest-area",
   },
   openGraph: {
+    url: "/articles/spot-cooler-rest-area",
     title:
       "スポットクーラーで休憩所を涼しくするには？クーラーテント・工場扇・空調服の使い分け",
     description:
@@ -335,19 +336,19 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "ホーム",
-      item: "https://sagyou-navi.com/",
+      item: "https://www.sagyou-navi.com/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "記事一覧",
-      item: "https://sagyou-navi.com/articles",
+      item: "https://www.sagyou-navi.com/articles",
     },
     {
       "@type": "ListItem",
       position: 3,
       name: "スポットクーラーで休憩所を涼しくするには？",
-      item: "https://sagyou-navi.com/articles/spot-cooler-rest-area",
+      item: "https://www.sagyou-navi.com/articles/spot-cooler-rest-area",
     },
   ],
 };

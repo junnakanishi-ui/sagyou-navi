@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "construction-portable-power-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 export const metadata: Metadata = {
   title:
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "工事現場や屋外作業でポータブル電源を選ぶときは、使いたい機器の消費電力、起動電力、容量Wh、定格出力W、充電時間、重量、安全性を確認することが重要です。MEIHO MPS1500・MPS2000・MPS3000の違いや、冷温庫・工具・照明・非常用電源としての使い方を解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/construction-portable-power-selection",
     title:
       "工事現場のポータブル電源の選び方｜工具・照明・冷温庫・非常用電源に使える容量と出力の目安",
     description:

@@ -20,7 +20,7 @@ export type EcProduct = {
 
 export function ecGuideMetadata(key: EcGuideKey): Metadata {
   const guide = EC_GUIDES[key];
-  const url = `https://sagyou-navi.com/articles/${guide.slug}`;
+  const url = `https://www.sagyou-navi.com/articles/${guide.slug}`;
   return {
     title: { absolute: `${guide.title}｜作業用品ナビ` },
     description: guide.description,
@@ -71,10 +71,10 @@ export function EcGuide({ guideKey, choices, sections, faq, related, sources, ch
   children: ReactNode;
 }) {
   const guide = EC_GUIDES[guideKey];
-  const url = `https://sagyou-navi.com/articles/${guide.slug}`;
+  const url = `https://www.sagyou-navi.com/articles/${guide.slug}`;
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, image: [`https://sagyou-navi.com${guide.image}`], datePublished: `${EC_GUIDE_DATE}T12:00:00+09:00`, dateModified: `${EC_GUIDE_DATE}T12:00:00+09:00`, mainEntityOfPage: url, inLanguage: "ja-JP", author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://sagyou-navi.com/about" }, publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
-    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ name: "ホーム", item: "https://sagyou-navi.com" }, { name: "記事一覧", item: "https://sagyou-navi.com/articles" }, { name: guide.shortTitle, item: url }].map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })) },
+    { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, image: [`https://www.sagyou-navi.com${guide.image}`], datePublished: `${EC_GUIDE_DATE}T12:00:00+09:00`, dateModified: `${EC_GUIDE_DATE}T12:00:00+09:00`, mainEntityOfPage: url, inLanguage: "ja-JP", author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://www.sagyou-navi.com/about" }, publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ name: "ホーム", item: "https://www.sagyou-navi.com" }, { name: "記事一覧", item: "https://www.sagyou-navi.com/articles" }, { name: guide.shortTitle, item: url }].map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })) },
   ];
   return <><SiteHeader /><main className="rental-guide ec-guide">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />

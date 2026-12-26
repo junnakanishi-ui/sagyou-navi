@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
+import "@fontsource-variable/noto-sans-jp/index.css";
 import { Analytics } from "@vercel/analytics/next";
 import { StickyShopBar } from "@/components/work/sticky-shop-bar";
 import "./globals.css";
-
-const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-  variable: "--font-noto-sans-jp",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sagyou-navi.com"),
@@ -70,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja" className={`${notoSansJP.variable} bg-background`}>
+    <html lang="ja" className="bg-background">
       <head>
         <script
           type="application/ld+json"

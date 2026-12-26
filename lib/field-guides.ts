@@ -117,13 +117,19 @@ const groups: Topic[] = [
   {
     title: "駐車場や構内での誘導と区画", action: "駐車場の用品を相談",
     destination: "https://gc-anzen.com/solutions/parking", shop: coneShop,
-    related: [["temporary-parking-guidance-signs","臨時駐車場の案内を準備する"],["cone-sign-installation-guide","カラーコーンに案内を取り付ける"]],
+    related: [["parking-lot-cone-placement","予約枠に置くコーンとバーの本数を数える"],["temporary-parking-guidance-signs","臨時駐車場の案内を準備する"],["cone-sign-installation-guide","カラーコーンに案内を取り付ける"]],
     articles: ["parking-lot-curve-mirror-installation-standards","pipe-protector-parking-column-guard"],
+  },
+  {
+    title: "予約区画のコーン・バー・重り", action: "コーンのレンタルを試算",
+    destination: "https://gc-anzen.com/articles/color-cone-rental-ryoukin#planner",
+    related: [["color-cone-selection","コーンの種類と色の選び方"],["temporary-parking-guidance-signs","臨時駐車場の案内を用意する"],["cone-sign-installation-guide","コーン用看板の取り付け方"]],
+    articles: ["parking-lot-cone-placement"],
   },
   {
     title: "カラーコーンと付属品の手配", action: "コーンの一括見積もり",
     destination: "https://gc-anzen.com/products/color-cone", shop: coneShop,
-    related: [["cone-sign-installation-guide","コーン用の看板と取付方法"],["plastic-chain-vs-cone-bar","通路を区切るバーとチェーンの違い"]],
+    related: [["parking-lot-cone-placement","予約枠に置くコーンとバーの本数を数える"],["cone-sign-installation-guide","コーン用の看板と取付方法"],["plastic-chain-vs-cone-bar","通路を区切るバーとチェーンの違い"]],
     articles: ["color-cone-types-sizes","color-cone-selection"],
   },
   {
@@ -135,8 +141,8 @@ const groups: Topic[] = [
   {
     title: "夜間の作業灯と投光器", action: "投光器のレンタル相談",
     destination: "https://gc-anzen.com/rental/battery-light",
-    related: [["night-patrol-work-light-selection","巡回に使うライトを選ぶ"],["floodlight-lumen-guide","投光器の明るさを比較する"],["outdoor-worksite-portable-power","屋外電源を用意する"]],
-    articles: ["floodlight-lumen-guide","led-floodlight-selection","work-light-selection","night-patrol-work-light-selection"],
+    related: [["night-work-light-rental","夜間工事と停電作業の照明を手配する"],["night-patrol-work-light-selection","巡回に使うライトを選ぶ"],["floodlight-lumen-guide","投光器の明るさを比較する"],["outdoor-worksite-portable-power","屋外電源を用意する"]],
+    articles: ["night-work-light-rental","floodlight-lumen-guide","led-floodlight-selection","work-light-selection","night-patrol-work-light-selection"],
   },
   {
     title: "工事の開始前にそろえるもの", action: "着工前の手配表を見る",
@@ -171,6 +177,9 @@ export function fieldGuide(slug: string) {
 
 // A specific follow-up question for this article, independent of the consultation topic.
 export const followUp: Record<string, [string, string]> = {
+  "temporary-parking-guidance-signs": ["parking-lot-cone-placement", "駐車場の予約枠をコーンで区切る"],
+  "plastic-chain-vs-cone-bar": ["parking-lot-cone-placement", "区切る位置を図で選んで本数を調べる"],
+  "outdoor-worksite-portable-power": ["night-work-light-rental", "充電式の投光器を夜間工事で使う"],
   "heavy-duty-workbench-guide": ["clamping-kit-t-slot-selection-guide", "工作機械のT溝に合うクランピングキットを調べる"],
   "air-blow-automation-chip-mist-control": ["relay-knocker-rkv-rkd-selection-guide", "粉体がホッパーに付着する場合のリレーノッカー選び"],
   "digital-clamp-meter-selection": ["compact-thermal-camera-flir-c5-c3x-guide", "設備点検用のサーモグラフィカメラを比較する"],

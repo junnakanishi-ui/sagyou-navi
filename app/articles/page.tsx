@@ -160,6 +160,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 
 function normalize(text: string) {
   return text.normalize("NFKC").toLowerCase()
+    .replace(/パイロン|三角コーン|カラーコーン/g, "コーン")
+    .replace(/ルーメン/g, "lm")
     .replace(/雪スコップ|雪かきスコップ/g, "雪スコ")
     .replace(/融雪剤|塩カル/g, "凍結防止剤")
     .replace(/工業扇|大型扇風機/g, "工場扇")

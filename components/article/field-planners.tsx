@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-function Memo({ text }: { text: string }) {
+export function Memo({ text }: { text: string }) {
   const [copied, setCopied] = useState("");
   const [failed, setFailed] = useState(false);
   async function copy() {

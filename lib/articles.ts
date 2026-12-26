@@ -31,6 +31,32 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "laser-level-slope-calculation",
+    title: "レーザーレベルで勾配を出す｜水勾配の計算と受光器の合わせ方",
+    shortTitle: "水勾配の計算とレーザーレベルの使い方",
+    description: "レーザーレベルで水勾配を出す方法を、5mで2％下げる例で解説。水平距離と勾配から高低差と途中の測点ごとのスタッフ読みを計算し、水平モードと勾配設定機能の使い分けを確認できます。",
+    category: "howto",
+    categoryLabel: "測量・高さ管理",
+    thumbnail: "/images/articles/one-person-leveling-rotary-laser-guide/exterior-grading-height-check.jpg",
+    date: "2026-12-26",
+    readTime: "約6分",
+    available: true,
+    path: "/articles/laser-level-slope-calculation",
+  },
+  {
+    slug: "grinder-spark-protection",
+    title: "グラインダーの火花対策｜飛散防止の衝立と養生シートの使い分け",
+    shortTitle: "グラインダーの火花対策と衝立の選び方",
+    description: "ディスクグラインダーの火花対策を、横への飛散・床への落下・隙間への回り込みに分けて解説。火花用衝立の実寸、遮光カーテンとの違い、作業前後の確認事項を相談メモにまとめられます。",
+    category: "howto",
+    categoryLabel: "研削作業の安全対策",
+    thumbnail: "/images/articles/welding-spark-protection-sheet-selection/grinder-spark-screen-protection.webp",
+    date: "2026-12-26",
+    readTime: "約6分",
+    available: true,
+    path: "/articles/grinder-spark-protection",
+  },
+  {
     slug: "parking-lot-cone-placement",
     title: "駐車場のコーンの置き方｜1台分・連続した予約枠の本数と重りの選び方",
     shortTitle: "駐車場のコーンの置き方と本数",
@@ -938,17 +964,16 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "one-person-leveling-rotary-laser-guide",
-    title:
-      "一人でレベル出しする方法｜ローテーティングレーザー・受光器の使い方と選び方【2026年版】",
-    shortTitle: "一人でレベル出しする方法",
-    description:
-      "外構・基礎・造成・土間コンクリートの高さ出しを一人で行いたい方向けに、ローテーティングレーザーと受光器の使い方、自動整準、デジタル受光器、H/HVの選び方を解説します。",
+    title: "回転レーザーレベルの使い方｜一人でレベル出しする手順と高さの読み方",
+    shortTitle: "回転レーザーで一人でレベル出し",
+    description: "回転レーザーレベルで一人で高さを出す方法を、基準点の読み、受光器の合わせ方、目標高の計算例で解説。オートレベルや墨出し器との違い、測量器具のセットとレンタル相談の確認点も紹介します。",
     category: "howto",
     categoryLabel: "使い方ガイド",
     thumbnail:
       "/images/articles/one-person-leveling-rotary-laser-guide/one-person-leveling-rotary-laser-hero.jpg",
     date: "2026-08-05",
-    readTime: "約25分",
+    updated: "2026-12-26",
+    readTime: "約9分",
     available: true,
     path: "/articles/one-person-leveling-rotary-laser-guide",
   },
@@ -970,17 +995,16 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "welding-spark-protection-sheet-selection",
-    title:
-      "溶接・グラインダーの火花養生方法｜床・壁・開口部・階下を守るスパッタシートの選び方【2026年版】",
-    shortTitle: "溶接・グラインダーの火花養生方法",
-    description:
-      "溶接・溶断・グラインダーの火花養生を床・壁・開口部・階下・横方向に分けて解説。定尺・ロール・シリカクロス・フェルト・火花用衝立の選び方を整理します。",
+    title: "溶接の火花養生のやり方｜床・壁・開口部と階下の確認、シートの選び方",
+    shortTitle: "溶接・溶断の火花養生",
+    description: "溶接・溶断の火花養生を、床の隙間、壁の裏、階下、風のある屋外に分けて解説。スパッタシート2号・4号・6号の実寸、JIS A 1323、火気作業後の点検と見積もり例を紹介します。",
     category: "guide",
     categoryLabel: "選び方ガイド",
     thumbnail:
-      "/images/articles/welding-spark-protection-sheet-selection/welding-spark-protection-worksite-hero.webp",
+      "/images/articles/welding-spark-protection-sheet-selection/spatter-sheet-types-comparison.webp",
     date: "2026-08-04",
-    readTime: "約22分",
+    updated: "2026-12-26",
+    readTime: "約7分",
     available: true,
     path: "/articles/welding-spark-protection-sheet-selection",
   },

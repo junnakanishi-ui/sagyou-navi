@@ -19,7 +19,7 @@ const PUBLISHED = "2026-10-16";
 const UPDATED = "2026-10-16";
 const TITLE = "現場の防寒対策ガイド｜冬の建設現場の服装・電熱グッズ・詰所暖房と経費の扱い【2026年版】";
 const DESCRIPTION =
-  "冬の建設現場の防寒対策を「人・場所・現場」の3層で整理。作業服メーカーの防寒ブルゾン10モデル比較、電熱ベストや手袋の選び方、詰所ヒーターの電気代試算、寒中コンクリート養生の一酸化炭素対策、2026年度の現場環境改善費（防寒対策の積み上げ上限100%）まで解説します。";
+  "冬の建設現場の防寒対策を「人・場所・現場」の3層で整理。作業服メーカーの防寒ブルゾン8モデル比較、電熱ベストや手袋の選び方、詰所ヒーターの電気代試算、寒中コンクリート養生の一酸化炭素対策、2026年度の現場環境改善費（防寒対策の積み上げ上限100%）まで解説します。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     locale: "ja_JP",
     publishedTime: PUBLISHED,
     modifiedTime: UPDATED,
+    images: ["/products/1124850038.jpg"],
   },
 };
 
@@ -141,13 +142,6 @@ const VARIANTS = {
   ] },
   midoriPJ07: { name: "ミドリ安全 防寒パイロットジャンパー PJ07（ネイビー）", short: "ミドリ安全 PJ07", store: "rakuten", tags: ["ボア裏", "撥水", "ボア衿取り外し"], point: "裏地がシープボアのパイロット型。軽く羽織れるので、運転や倉庫・資材置き場の作業にも使いやすい。", spec: "表地ナイロン100%（撥水）・裏地シープボア／M〜5L", variants: [
     { label: "ネイビー L", img: IMG_BASE + "ta053134-pj07uel.jpg", href: C("https://item.rakuten.co.jp/crecote-shop/ta053134-pj07uel/") },
-  ] },
-  burtle5030: { name: "BURTLE 防寒フーディジャケット 5030", short: "BURTLE 5030", store: "rakuten", tags: ["防水・防風", "フード付", "ユニセックス"], point: "表地にTPUラミネートを重ねた防水防寒。耐水圧は販売店で表記が分かれているため商品ページで確認したい。胸にレベルブックとスマホの収納あり。", spec: "表地ポリエステル100%（TPUラミネート・耐久撥水）／S〜3XL", variants: [
-    { label: "アーバンブラック XXL", img: IMG_BASE + "ta052170-503064xxl.jpg", href: C("https://item.rakuten.co.jp/crecote-shop/ta052170-503064xxl/") },
-    { label: "アーミカーキ L", img: IMG_BASE + "ta052165-503061l.jpg", href: C("https://item.rakuten.co.jp/crecote-shop/ta052165-503061l/") },
-  ] },
-  burtle5034: { name: "BURTLE 防寒フーディベスト（ユニセックス）5034", short: "BURTLE 5034 ベスト", store: "rakuten", tags: ["ベスト", "腕が動かしやすい", "中綿入り"], point: "袖がないぶん腕が自由に動く。作業着の上に重ねる中間着や、上半身だけ冷える日の一枚に。", spec: "表地は5030と同素材・中綿ポリエステル100%／S〜3XL", variants: [
-    { label: "アーバンブラック M", img: IMG_BASE + "ta052175-503464m.jpg", href: C("https://item.rakuten.co.jp/crecote-shop/ta052175-503464m/") },
   ] },
   midoriVE2009: { name: "ミドリ安全 VERDEXCEL ストレッチ防寒ジャンパー VE2009（上）", short: "ミドリ安全 VE2009", store: "rakuten", tags: ["ストレッチ", "防風", "帯電防止"], point: "腕の上げ下げや体のひねりを妨げない裁断のストレッチ防寒。細身のシルエットで着ぶくれしにくい。", spec: "ストレッチニット＋防風フィルム＋フリース／導電繊維で帯電防止／SS〜5L", variants: [
     { label: "ブラック LL", img: IMG_BASE + "ta053530-ve2009uell.jpg", href: C("https://item.rakuten.co.jp/crecote-shop/ta053530-ve2009uell/") },
@@ -473,7 +467,7 @@ const TOC = [
   { id: "three-layers", label: "防寒対策は「人・場所・現場」の3層で組む" },
   { id: "cost", label: "公共工事の防寒対策費は積み上げ計上できる（2026年度）" },
   { id: "criteria", label: "現場用防寒着を選ぶ6つの基準" },
-  { id: "workwear", label: "作業服メーカーの防寒ブルゾン・ジャケット10モデル" },
+  { id: "workwear", label: "作業服メーカーの防寒ブルゾン・ジャケット8モデル" },
   { id: "heated", label: "電熱ウェア・充電式グッズの選び方" },
   { id: "extremities", label: "頭・首・手・足の「末端」を守る小物" },
   { id: "supervisor", label: "監督・巡回・通勤向けの防寒ジャケット" },
@@ -507,7 +501,7 @@ const FAQS = [
   },
   {
     q: "防寒ブルゾンのサイズはどう選べばいいですか？",
-    a: "中にベストやパーカーを着込む前提で、普段の作業着と同じか1サイズ上が基本。腕を前に伸ばして背中がつっぱらないか、しゃがんで腰が出ないかを確認します。メーカーによって展開も違い、アイトスAZ-8476とミドリ安全VE2009はSS〜5L、BURTLE 5030はS〜3XLです。",
+    a: "中にベストやパーカーを着込む前提で、普段の作業着と同じか1サイズ上が基本。腕を前に伸ばして背中がつっぱらないか、しゃがんで腰が出ないかを確認します。メーカーによって展開も違い、アイトスAZ-8476とミドリ安全VE2009はSS〜5Lです。",
   },
 ] as const;
 
@@ -618,7 +612,7 @@ export default function Page() {
             </span>
           </h1>
           <ul className="mt-5 flex flex-wrap gap-2">
-            {["2026年度の積算ルール対応", "防寒ブルゾン10モデル比較", "電熱グッズの選び方", "詰所暖房の電気代試算", "寒中コンクリートのCO対策"].map((c) => (
+            {["2026年度の積算ルール対応", "防寒ブルゾン8モデル比較", "電熱グッズの選び方", "詰所暖房の電気代試算", "寒中コンクリートのCO対策"].map((c) => (
               <li key={c} className="rounded-full border border-gray-600 bg-gray-800 px-3 py-1 text-xs font-bold text-gray-100">
                 {c}
               </li>
@@ -872,7 +866,7 @@ export default function Page() {
                 <td className={TD}>
                   防水防寒の上下＋電熱グローブ
                   <div className="mt-2">
-                    <PLinks items={[vi(V.burtle5030), vi(V.midoriVE2007), P.heaterGlove]} />
+                    <PLinks items={[P.burtle7610, vi(V.midoriVE2007), P.heaterGlove]} />
                   </div>
                 </td>
                 <td className={TD}>
@@ -1005,14 +999,14 @@ export default function Page() {
                 <td className={`${TD} font-bold`}>2 防水・撥水</td>
                 <td className={TD}>耐水圧の数値とシームテープ。撥水は小雨まで、雨や雪の中の作業なら防水を選ぶ。</td>
                 <td className={TD}>
-                  <PLinks items={[P.burtle7610, vi(V.burtle5030, 1)]} />
+                  <PLinks items={[P.burtle7610]} />
                 </td>
               </tr>
               <tr>
                 <td className={`${TD} font-bold`}>3 動きやすさ</td>
                 <td className={TD}>腕を上げても裾が上がらないか、ストレッチ素材か。袖のないベストも選択肢。</td>
                 <td className={TD}>
-                  <PLinks items={[vi(V.midoriVE2009), vi(V.burtle5034)]} />
+                  <PLinks items={[vi(V.midoriVE2009)]} />
                 </td>
               </tr>
               <tr>
@@ -1060,10 +1054,10 @@ export default function Page() {
         {/* ================================================= 5 作業服メーカー */}
         <section>
           <H2 id="workwear" num="5">
-            作業服メーカーの防寒ブルゾン・ジャケット10モデル
+            作業服メーカーの防寒ブルゾン・ジャケット8モデル
           </H2>
           <p className="mt-5 text-[17px] leading-[1.9] text-gray-900">
-            ここからは作業服メーカーの防寒着を用途別に紹介します。楽天のCRECOTEで扱うTRUSCO取扱品の9モデルと、GC-selectのBURTLE防水防寒1モデル。色・サイズ違いは、カードの中から直接選べます。
+            ここからは作業服メーカーの防寒着を用途別に紹介します。楽天のCRECOTEで扱うTRUSCO取扱品の7モデルと、GC-selectのBURTLE防水防寒1モデル。色・サイズ違いは、カードの中から直接選べます。
           </p>
 
           <H3>定番の防寒ブルゾン：まず全員分をそろえる</H3>
@@ -1077,22 +1071,20 @@ export default function Page() {
 
           <H3>防水・防風を重視：雨・雪・海沿いの現場</H3>
           <p className="mt-4 text-[17px] leading-[1.9] text-gray-900">
-            濡れは体温を一気に奪います。雨や雪の中で作業する現場なら、撥水ではなく防水を選びたい。BURTLE 7610は耐水圧10,000mmでシームテープと反射材付き、5030は表地にTPUラミネートを重ねた防水防寒です。
+            濡れは体温を一気に奪います。雨や雪の中で作業する現場なら、撥水ではなく防水を選びたい。BURTLE 7610は耐水圧10,000mmでシームテープと反射材付きです。
           </p>
           <Grid>
             <ProductCard p={P.burtle7610} />
-            <VariantCard g={V.burtle5030} />
           </Grid>
 
-          <H3>動きやすさ・高所作業：ストレッチ、ハーネス対応、ベスト</H3>
+          <H3>動きやすさ・高所作業：ストレッチ、ハーネス対応</H3>
           <p className="mt-4 text-[17px] leading-[1.9] text-gray-900">
-            ミドリ安全のベルデクセルは、ストレッチニットと防風フィルム、フリースを貼り合わせた素材。中綿で膨らませないので着ぶくれしにくく、表裏の導電繊維で帯電も防ぎます。上衣・下衣・ハーネス対応の3型を職種に合わせて組み合わせられるのが強み。腕を大きく使うなら、5030と同じ生地のBURTLE 5034（ベスト）という選択肢もあります。
+            ミドリ安全のベルデクセルは、ストレッチニットと防風フィルム、フリースを貼り合わせた素材。中綿で膨らませないので着ぶくれしにくく、表裏の導電繊維で帯電も防ぎます。上衣・下衣・ハーネス対応の3型を職種に合わせて組み合わせられるのが強み。
           </p>
           <Grid>
             <VariantCard g={V.midoriVE2009} />
             <VariantCard g={V.midoriVE2007} />
             <VariantCard g={V.midoriVE2019} />
-            <VariantCard g={V.burtle5034} />
           </Grid>
           <p className="text-xs leading-relaxed text-gray-500">
             ※ミドリ安全の公式通販では、同シリーズの一部品番に「2026年2月頃から形状を変更して順次出荷」との告知があります。現行の仕様は商品ページで確認してください。
@@ -1107,7 +1099,7 @@ export default function Page() {
             <VariantCard g={V.midoriPJ07} />
           </Grid>
 
-          <TableWrap caption="作業服メーカー10モデルの比較">
+          <TableWrap caption="作業服メーカー8モデルの比較">
             <thead>
               <tr>
                 <th className={TH}>モデル</th>
@@ -1145,20 +1137,6 @@ export default function Page() {
                 <td className={TD}>防水（耐水圧10,000mm）</td>
                 <td className={TD}>商品ページで確認</td>
                 <td className={TD}>在庫サイズは商品ページで確認</td>
-              </tr>
-              <tr>
-                <td className={TD}><PLink p={vi(V.burtle5030)} /></td>
-                <td className={TD}>雨・雪・寒冷地</td>
-                <td className={TD}>防水（数値は商品ページで確認）</td>
-                <td className={TD}>商品ページで確認</td>
-                <td className={TD}>S〜3XL</td>
-              </tr>
-              <tr>
-                <td className={TD}><PLink p={vi(V.burtle5034)} /></td>
-                <td className={TD}>腕を使う作業、重ね着</td>
-                <td className={TD}>防水（数値は商品ページで確認）</td>
-                <td className={TD}>商品ページで確認</td>
-                <td className={TD}>S〜3XL</td>
               </tr>
               <tr>
                 <td className={TD}><PLink p={vi(V.midoriVE2009)} /></td>

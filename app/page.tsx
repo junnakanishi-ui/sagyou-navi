@@ -1,3 +1,6 @@
+import { FieldDirectory } from "@/components/work/field-directory";
+import { ArticleFinder } from "@/components/work/article-finder";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -21,6 +24,8 @@ import {
 import { buildUrl, STORE_LINKS } from "@/lib/product-links";
 import { SAFETY_GUIDES } from "@/lib/safety-guides";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const siteFeatures = [
   {
@@ -57,12 +62,6 @@ const problemCards = [
   "似た商品が多くて、違いが判断できない",
   "現場で長持ちする選び方の基準が知りたい",
   "法人でまとめて買うとき、何を確認すべき？",
-];
-
-const heroStats = [
-  { value: "25+", label: "取扱カテゴリ" },
-  { value: "3", label: "運営ストア（GCセレクト/楽天/Yahoo!）" },
-  { value: "販売事業者", label: "運営は株式会社トレード" },
 ];
 
 const topFaqItems = [
@@ -150,8 +149,8 @@ export default function HomePage() {
   const availableArticles = ARTICLES.filter((a) => a.available);
   const featuredArticles = [...availableArticles]
     .sort((a, b) => {
-      const da = a.date ? Date.parse(a.date) : 0;
-      const db = b.date ? Date.parse(b.date) : 0;
+      const da = Date.parse(a.updated || a.date) || 0;
+      const db = Date.parse(b.updated || b.date) || 0;
       return db - da;
     })
     .slice(0, 9);
@@ -168,79 +167,35 @@ export default function HomePage() {
       <main className="flex-1">
         {/* ① Hero */}
         <section className="bg-background">
-          <div className="mx-auto max-w-6xl px-4 py-12 md:px-6 md:py-20">
-            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-              <div className="order-2 lg:order-1">
-                <p className="mb-5 inline-flex items-center rounded-full bg-foreground px-4 py-1.5 text-sm font-bold text-brand">
-                  工場・倉庫・建設現場の調達担当者向け
-                </p>
-                <h1 className="text-4xl font-black leading-tight tracking-tight text-foreground md:text-5xl lg:text-[3.25rem]">
-                  現場の
-                  <span className="marker-highlight">「どれを選ぶ」</span>
-                  を、ナビゲート。
-                </h1>
-                <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                  作業用品ナビは、台車・作業台・工具・保護具など現場の作業用品25カテゴリの「選び方・違い・使い方」を、実際に販売する事業者が解説するメディアです。カタログの読み替えではなく、購買担当者・現場リーダーが迷うポイントを整理します。
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href="#categories"
-                    className="inline-flex items-center gap-2 rounded-xl bg-foreground px-6 py-3 text-base font-bold text-brand transition hover:bg-foreground/90"
-                  >
-                    カテゴリから探す
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                  <Link
-                    href="/articles"
-                    className="inline-flex items-center gap-2 rounded-xl border-2 border-foreground bg-background px-6 py-3 text-base font-bold text-foreground transition hover:bg-muted"
-                  >
-                    記事を読む
-                  </Link>
-                </div>
-              </div>
-
-              <div className="order-1 lg:order-2">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image
-                    src="/images/top/hero.jpg"
-                    alt="作業用品ナビ — 現場の作業用品選びをナビゲート"
-                    fill
-                    className="object-cover"
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                </div>
+          <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 md:px-6 md:py-14 lg:grid-cols-2 lg:gap-12">
+            <div>
+              <p className="mb-4 text-sm font-bold text-emerald-800">工事現場・工場・倉庫・イベントの担当者へ</p>
+              <h1 className="text-[clamp(1.65rem,6vw,2.8rem)] font-black leading-snug tracking-tight text-foreground">
+                現場で使う用品を<br /><span className="marker-highlight">選ぶ、借りる、そろえる。</span>
+              </h1>
+              <p className="my-5 text-base leading-8 text-slate-700">安全用品や工具の選び方、必要数の計算、レンタルの手配まで。{availableArticles.length}本の記事から探せます。</p>
+              <ArticleFinder home />
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="#field" className="rounded-lg bg-brand px-4 py-3 text-sm font-bold text-gray-950 hover:bg-amber-300">現場別に探す ↓</a>
+                <a href="#categories" className="rounded-lg border border-slate-400 px-4 py-3 text-sm font-bold hover:bg-gray-50">商品カテゴリへ ↓</a>
               </div>
             </div>
-
-            <div className="mt-12 grid gap-6 border-t border-border pt-10 sm:grid-cols-3">
-              {heroStats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="text-2xl font-black text-foreground underline decoration-brand decoration-4 underline-offset-4 md:text-3xl">
-                    {stat.value}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
+            <div className="relative aspect-[2.7] overflow-hidden rounded-2xl bg-muted sm:aspect-[3.4] lg:aspect-[1.25]">
+              <Image src="/images/top/hero.jpg" alt="作業用品ナビの現場用品ガイド" fill className="object-cover" preload sizes="(min-width:1024px) 550px, 100vw" />
             </div>
           </div>
           <div className="h-1 bg-stripe-caution" aria-hidden />
         </section>
 
-        <section className="bg-[#173e30] py-14 text-white md:py-20" aria-labelledby="safety-planning-title">
-          <div className="mx-auto max-w-6xl px-4 md:px-6">
-            <p className="text-xs font-bold tracking-widest text-emerald-200">工事・イベントの担当者へ</p>
-            <h2 id="safety-planning-title" className="mt-4 text-2xl font-black leading-relaxed md:text-3xl">安全保安用品を、現場まるごと考える。</h2>
-            <p className="mt-4 text-base leading-8 text-emerald-50">着工前の一式手配、会場のフェンス、待機列、臨時駐車場、特注看板。使う場所から必要な条件を整理し、グリーンクロスの相談窓口へ進めます。</p>
-            <div className="mt-7 flex flex-wrap gap-4">
-              <Link href="/articles/safety-equipment-planning" className="rounded-lg bg-yellow-400 px-6 py-4 text-sm font-bold text-gray-950 hover:bg-yellow-300">用途別の手配ガイドを見る →</Link>
-              <SafetyGuideLink destination="https://gc-anzen.com/" article={SAFETY_GUIDES.hub.slug} placement="home-feature" className="rounded-lg border border-emerald-200 px-6 py-4 text-sm font-bold hover:bg-white/10">グリーンクロスのサービスを見る ↗</SafetyGuideLink>
-            </div>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {[SAFETY_GUIDES.construction, SAFETY_GUIDES.fence, SAFETY_GUIDES.queue, SAFETY_GUIDES.parking, SAFETY_GUIDES.signs].map(guide => <Link key={guide.slug} href={`/articles/${guide.slug}`} className="rounded-xl border border-white/20 bg-white/5 px-5 py-4 text-sm font-bold leading-7 hover:bg-white/10">{guide.shortTitle} →</Link>)}
-              <Link href="/articles/safety-equipment-planning#buy" className="rounded-xl border border-white/20 bg-white/5 px-5 py-4 text-sm font-bold leading-7 hover:bg-white/10">作業着・防災用品など、購入する品を探す →</Link>
+        <FieldDirectory />
+
+        <section className="bg-[#173e30] text-white" aria-labelledby="safety-planning-title">
+          <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
+            <h2 id="safety-planning-title" className="text-xl font-black leading-relaxed">安全保安用品の手配で迷ったら</h2>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold leading-6">
+              {[SAFETY_GUIDES.hub, SAFETY_GUIDES.queue, SAFETY_GUIDES.parking, SAFETY_GUIDES.signs].map(guide =>
+                <Link key={guide.slug} href={"/articles/" + guide.slug} className="hover:underline">{guide.shortTitle} →</Link>)}
+              <SafetyGuideLink destination="https://gc-anzen.com/" article="home" placement="home-feature" className="text-yellow-300 hover:underline">グリーンクロスのサービスを見る ↗</SafetyGuideLink>
             </div>
           </div>
         </section>
@@ -447,7 +402,7 @@ export default function HomePage() {
                       {article.shortTitle}
                     </h3>
                     <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
-                      <span>{formatDate(article.date)}</span>
+                      <span>{formatDate(article.updated || article.date)}{article.updated && ' 更新'}</span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="h-3 w-3" />
                         {article.readTime}

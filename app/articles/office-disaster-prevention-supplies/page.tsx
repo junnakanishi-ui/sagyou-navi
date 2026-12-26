@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "office-disaster-prevention-supplies";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 const IMAGES = {
   hero: "/images/articles/office-disaster-prevention-supplies-hero.jpg",
@@ -20,11 +20,12 @@ const IMAGES = {
 
 export const metadata: Metadata = {
   title:
-    "会社の防災用品リスト｜オフィス・店舗・現場で備えたい備蓄品と選び方｜作業用品ナビ",
+    "会社の防災用品リスト｜オフィス・店舗・現場で備えたい備蓄品と選び方",
   description:
     "会社や店舗、現場で備える防災用品は、水・食料だけでなく、停電対策、照明、非常用電源、災害用トイレ、持ち出しリュック、備蓄品箱、工具、誘導灯、防犯用品まで用途別に整理することが大切です。総務・購買担当者向けに、職場で必要な防災用品リストと選び方を解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/office-disaster-prevention-supplies",
     title: "会社の防災用品リスト｜オフィス・店舗・現場で備えたい備蓄品と選び方",
     description:
       "会社や店舗、現場で備える防災用品は、水・食料だけでなく、停電対策、照明、非常用電源、災害用トイレ、持ち出しリュック、備蓄品箱、工具、誘導灯、防犯用品まで用途別に整理することが大切です。",

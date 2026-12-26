@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "業務用の運搬台車の選び方を用途別に解説。営業車への積み込みが多いなら折りたたみ、板ものなら平台車、静かに運ぶなら樹脂の静音タイプなど、運ぶ物・現場に合わせた最適な選び方と、耐荷重・キャスター・材質のチェックポイントを網羅しました。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: `${SITE_URL}/articles/${SLUG}`,
     title:
       "運搬台車の業務用の選び方｜用途別のおすすめタイプと失敗しないポイント",
     description:

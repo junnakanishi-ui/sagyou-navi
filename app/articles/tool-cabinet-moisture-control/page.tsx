@@ -6,9 +6,15 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "tool-cabinet-moisture-control";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 export const metadata: Metadata = {
+  openGraph: {
+    type: "article",
+    title: "工具箱・保管庫の湿気対策｜繰り返し使える除湿石HYPERCUBEと除湿機の使い分け",
+    url: "/articles/tool-cabinet-moisture-control",
+    images: ["/images/articles/tool-cabinet-moisture-control-hero.jpg"],
+  },
   title:
     "工具箱・保管庫の湿気対策｜繰り返し使える除湿石HYPERCUBEと除湿機の使い分け",
   description:

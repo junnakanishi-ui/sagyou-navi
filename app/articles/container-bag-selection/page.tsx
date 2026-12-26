@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "container-bag-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "コンテナバッグの選び方｜容量・耐荷重・排出口あり/なし・水切り・漏れ防止タイプの違いを解説｜作業用品ナビ",
+    "コンテナバッグの選び方｜容量・耐荷重・排出口あり/なし・水切り・漏れ防止タイプの違いを解説",
   description:
     "コンテナバッグの選び方を、容量・耐荷重・丸型/角型・排出口あり/なし・水切り・漏れ防止・耐候性・内袋入り・自立型・全開排出の違いから解説。土砂・粉体・廃棄物・枝葉など内容物別の最適タイプ、法人向け発注前チェックリスト、フレコン・ハンドパレット等の関連商品まで整理します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/container-bag-selection",
     title:
       "コンテナバッグの選び方｜容量・耐荷重・排出口あり/なし・水切り・漏れ防止タイプの違いを解説",
     description:

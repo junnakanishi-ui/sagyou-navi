@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "barn-floor-rubber-mat";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 export const metadata: Metadata = {
   title:
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "牛舎の床の底冷え・滑り対策に使う酪農用ゴムマットの選び方を解説。15mm・20mm・25mm・30mmの厚み別の違い、牛舎・馬房で確認したい床状態、重量・設置・清掃時の注意点、農作業用ゴムマットや足腰マットとの使い分けも紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/barn-floor-rubber-mat",
     title:
       "牛舎の床の底冷え・滑り対策に使うゴムマットの選び方｜酪農用マットの厚みを比較",
     description:

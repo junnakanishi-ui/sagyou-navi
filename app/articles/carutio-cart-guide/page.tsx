@@ -19,11 +19,14 @@ import { STORE_LINKS } from "@/lib/product-links";
 const SLUG = "carutio-cart-guide";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles/carutio-cart-guide" },
   title:
     "軽量樹脂台車カルティオの選び方｜サイズ・耐荷重・静音・ストッパーの違い",
   description:
     "トラスコ中山の軽量樹脂台車「カルティオ」の選び方を解説。サイズ・耐荷重・静音キャスター・ストッパーの違いと、工場・倉庫・店舗での選定ポイントを整理します。",
   openGraph: {
+    url: "/articles/carutio-cart-guide",
+    images: ["/images/articles/kartio-lightweight-benefit.jpg"],
     title:
       "軽量樹脂台車カルティオの選び方｜サイズ・耐荷重・静音・ストッパーの違い",
     description:
@@ -95,7 +98,7 @@ export default function CarutioCartGuidePage() {
         subtitle="｜サイズ・耐荷重・静音・ストッパーの違い"
       />
       <HeroImage
-        src="/images/articles/carutio-cart-guide-hero.jpg"
+        src="/images/articles/kartio-lightweight-benefit.jpg"
         alt="軽量樹脂台車カルティオの選び方"
       />
       <ArticleContent>

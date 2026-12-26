@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "greenhouse-entrance-mud-control";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 export const metadata: Metadata = {
   title:
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "ビニールハウス入口のぬかるみ対策を解説。雨上がりや梅雨・霜の時期に歩きにくいハウス前通路へ、農作業用ゴムマットを敷くメリット、幅350mm・500mm・700mm、厚み5mm・7mm・10mmの選び方、敷き方の注意点を紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/greenhouse-entrance-mud-control",
     title:
       "ビニールハウス入口のぬかるみ対策｜農作業用ゴムマットで歩きやすい通路を作る方法",
     description:

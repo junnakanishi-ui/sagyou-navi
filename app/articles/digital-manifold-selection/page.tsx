@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "digital-manifold-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 /* 記事画像（未配置のため本文はコメントアウト。配置後に有効化） */
@@ -21,11 +21,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "デジタルマニホールドの選び方｜エアコン修理・冷媒充填・真空引きで確認したい機能を解説｜作業用品ナビ",
+    "デジタルマニホールドの選び方｜エアコン修理・冷媒充填・真空引きで確認したい機能を解説",
   description:
     "デジタルマニホールドの選び方を、エアコン修理・空調設備点検・冷媒充填・真空引きの作業別に解説。アナログマニホールドとの違い、testo 550s・557s・560i自動充填セットの使い分け、整備用工具・運搬台車・安全靴など関連用品も紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/digital-manifold-selection",
     title:
       "デジタルマニホールドの選び方｜エアコン修理・冷媒充填・真空引きで確認したい機能を解説",
     description:

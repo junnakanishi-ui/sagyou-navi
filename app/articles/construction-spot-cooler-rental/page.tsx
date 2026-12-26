@@ -9,7 +9,7 @@ import { QuoteBuilder } from "./quote-builder";
 import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
 import "./guide.css";
 
-const site = "https://sagyou-navi.com";
+const site = "https://www.sagyou-navi.com";
 const url = site + guide.path;
 const published = guide.date + "T10:40:00+09:00";
 const crumbs = [

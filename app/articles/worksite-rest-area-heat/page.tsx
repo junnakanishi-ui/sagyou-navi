@@ -6,16 +6,17 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "worksite-rest-area-heat";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 export const metadata: Metadata = {
   title:
-    "現場休憩所の暑さ対策｜屋外作業でそろえたい日よけ・工場扇・冷却用品｜作業用品ナビ",
+    "現場休憩所の暑さ対策｜屋外作業でそろえたい日よけ・工場扇・冷却用品",
   description:
     "現場休憩所の暑さ対策を、屋外作業向けに解説。日よけテント、工場扇、ポータブル電源、冷温庫、クーラーボックス、製氷機、アイススラリー、応急セットまで、建設現場・イベント・学校行事でそろえたい備品と運用ポイントを紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/worksite-rest-area-heat",
     title:
       "現場休憩所の暑さ対策｜屋外作業でそろえたい日よけ・工場扇・冷却用品",
     description:

@@ -30,13 +30,15 @@ const YQ = STORE_LINKS.yahoo;
 
 export const metadata: Metadata = {
   title:
-    "スチール棚の選び方｜軽量・中量・重量ラックの耐荷重区分と使い分け｜作業用品ナビ",
+    "スチール棚の選び方｜軽量・中量・重量ラックの耐荷重区分と使い分け",
   description:
     "スチール棚の選び方を軽量・軽中量・中量・重量棚の耐荷重区分から解説。80〜1000kg/段の違い、1段あたり耐荷重と最大積載量の違い、集中荷重の注意、単体型・連結型、現場別の使い分けまで法人向けに整理します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/steel-shelf-erabikata",
+    images: ["/images/articles/steel-shelf-selection-hero.jpg"],
     title:
       "スチール棚の選び方｜軽量・中量・重量ラックの耐荷重区分と使い分け",
     description:

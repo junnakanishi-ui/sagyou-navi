@@ -23,6 +23,7 @@ export type Article = {
   categoryLabel: string;
   thumbnail: string;
   date: string;
+  updated?: string;
   readTime: string;
   available: boolean;
   path: string;
@@ -137,7 +138,7 @@ export const ARTICLES: Article[] = [
       "現場の防寒対策ガイド｜冬の建設現場の服装・電熱グッズ・詰所暖房と経費の扱い【2026年版】",
     shortTitle: "現場の防寒対策ガイド",
     description:
-      "冬の建設現場の防寒対策を「人・場所・現場」の3層で整理。作業服メーカーの防寒ブルゾン10モデル比較、電熱ベストや手袋の選び方、詰所ヒーターの電気代試算、寒中コンクリート養生の一酸化炭素対策、2026年度の現場環境改善費（防寒対策の積み上げ上限100%）まで解説します。",
+      "冬の建設現場の防寒対策を「人・場所・現場」の3層で整理。作業服メーカーの防寒ブルゾン8モデル比較、電熱ベストや手袋の選び方、詰所ヒーターの電気代試算、寒中コンクリート養生の一酸化炭素対策、2026年度の現場環境改善費（防寒対策の積み上げ上限100%）まで解説します。",
     category: "guide",
     categoryLabel: "選び方ガイド",
     thumbnail: "/products/1124850038.jpg",
@@ -256,15 +257,16 @@ export const ARTICLES: Article[] = [
   {
     slug: "kerosene-tank-selection-guide",
     title:
-      "灯油タンクの選び方｜室内用・屋外用の違い、25L・50L・90Lの目安とホームタンクの選定ポイント【2026年版】",
-    shortTitle: "灯油タンクの選び方｜室内用・屋外用と容量目安",
+      "灯油タンクの容量は何リットル？屋外・室内用6機種の寸法と型番の見方",
+    shortTitle: "灯油タンクの容量と寸法を6機種で比較",
     description:
-      "灯油タンクの選び方を、室内用・屋外用の違い、25L・50L・90Lの容量目安、壁ピタ・レギュラー・ホームタンクの違いまで分かりやすく解説。設置場所から順に決めると失敗しにくいです。",
+      "灯油タンクの容量を銘板と品番で調べる方法を紹介。屋外用の95型は何リットル入る？ 屋外用88L・89Lと室内用22L・50L・90Lの6機種を、写真・間口・奥行・高さで比較できます。",
     category: "guide",
     categoryLabel: "選び方ガイド",
     thumbnail:
       "/images/articles/kerosene-tank-selection-guide/kerosene-tank-selection-hero.webp",
     date: "2026-09-18",
+    updated: "2026-12-26",
     readTime: "約18分",
     available: true,
     path: "/articles/kerosene-tank-selection-guide",
@@ -1068,11 +1070,10 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "deicer-parking-howto",
-    title:
-      "凍結防止剤の駐車場での使い方｜撒くタイミング・量・種類の選び方と注意点",
-    shortTitle: "凍結防止剤の駐車場での使い方",
-    description:
-      "駐車場の凍結防止剤の正しい使い方を解説。最も効果的な事前散布のタイミング、1㎡あたりの散布量の目安、塩化カルシウム・非塩素系など種類の選び方、コンクリートや車への影響と注意点まで、冬の駐車場管理に必要な情報を網羅しました。",
+    title: "駐車場の凍結防止剤はいつまく？散布量と融雪剤の発注袋数を計算",
+    shortTitle: "駐車場の凍結防止剤と発注袋数の計算",
+    updated: "2026-12-26",
+    description: "駐車場の凍結防止剤の使い方とまくタイミングを解説。製品の指定量、面積、回数、在庫から納品先別の発注数と重量を計算できます。塩化カルシウム25kgの例、塩害対策、粒状と液体の違い、分納時の見積もり依頼文も掲載。",
     category: "howto",
     categoryLabel: "使い方ガイド",
     thumbnail: "/products/1137100100.jpg",
@@ -2726,7 +2727,7 @@ export const ARTICLES: Article[] = [
       "トラスコ中山の軽量樹脂台車「カルティオ」を、工場・倉庫・建設現場の担当者向けに解説。サイズ・耐荷重・静音キャスター・ストッパーなど、現場で迷いやすい選定ポイントを整理します。",
     category: "guide",
     categoryLabel: "選び方ガイド",
-    thumbnail: "/images/articles/carutio-cart-guide-hero.jpg",
+    thumbnail: "/images/articles/kartio-lightweight-benefit.jpg",
     date: "2026-06-10",
     readTime: "約10分",
     available: true,

@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "cable-cutter-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -19,11 +19,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "ケーブルカッターの選び方｜充電式・油圧式・ラチェット式と圧着工具の使い分け｜作業用品ナビ",
+    "ケーブルカッターの選び方｜充電式・油圧式・ラチェット式と圧着工具の使い分け",
   description:
     "ケーブルカッターの選び方を、充電式・油圧式・AC100Vコード式・ラチェット式の違いから解説。CV線・CVT線・IV線などの切断能力、レースウェイカッター、ケーブルラックカッター、圧着工具の使い分け、法人購買時のチェックリストまで紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/cable-cutter-selection",
     title:
       "ケーブルカッターの選び方｜充電式・油圧式・ラチェット式と圧着工具の使い分け",
     description:

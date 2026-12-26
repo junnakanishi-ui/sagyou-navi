@@ -40,13 +40,14 @@ const TRUSCO_LIST_URL =
 
 export const metadata: Metadata = {
   title:
-    "パーツケースの選び方｜小物・ネジの整理に効く仕切り・引き出し・連結タイプの使い分け｜作業用品ナビ",
+    "パーツケースの選び方｜小物・ネジの整理に効く仕切り・引き出し・連結タイプの使い分け",
   description:
     "パーツケースの選び方を、ネジ・ビス・ナット・端子・小物部品の整理に悩む現場担当者向けに解説。仕切り付き、引き出し式、卓上タイプ、連結・スタンドタイプ、工具箱型の違いから、屋外現場・イベント・倉庫・車載作業で探し物を減らす収納チェックリストまで紹介します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/parts-case-selection",
     title:
       "パーツケースの選び方｜小物・ネジの整理に効く仕切り・引き出し・連結タイプの使い分け",
     description:
@@ -190,7 +191,7 @@ const articleJsonLd = {
     "パーツケースの選び方｜小物・ネジの整理に効く仕切り・引き出し・連結タイプの使い分け",
   description:
     "パーツケースの選び方を、ネジ・ビス・ナット・端子・小物部品の整理に悩む現場担当者向けに解説。",
-  image: "https://sagyou-navi.com/images/articles/parts-case-selection-hero.jpg",
+  image: "https://www.sagyou-navi.com/images/articles/parts-case-selection-hero.jpg",
   datePublished: "2026-06-18",
   author: {
     "@type": "Organization",

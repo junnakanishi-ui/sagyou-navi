@@ -25,9 +25,10 @@ export const metadata: Metadata = {
   description:
     '倉庫作業に安全靴は必要？ピッキング・検品・梱包・入出荷・台車作業など作業内容別に、安全靴・プロテクティブスニーカーの選び方を解説。疲れにくさ・滑りにくさ・先芯・軽量性・法人導入のポイントと、ニューバランス安全靴・TRUSCO製品も紹介します。',
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/warehouse-safety-shoes",
     title:
       '倉庫作業に向く安全靴の選び方｜疲れにくい・滑りにくい・台車作業で安心な靴を解説',
     description:
@@ -134,8 +135,8 @@ const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://sagyou-navi.com/' },
-    { '@type': 'ListItem', position: 2, name: '保護具・安全衛生', item: 'https://sagyou-navi.com/' },
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://www.sagyou-navi.com/' },
+    { '@type': 'ListItem', position: 2, name: '保護具・安全衛生', item: 'https://www.sagyou-navi.com/' },
     { '@type': 'ListItem', position: 3, name: '倉庫作業の安全靴の選び方' },
   ],
 };

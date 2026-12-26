@@ -25,13 +25,15 @@ const YQ = STORE_LINKS.yahoo;
 
 export const metadata: Metadata = {
   title:
-    "トラスコのハンドパレット（ハンドリフト）の選び方｜フォーク長・能力・低床の違い｜作業用品ナビ",
+    "トラスコのハンドパレット（ハンドリフト）の選び方｜フォーク長・能力・低床の違い",
   description:
     "ハンドパレットの選び方を、パレット寸法→フォーク長→能力(1t/1.5t/2t/3t)→低床式→手動/電動→ハンドリフターとの違いの順で実務解説。現場別早見表・選定ミス防止・導入前チェックリスト付き。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/trusco-hand-pallet-erabikata",
+    images: ["/images/articles/trusco-hand-pallet-hero.jpg"],
     title:
       "トラスコのハンドパレット（ハンドリフト）の選び方｜フォーク長・能力・低床の違い",
     description:

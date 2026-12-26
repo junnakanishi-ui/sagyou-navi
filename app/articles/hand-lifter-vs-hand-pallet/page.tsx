@@ -6,16 +6,17 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "hand-lifter-vs-hand-pallet";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles/hand-lifter-vs-hand-pallet";
 
 export const metadata: Metadata = {
   title:
-    "ハンドリフターとハンドパレットの違いは？手動・電動・高揚程タイプの種類と用途別の使い分け｜作業用品ナビ",
+    "ハンドリフターとハンドパレットの違いは？手動・電動・高揚程タイプの種類と用途別の使い分け",
   description:
     "ハンドリフターとハンドパレットの違いを解説。パレットを水平運搬するハンドパレットトラックと、荷物を高く上げるハンドリフター（高揚程型）の違い、手動・電動の使い分け、積載重量や用途別の選び分けを、トラスコ（TRUSCO）製品とあわせて紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/hand-lifter-vs-hand-pallet",
     title:
       "ハンドリフターとハンドパレットの違いは？手動・電動・高揚程タイプの種類と用途別の使い分け",
     description:

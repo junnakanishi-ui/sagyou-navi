@@ -10,7 +10,7 @@ import { FanLayout } from "./fan-layout";
 import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
 import "./guide.css";
 
-const site = "https://sagyou-navi.com";
+const site = "https://www.sagyou-navi.com";
 const url = site + guide.path;
 const published = guide.date + "T13:10:00+09:00";
 const crumbs = [

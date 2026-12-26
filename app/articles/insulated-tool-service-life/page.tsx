@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "insulated-tool-service-life";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "絶縁工具に使用期限はある？交換時期・点検基準・買い替え判断をわかりやすく解説｜作業用品ナビ",
+    "絶縁工具に使用期限はある？交換時期・点検基準・買い替え判断をわかりやすく解説",
   description:
     "絶縁工具の使用期限は一律の年数だけで判断せず、メーカー情報・社内規定・使用頻度・保管環境・傷やひび割れ・被覆剥がれ・表示消えなどの点検結果で交換を判断します。点検基準、管理台帳、単品交換とセット更新の使い分けまで解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/insulated-tool-service-life",
     title:
       "絶縁工具に使用期限はある？交換時期・点検基準・買い替え判断をわかりやすく解説",
     description:

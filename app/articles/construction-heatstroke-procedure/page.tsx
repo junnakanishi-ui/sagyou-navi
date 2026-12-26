@@ -11,7 +11,7 @@ import { safetyGuideUrl } from "@/lib/safety-guides";
 import { EmergencyFlow, ProcedureSheet } from "./procedure-sheet";
 import "./procedure.css";
 
-const base = "https://sagyou-navi.com";
+const base = "https://www.sagyou-navi.com";
 const url = base + guide.path;
 const published = guide.date + "T19:00:00+09:00";
 const sources = {

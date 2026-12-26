@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "mechanic-heatstroke-prevention";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "整備士の熱中症対策｜自動車整備工場で暑さを防ぐ作業環境・服装・冷却用品・工具選び｜作業用品ナビ",
+    "整備士の熱中症対策｜自動車整備工場で暑さを防ぐ作業環境・服装・冷却用品・工具選び",
   description:
     "整備士の熱中症対策を、自動車整備工場ならではの暑さ・作業内容に合わせて解説。冷感インナー、冷却ベスト、工場扇、スポットクーラー、アイススラリー、応急セットに加え、夏場の作業時間短縮につながる車輌整備用工具・整備用工具セットの選び方も紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/mechanic-heatstroke-prevention",
     title:
       "整備士の熱中症対策｜自動車整備工場で暑さを防ぐ作業環境・服装・冷却用品・工具選び",
     description:

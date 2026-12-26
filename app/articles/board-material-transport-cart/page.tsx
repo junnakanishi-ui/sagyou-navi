@@ -201,10 +201,16 @@ function H2Summary({ children }: { children: React.ReactNode }) {
 // メタデータ
 // =====================================================================
 export const metadata: Metadata = {
-  title: "板物の運搬に便利な台車とは？アルミ複合板・長尺材を安全に運ぶ選び方｜作業用品ナビ",
+  openGraph: {
+    type: "article",
+    title: "板物の運搬に便利な台車とは？アルミ複合板・長尺材を安全に運ぶ選び方｜作業用品ナビ",
+    url: "/articles/board-material-transport-cart",
+    images: ["/images/articles/board-material-transport-cart-hero.jpg"],
+  },
+  title: "板物の運搬に便利な台車とは？アルミ複合板・長尺材を安全に運ぶ選び方",
   description:
     "アルミ複合板・看板板材・合板・パネル・アルミパイプなどの板物・長尺材を安全に運ぶ方法を解説。板物搬送台車イタチとグランカート サイドハンドルの使い分け、選び方、傷・転倒・腰痛対策、関連するアルミ建材・安全靴まで紹介します。",
-  alternates: { canonical: "https://sagyou-navi.com/articles/board-material-transport-cart" },
+  alternates: { canonical: "https://www.sagyou-navi.com/articles/board-material-transport-cart" },
 };
 
 // =====================================================================
@@ -261,13 +267,13 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "ホーム", item: "https://sagyou-navi.com/" },
-    { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://sagyou-navi.com/articles" },
+    { "@type": "ListItem", position: 1, name: "ホーム", item: "https://www.sagyou-navi.com/" },
+    { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://www.sagyou-navi.com/articles" },
     {
       "@type": "ListItem",
       position: 3,
       name: "板物の運搬に便利な台車とは？",
-      item: "https://sagyou-navi.com/articles/board-material-transport-cart",
+      item: "https://www.sagyou-navi.com/articles/board-material-transport-cart",
     },
   ],
 };

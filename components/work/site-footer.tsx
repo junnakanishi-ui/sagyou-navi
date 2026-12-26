@@ -1,9 +1,12 @@
+import { FieldNextSteps } from "./field-actions";
 import { ExternalLink, Wrench } from "lucide-react";
 import Link from "next/link";
 import { buildUrl, STORE_LINKS } from "@/lib/product-links";
 
 export function SiteFooter() {
   return (
+    <>
+    <FieldNextSteps />
     <footer className="bg-footer-bg text-footer-text">
       <div className="h-1 bg-stripe-caution" aria-hidden />
       <div className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
@@ -120,5 +123,6 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

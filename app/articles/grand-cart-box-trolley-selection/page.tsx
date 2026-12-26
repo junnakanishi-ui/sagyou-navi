@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "grand-cart-box-trolley-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "ボックス付き台車の選び方｜蓋付き・保冷・静音・折りたたみタイプの違いを解説｜作業用品ナビ",
+    "ボックス付き台車の選び方｜蓋付き・保冷・静音・折りたたみタイプの違いを解説",
   description:
     "ボックス付き台車の選び方を、蓋付き・蓋なし・保冷・静音・サイドハンドル・折りたたみタイプ別に解説。工場、倉庫、清掃、施設管理、食品、イベント現場での小物運搬・荷崩れ防止・保冷品運搬に向くグランカートの選び方を紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/grand-cart-box-trolley-selection",
     title:
       "ボックス付き台車の選び方｜蓋付き・保冷・静音・折りたたみタイプの違いを解説",
     description:

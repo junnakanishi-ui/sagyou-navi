@@ -6,16 +6,17 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "side-handle-cart-guide";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles/side-handle-cart-guide";
 
 export const metadata: Metadata = {
   title:
-    "サイドハンドル台車とは？長尺物・箱物を運びやすいグランカート・板物搬送台車の選び方｜作業用品ナビ",
+    "サイドハンドル台車とは？長尺物・箱物を運びやすいグランカート・板物搬送台車の選び方",
   description:
     "サイドハンドル台車とは、台車の横側にハンドルが付いた長尺物・箱物の運搬に便利な台車です。グランカートのサイレントタイプ・通常タイプ、板物搬送台車イタチ、カルティオやバーディワゴンとの使い分けを現場別に解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/side-handle-cart-guide",
     title:
       "サイドハンドル台車とは？長尺物・箱物を運びやすいグランカート・板物搬送台車の選び方",
     description:

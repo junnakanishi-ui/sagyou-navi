@@ -5,20 +5,20 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sagyou-navi.com"),
+  metadataBase: new URL("https://www.sagyou-navi.com"),
   title: "エアブローを自動化する方法｜切粉・切削油の飛散防止と後付けユニット選び",
   description:
     "エアブロー作業をセンサーで自動化し、切粉・切削油の飛散と無駄な圧縮空気を抑える方法を解説。20J-AU・40J-AUの違い、YMS本体への適合、圧力・時間・ノズル設定、導入前チェックまでまとめます。",
   alternates: {
     canonical:
-      "https://sagyou-navi.com/articles/air-blow-automation-chip-mist-control",
+      "https://www.sagyou-navi.com/articles/air-blow-automation-chip-mist-control",
   },
   openGraph: {
     type: "article",
     title: "エアブローを自動化する方法｜切粉・切削油の飛散防止と後付けユニット選び",
     description:
       "工作機械サイドのエアブローを自動化し、飛散・無駄吹き・作業ばらつきを減らす法人向けガイド。",
-    url: "https://sagyou-navi.com/articles/air-blow-automation-chip-mist-control",
+    url: "https://www.sagyou-navi.com/articles/air-blow-automation-chip-mist-control",
     images: [
       "/images/air-blow-automation-chip-mist-control/air-blow-automation-chip-mist-control-hero.jpg",
     ],
@@ -41,8 +41,8 @@ const HERO = (file: string) =>
   `/images/air-blow-automation-chip-mist-control/${file}`;
 
 const PAGE_URL =
-  "https://sagyou-navi.com/articles/air-blow-automation-chip-mist-control";
-const HOME_URL = "https://sagyou-navi.com/";
+  "https://www.sagyou-navi.com/articles/air-blow-automation-chip-mist-control";
+const HOME_URL = "https://www.sagyou-navi.com/";
 
 type Product = {
   id: string;

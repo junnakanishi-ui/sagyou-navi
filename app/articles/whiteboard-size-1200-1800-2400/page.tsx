@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "whiteboard-size-1200-1800-2400";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "脚付きホワイトボードは1200・1800・2400mmのどれを選ぶかを冒頭で即答。人数だけでなく筆記量で選ぶ考え方、板面サイズと本体外寸の違い、搬入経路、ホーローとスチール、片面と両面、無地・暗線・月予定表、低位置・UD・案内板までを実務フローで解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/whiteboard-size-1200-1800-2400",
     title: "脚付きホワイトボードのサイズ選び｜1200・1800・2400mmを用途別に比較",
     description:
       "脚付きホワイトボードは1200・1800・2400mmのどれを選ぶかを冒頭で即答。人数だけでなく筆記量で選ぶ考え方、板面サイズと本体外寸の違い、搬入経路、ホーローとスチール、片面と両面、無地・暗線・月予定表までを実務フローで解説します。",

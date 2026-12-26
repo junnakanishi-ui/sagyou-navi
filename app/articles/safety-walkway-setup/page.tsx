@@ -6,16 +6,17 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "safety-walkway-setup";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 export const metadata: Metadata = {
   title:
-    "安全通路の作り方｜工場・倉庫・工事現場で使うカラーコーン・コーンカバー・安全用品｜作業用品ナビ",
+    "安全通路の作り方｜工場・倉庫・工事現場で使うカラーコーン・コーンカバー・安全用品",
   description:
     "安全通路の作り方を、工場・倉庫・工事現場・駐車場向けに解説。カラーコーン、コーンカバー、安全フェンス、コーンベッド、ゴムポール、合図灯を使い、歩行者通路・立入禁止・車両出入口をわかりやすく区画する方法を紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/safety-walkway-setup",
     title:
       "安全通路の作り方｜工場・倉庫・工事現場で使うカラーコーン・コーンカバー・安全用品",
     description:
@@ -51,7 +52,7 @@ const URL_NB_SHOES_LIST =
 const URL_SHOES_LIST =
   "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=%E5%AE%89%E5%85%A8%E9%9D%B4&b=151&view=grid";
 const URL_HEATSTROKE_ITEMS =
-  "https://www.gc-select.com/pages/2026_prevent-heatstroke";
+  "https://www.gc-select.com/collections/安全機材用品-熱中症対策";
 
 type Prod = {
   id: string;
@@ -102,30 +103,21 @@ const SAFETY_ITEMS: Prod[] = [
   { id: "163083", name: "特定小電力トランシーバー 黒 TR-20X（2台セット）", use: "誘導・連絡", url: Y("163083"), store: "yahoo" },
 ];
 
-const RAKUTEN_WEAR: Prod[] = [
-  { id: "rk171780", imgId: "171780", name: "空調服・冷却ベスト（楽天）A ※商品名確認", use: "夏場の屋外・倉庫作業の暑さ対策（要確認）", url: "https://item.rakuten.co.jp/signcity2024/171780/", store: "rakuten" },
-  { id: "rk171782", imgId: "171782", name: "空調服・冷却ベスト（楽天）B ※商品名確認", use: "夏場の屋外・倉庫作業の暑さ対策（要確認）", url: "https://item.rakuten.co.jp/signcity2024/171782/", store: "rakuten" },
-  { id: "rk171708", imgId: "171708", name: "空調服・冷却ベスト（楽天）C ※商品名確認", use: "夏場の屋外・倉庫作業の暑さ対策（要確認）", url: "https://item.rakuten.co.jp/signcity2024/171708/", store: "rakuten" },
-  { id: "rk171698", imgId: "171698", name: "空調服・冷却ベスト（楽天）D ※商品名確認", use: "夏場の屋外・倉庫作業の暑さ対策（要確認）", url: "https://item.rakuten.co.jp/signcity2024/171698/", store: "rakuten" },
-];
-
 const HELMET_RELATED: Prod[] = [
-  { id: "gc1121810414", imgId: "1121810414", name: "ヘルメット関連アイテムA ※商品名確認", use: "頭部保護・熱中症対策の補助（要確認）", url: "https://www.gc-select.com/products/1121810414", store: "gc" },
-  { id: "gc1121810108", imgId: "1121810108", name: "ヘルメット関連アイテムB ※商品名確認", use: "頭部保護・熱中症対策の補助（要確認）", url: "https://www.gc-select.com/products/1121810108", store: "gc" },
-  { id: "gc1121983004", imgId: "1121983004", name: "ヘルメット関連アイテムC ※商品名確認", use: "頭部保護・熱中症対策の補助（要確認）", url: "https://www.gc-select.com/products/1121983004", store: "gc" },
-  { id: "gc1121910324", imgId: "1121910324", name: "ヘルメット関連アイテムD ※商品名確認", use: "頭部保護・熱中症対策の補助（要確認）", url: "https://www.gc-select.com/products/1121910324", store: "gc" },
-  { id: "gc1121910323", imgId: "1121910323", name: "ヘルメット関連アイテムE ※商品名確認", use: "頭部保護・熱中症対策の補助（要確認）", url: "https://www.gc-select.com/products/1121910323", store: "gc" },
-  { id: "gc1121983007", imgId: "1121983007", name: "ヘルメット関連アイテムF ※商品名確認", use: "頭部保護・熱中症対策の補助（要確認）", url: "https://www.gc-select.com/products/1121983007", store: "gc" },
+  { id: "gc1121810108", imgId: "1121810108", name: "アクア防暑タレ", use: "ヘルメット取付式・首元の日よけ", url: "https://www.gc-select.com/products/1121810108", store: "gc" },
+  { id: "gc1121983004", imgId: "1121983004", name: "取付式送風機 WindyⅢプラス", use: "ヘルメットに取り付ける送風機", url: "https://www.gc-select.com/products/1121983004", store: "gc" },
+  { id: "gc1121910323", imgId: "1121910323", name: "あたまんぞく", use: "アイスジェル入りのヘルメットインナー", url: "https://www.gc-select.com/products/1121910323", store: "gc" },
+  { id: "gc1121983007", imgId: "1121983007", name: "Windy Helmet", use: "送風機内蔵型のヘルメット", url: "https://www.gc-select.com/products/1121983007", store: "gc" },
 ];
 
 const NB_SHOES: Prod[] = [
-  { id: "155406", name: "ニューバランス安全靴A ※商品名確認", use: "現場作業の足元対策（要確認）", url: YB("155406"), store: "yahoo" },
-  { id: "155335", name: "ニューバランス安全靴B ※商品名確認", use: "現場作業の足元対策（要確認）", url: YB("155335"), store: "yahoo" },
-  { id: "155361", name: "ニューバランス安全靴C ※商品名確認", use: "現場作業の足元対策（要確認）", url: YB("155361"), store: "yahoo" },
-  { id: "155329", name: "ニューバランス安全靴D ※商品名確認", use: "現場作業の足元対策（要確認）", url: YB("155329"), store: "yahoo" },
-  { id: "155391", name: "ニューバランス安全靴E ※商品名確認", use: "現場作業の足元対策（要確認）", url: YB("155391"), store: "yahoo" },
-  { id: "155376", name: "ニューバランス安全靴F ※商品名確認", use: "現場作業の足元対策（要確認）", url: YB("155376"), store: "yahoo" },
-  { id: "155420", name: "ニューバランス安全靴G ※商品名確認", use: "現場作業の足元対策（要確認）", url: YB("155420"), store: "yahoo" },
+  { id: "155406", name: "ポートランド PL-281", use: "26.5cm・黒・ひも式", url: YB("155406"), store: "yahoo" },
+  { id: "155335", name: "ボストン BS-118", use: "28cm・白・BOA", url: YB("155335"), store: "yahoo" },
+  { id: "155361", name: "ニューヨーク NY-181", use: "26cm・白・面ファスナー", url: YB("155361"), store: "yahoo" },
+  { id: "155329", name: "ボストン BS-118", use: "25cm・白・BOA", url: YB("155329"), store: "yahoo" },
+  { id: "155391", name: "ニューヨーク NY-618", use: "30cm・グリーン・面ファスナー", url: YB("155391"), store: "yahoo" },
+  { id: "155376", name: "ニューヨーク NY-282", use: "26.5cm・黒・面ファスナー", url: YB("155376"), store: "yahoo" },
+  { id: "155420", name: "ポートランド PL-331", use: "26.5cm・赤・ひも式", url: YB("155420"), store: "yahoo" },
 ];
 
 const PURPOSE_TABLE = [
@@ -620,9 +612,9 @@ export default function Page() {
         </p>
         <ProductGrid items={NB_SHOES} />
         <p className={cls.body}>
-          ニューバランス安全靴は
+          ニューバランスの作業靴は
           <a href={u(URL_NB_SHOES_LIST)} target="_blank" rel="nofollow noopener noreferrer" className="text-gray-900 underline">
-            ニューバランス安全靴一覧
+            ニューバランスの作業靴一覧
           </a>
           から、その他の安全靴（安価で高品質なトラスコ中山製品を含む）は
           <a href={u(URL_SHOES_LIST)} target="_blank" rel="nofollow noopener noreferrer" className="text-gray-900 underline">
@@ -633,12 +625,11 @@ export default function Page() {
 
         <H3>夏場の屋外・倉庫作業では熱中症対策用品も確認する</H3>
         <p className={cls.body}>
-          夏場の屋外・倉庫作業では、熱中症対策用品もあわせて確認しておくと安心です。空調服・冷却ベストやヘルメット関連もあります。
+          ヘルメットに取り付ける用品は、使用中の型式との適合と、メーカーが認める取付方法を確認してください。
         </p>
-        <ProductGrid items={RAKUTEN_WEAR} />
         <ProductGrid items={HELMET_RELATED} />
         <CTA href={u(URL_HEATSTROKE_ITEMS)}>
-          足元対策には安全靴、夏場の屋外作業には熱中症対策用品もあわせて確認する
+          GCセレクトで熱中症対策用品を見る
         </CTA>
 
         <H2>よくある失敗</H2>

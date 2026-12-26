@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "portable-refrigerator-vs-cooler-box-worksite";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const PAGE_URL = `${SITE_URL}/articles/${SLUG}`;
 const HOME_URL = `${SITE_URL}/`;
 

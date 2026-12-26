@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "insulated-tool-basics";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "絶縁工具とは？普通の工具との違い・1000V表示の意味・使うべき作業を解説｜作業用品ナビ",
+    "絶縁工具とは？普通の工具との違い・1000V表示の意味・使うべき作業を解説",
   description:
     "絶縁工具とは何かを、普通の工具やゴムグリップ付き工具との違い、1000V表示・VDE・IEC 60900の意味、必要になりやすい作業、単品工具とセットの使い分け、使用時の注意点まで基礎からわかりやすく解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/insulated-tool-basics",
     title:
       "絶縁工具とは？普通の工具との違い・1000V表示の意味・使うべき作業を解説",
     description:

@@ -33,13 +33,15 @@ const HEAT_LIST_URL = `${YQ}eab32ec7ce6.html`;
 
 export const metadata: Metadata = {
   title:
-    "外仕事の熱中症対策｜現場・イベント・屋外倉庫で使える暑さ対策グッズと実務チェックリスト | 作業用品ナビ",
+    "外仕事の熱中症対策｜現場・イベント・屋外倉庫で使える暑さ対策グッズと実務チェックリスト",
   description:
     "外仕事・屋外作業の熱中症対策を、現場・イベント・屋外倉庫向けに解説。WBGT測定、日陰・休憩所づくり、水分・塩分補給、腕時計型アラート、応急セットまで、法人現場で使えるチェックリスト付きで整理します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/outdoor-work-heatstroke-measures",
+    images: ["/images/articles/outdoor-work-heatstroke-measures-hero.jpg"],
     title:
       "外仕事の熱中症対策｜現場・イベント・屋外倉庫で使える暑さ対策グッズと実務チェックリスト",
     description:
@@ -56,7 +58,7 @@ const articleJsonLd = {
   description:
     "外仕事・屋外作業の熱中症対策を、現場・イベント・屋外倉庫向けに、WBGT測定・休憩所・冷却・アラート・応急セットの観点で整理。",
   image:
-    "https://sagyou-navi.com/images/articles/outdoor-work-heatstroke-measures-hero.jpg",
+    "https://www.sagyou-navi.com/images/articles/outdoor-work-heatstroke-measures-hero.jpg",
   datePublished: "2026-06-17",
   author: {
     "@type": "Organization",
@@ -66,14 +68,10 @@ const articleJsonLd = {
   publisher: {
     "@type": "Organization",
     name: "作業用品ナビ",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://sagyou-navi.com/logo.png",
-    },
   },
   mainEntityOfPage: {
     "@type": "WebPage",
-    "@id": `https://sagyou-navi.com/articles/${SLUG}`,
+    "@id": `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
 };
 

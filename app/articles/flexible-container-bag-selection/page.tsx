@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "flexible-container-bag-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 const IMAGES = {
   hero: "/images/articles/flexible-container-bag-worksite-hero.jpg",
@@ -18,11 +18,12 @@ const IMAGES = {
 
 export const metadata: Metadata = {
   title:
-    "フレコンバッグの選び方｜排出口あり・なし、耐候性、用途別の使い分けを解説｜作業用品ナビ",
+    "フレコンバッグの選び方｜排出口あり・なし、耐候性、用途別の使い分けを解説",
   description:
     "フレコンバッグの選び方を、排出口あり・なし、耐候性、用途別に解説します。大型土のう、ガラ袋、屋外保管、工場・倉庫の資材保管で失敗しないための確認ポイントと、ハンドパレット・運搬台車・作業台など関連用品の選び方も紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/flexible-container-bag-selection",
     title:
       "フレコンバッグの選び方｜排出口あり・なし、耐候性、用途別の使い分けを解説",
     description:

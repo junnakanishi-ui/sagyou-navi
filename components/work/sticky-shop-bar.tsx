@@ -33,7 +33,9 @@ import { MarathonLink } from "@/components/article/marathon-link";
 import { MARATHON_PATH } from "@/lib/marathon-links";
 import { SafetyBannerLink } from "@/components/article/safety-banner-link";
 import { SAFETY_BANNER_PATH } from "@/lib/safety-banner-links";
-import { SAFETY_GUIDES } from "@/lib/safety-guides";
+import { FieldBar } from "./field-actions";
+import { fieldGuide } from "@/lib/field-guides";
+import { SAFETY_GUIDES, safetyGuideUrl } from "@/lib/safety-guides";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { EC_GUIDES, type EcGuideKey } from "@/lib/ec-guides";
 import { EcGuideLink } from "@/components/article/ec-guide-link";
@@ -105,15 +107,14 @@ export function StickyShopBar() {
       </div>
     </nav>;
   }
-  const safetyGuide = pathname === "/" || pathname === "/articles"
-    ? SAFETY_GUIDES.hub
-    : pathname === heatGuide.path ? heatGuide : Object.values(SAFETY_GUIDES).find((guide) => pathname === `/articles/${guide.slug}`);
+  if (pathname === "/" || pathname === "/articles") return null;
+  const safetyGuide = pathname === heatGuide.path ? heatGuide : Object.values(SAFETY_GUIDES).find((guide) => pathname === `/articles/${guide.slug}`);
   if (safetyGuide) {
     return (
       <nav aria-label="安全保安用品の相談先" className="fixed inset-x-0 bottom-0 z-50 border-t border-emerald-800 bg-[#173e30] text-white shadow-lg" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-3 sm:px-6 sm:py-4">
           <div className="hidden sm:block"><p className="text-base font-bold">{safetyGuide.shortTitle}</p><p className="mt-1 text-xs text-emerald-100">品名・数量が未定でも、用途と日程から相談</p></div>
-          <SafetyGuideLink destination={safetyGuide.destination} article={safetyGuide.slug} placement={pathname === "/" ? "home-sticky" : pathname === "/articles" ? "index-sticky" : "sticky"} className="flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-yellow-400 px-4 py-3 text-center text-sm font-bold text-gray-950 hover:bg-yellow-300 sm:w-auto">{safetyGuide.cta} <span aria-hidden="true">↗</span></SafetyGuideLink>
+          <SafetyGuideLink destination={safetyGuide.destination} article={safetyGuide.slug} placement="sticky" className="flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-yellow-400 px-4 py-3 text-center text-sm font-bold text-gray-950 hover:bg-yellow-300 sm:w-auto">{safetyGuide.cta} <span aria-hidden="true">↗</span></SafetyGuideLink>
         </div>
       </nav>
     );
@@ -148,6 +149,8 @@ export function StickyShopBar() {
       </nav>
     );
   }
+  const article = pathname.split("/")[2] || "about";
+  if (fieldGuide(article)) return <FieldBar slug={article} />;
   return (
     <nav
       aria-label="ショップへのリンク"
@@ -167,7 +170,7 @@ export function StickyShopBar() {
           {SHOPS.map((shop) => (
             <a
               key={shop.key}
-              href={shop.href}
+              href={safetyGuideUrl(shop.href, article, "sticky-" + shop.key)}
               target="_blank"
               rel="noopener noreferrer sponsored"
               aria-label={`${shop.label}（${shop.sublabel}）を新しいタブで開く`}

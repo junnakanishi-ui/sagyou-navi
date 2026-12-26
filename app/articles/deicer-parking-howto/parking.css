@@ -1,0 +1,67 @@
+.ice-guide { --lake: #15536a; --navy: #10334a; --mist: #edf6fa; overflow-wrap: anywhere; }
+.ice-guide .rental-breadcrumb { display: block; line-height: 1.9; }
+.ice-guide :is(h1,h2,h3) { color: var(--navy); text-wrap: balance; word-break: auto-phrase; }
+.ice-intro, .ice-order { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: clamp(20px,3vw,38px); background: var(--mist); border-radius: 20px; padding: clamp(20px,3.4vw,44px); }
+.ice-intro { align-items: center; }
+.ice-intro h1 { font-size: clamp(26px, 2.95vw, 40px); line-height: 1.4; font-weight: 900; letter-spacing: -.035em; margin: 12px 0 20px; }
+.ice-intro h1 b { display: inline-block; font-weight: inherit; }
+.ice-intro h1 span { display: block; font-size: .63em; margin-top: 10px; color: var(--lake); letter-spacing: 0; }
+.ice-intro p:not(.rental-eyebrow), .ice-states p, .ice-ledger p { font-size: 17px; line-height: 1.95; margin-top: 15px; }
+.ice-feature { display: grid; padding: 12px; background: white; border-radius: 14px; align-items: center; text-align: center; font-size: 15px; font-weight: 700; color: var(--lake); line-height: 1.85; }
+.ice-feature img { width: 100%; max-width: 305px; margin: 0 auto; aspect-ratio: 1; object-fit: contain; }
+.ice-links, .ice-menu { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.ice-menu { gap: 12px 24px; color: var(--lake); font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.ice-guide :is(.ice-link, .ice-copy) { display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; min-height: 48px; padding: 10px 18px; font-size: 15px; line-height: 1.65; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.ice-guide .ice-link { color: #102a39; background: #ffd447; }
+.ice-guide .ice-copy { background: var(--lake); color: white; }
+.ice-guide :is(.ice-link,.ice-copy,.ice-feature):hover { filter: brightness(.95); }
+.ice-states, .ice-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 24px 0; }
+.ice-states > div, .ice-cards li { border: 1px solid #c6dbe2; border-radius: 14px; padding: 20px; }
+.ice-states h3, .ice-ledger h3 { font-size: 20px; font-weight: 700; line-height: 1.7; }
+.ice-ledger { padding: 24px; background: var(--mist); border-left: 4px solid var(--lake); border-radius: 0 12px 12px 0; }
+.ice-cards { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.ice-cards li { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.ice-cards img { width: 100%; aspect-ratio: 1.2; object-fit: contain; }
+.ice-cards img:hover { transform: scale(1.03); }
+.ice-cards h3 { font-weight: 700; line-height: 1.6; font-size: 17px; }
+.ice-cards small { font-size: 13px; font-weight: bold; color: var(--lake); }
+.ice-cards p { line-height: 1.85; font-size: 15px; }
+.ice-cards .ice-copy { margin-top: auto; font-size: 14px; padding: 9px 4px; }
+.ice-extra { margin-block: 22px; border-block: 1px solid #cedee6; }
+.ice-extra summary { padding: 16px 4px; cursor: pointer; font-weight: bold; line-height: 1.8; color: var(--lake); }
+.ice-order { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 28px; padding: clamp(16px,2.5vw,32px); }
+.ice-order :is(label, legend) { display: block; font-size: 16px; font-weight: 700; line-height: 1.85; }
+.ice-order fieldset { min-width: 0; border-top: 1px solid #b4d0da; margin-top: 14px; }
+.ice-order legend { padding-right: 10px; color: var(--lake); }
+.ice-order :is(input,textarea) { display: block; width: 100%; min-width: 0; font-size: 16px; font-weight: 400; padding: 10px 12px; border: 1px solid #7594a1; border-radius: 7px; background: white; margin-block: 5px 10px; }
+.ice-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.ice-site { grid-template-columns: minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.1fr); margin-top: 12px; }
+.ice-edit { display: block; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--lake); text-decoration: underline; text-underline-offset: 4px; padding: 10px 0; }
+.ice-order p { font-size: 14px; line-height: 1.9; margin-block: 10px; }
+.ice-result { background: var(--navy); color: white; padding: 18px; border-radius: 12px; line-height: 1.8; margin-bottom: 16px; }
+.ice-result strong { color: #ffd447; display: block; font-size: 24px; }
+.ice-order :is(.ice-copy,.ice-link) { width: 100%; }
+.ice-copy:disabled { opacity: .5; cursor: not-allowed; }
+@media(max-width: 799px) {
+  .ice-intro h1 { font-size: clamp(22px, 6.65vw, 26px); }
+  .ice-intro, .ice-states, .ice-order { grid-template-columns: minmax(0,1fr); }
+  .ice-feature { grid-template-columns: 32% 1fr; font-size: clamp(11px, 3.45vw, 14px); }
+  .ice-guide .rental-section > h2 { font-size: 23px; }
+  .ice-intro p:not(.rental-eyebrow), .ice-states p, .ice-ledger p { font-size: 16px; }
+  .ice-links > a { width: 100%; }
+  .ice-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .ice-cards li { padding: 10px; }
+  .ice-cards p { font-size: 14px; }
+  .ice-cards h3 { font-size: 16px; }
+  .ice-cards .ice-copy { font-size: 12px; padding-inline: 2px; }
+  .ice-cards small { font-size: 12px; }
+  .ice-order :is(label, legend) { font-size: 14px; }
+  .ice-order input { padding-inline: 8px; }
+}
+@media(max-width: 380px) {
+  .ice-site { grid-template-columns: 1fr 1fr; }
+  .ice-site label:first-child { grid-column: 1/-1; }
+  .ice-guide .ice-link { font-size: 14px; padding-inline: 4px; }
+  .ice-cards { margin-inline: -5px; }
+  .ice-cards li { padding: 7px; }
+}

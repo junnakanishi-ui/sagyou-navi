@@ -17,6 +17,7 @@ export const metadata: Metadata = {
       "https://www.sagyou-navi.com/articles/trusco-kozou-stacker-lifter-selection-guide",
   },
   openGraph: {
+    url: "https://www.sagyou-navi.com/articles/trusco-kozou-stacker-lifter-selection-guide",
     title:
       "コゾウスタッカーとは？コゾウリフターとの違い・選び方を徹底解説【トラスコ／2026年版】",
     description:
@@ -1213,10 +1214,6 @@ export default function Page() {
               publisher: {
                 "@type": "Organization",
                 name: "作業用品ナビ",
-                logo: {
-                  "@type": "ImageObject",
-                  url: "https://www.sagyou-navi.com/logo.png",
-                },
               },
               mainEntityOfPage: {
                 "@type": "WebPage",

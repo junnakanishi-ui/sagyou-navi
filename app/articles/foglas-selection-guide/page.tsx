@@ -11,16 +11,17 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "foglas-selection-guide";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const CANONICAL = `${SITE_URL}/articles/${SLUG}`;
 
 export const metadata: Metadata = {
   title:
-    "フォグラスの選び方｜すりガラス調 目隠しフィルムの種類・見え方・貼り方・外貼りまで徹底解説【2026年】｜作業用品ナビ",
+    "フォグラスの選び方｜すりガラス調 目隠しフィルムの種類・見え方・貼り方・外貼りまで徹底解説【2026年】",
   description:
     "中川ケミカル「フォグラス」の選び方を、品番ごとの見え方（目隠し度）・用途別の選び方・外貼り(Gタイプ)・切売り/ロール・貼り方・デメリット・お手入れ・遮熱/飛散防止(セーフティコントロール)まで網羅。すりガラス調の目隠しフィルム選びの決定版ガイドです。",
   alternates: { canonical: CANONICAL },
   openGraph: {
+    url: "/articles/foglas-selection-guide",
     title:
       "フォグラスの選び方｜すりガラス調 目隠しフィルムの種類・見え方・貼り方・外貼りまで徹底解説【2026年】",
     description:
@@ -343,7 +344,6 @@ const articleLd = {
   publisher: {
     "@type": "Organization",
     name: "作業用品ナビ",
-    logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
   },
   datePublished: "2026-07-16",
   dateModified: "2026-07-30",

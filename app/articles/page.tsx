@@ -1,3 +1,6 @@
+import { SafetyGuideLink } from "@/components/article/safety-guide-link";
+import { fieldGuide } from "@/lib/field-guides";
+import { ArticleFinder } from "@/components/work/article-finder";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,17 +9,19 @@ import {
   BookOpen,
   ChevronRight,
   Clock,
-  FileText,
 } from "lucide-react";
 import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 import { ARTICLES, type Article } from "@/lib/articles";
 
-export const metadata: Metadata = {
+const listMetadata: Metadata = {
+  alternates: { canonical: "/articles" },
   title: "記事一覧｜作業用品の選び方・比較・使い方",
   description:
-    "台車・運搬具・現場作業用品の選び方ガイド、比較記事、使い方・コツを一覧で掲載。工場・倉庫・建設現場の担当者向けに解説します。",
+    "安全用品や工具、台車、防災備蓄、暑さ・寒さ対策の記事を用途や品名から検索できます。工場、倉庫、工事現場、イベントの手配担当者向け。",
   openGraph: {
+    url: "/articles",
+    images: ["/images/top/hero.jpg"],
     title: "記事一覧｜作業用品の選び方・比較・使い方",
     description:
       "作業用品の選び方・違い・使い方を解説する記事一覧です。",
@@ -59,7 +64,7 @@ function formatDate(date: string): string {
 function sortArticles(articles: Article[]): Article[] {
   return [...articles].sort((a, b) => {
     if (a.available !== b.available) return a.available ? -1 : 1;
-    if (a.date && b.date) return b.date.localeCompare(a.date);
+    if (a.date && b.date) return (b.updated || b.date).localeCompare(a.updated || a.date);
     if (a.date) return -1;
     if (b.date) return 1;
     return 0;
@@ -103,7 +108,7 @@ function ArticleListCard({ article }: { article: Article }) {
         </p>
         <div className="flex items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-            {article.date && <span>{formatDate(article.date)}</span>}
+            {article.date && <span>{formatDate(article.updated || article.date)}{article.updated && " 更新"}</span>}
             <span className="inline-flex items-center gap-1">
               <Clock className="h-3 w-3" />
               {article.readTime}で読める
@@ -142,25 +147,40 @@ function ArticleListCard({ article }: { article: Article }) {
   );
 }
 
-type PageProps = {
-  searchParams: Promise<{ category?: string }>;
-};
+type PageProps = { searchParams: Promise<{ category?: string; q?: string | string[] }> };
+
+function queryText(q: string | string[] | undefined) {
+  return (Array.isArray(q) ? q[0] : q)?.trim().slice(0, 80) || "";
+}
+
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  if (!queryText((await searchParams).q)) return listMetadata;
+  return { ...listMetadata, title: "記事の検索結果", robots: { index: false, follow: true } };
+}
+
+function normalize(text: string) {
+  return text.normalize("NFKC").toLowerCase()
+    .replace(/雪スコップ|雪かきスコップ/g, "雪スコ")
+    .replace(/融雪剤|塩カル/g, "凍結防止剤")
+    .replace(/工業扇|大型扇風機/g, "工場扇")
+    .replace(/暑さ指数/g, "wbgt").replace(/熱中症/g, "暑さ")
+    .replace(/回転レーザー(?:レベル)?/g, "ローテーティングレーザー").replace(/ハンドリフト/g, "ハンドパレット")
+    .replace(/トラスコ/g, "trusco").replace(/工事現場|建設現場/g, "現場");
+}
 
 export default async function ArticlesIndexPage({ searchParams }: PageProps) {
   const params = await searchParams;
-  const activeCategory = params.category ?? "all";
-  const isValidCategory = categoryFilters.some(
-    (item) => item.key === activeCategory
-  );
-  const filterKey = isValidCategory ? activeCategory : "all";
-
-  const filteredArticles =
-    filterKey === "all"
-      ? ARTICLES
-      : ARTICLES.filter((article) => article.category === filterKey);
-
-  const sortedArticles = sortArticles(filteredArticles);
-  const availableCount = ARTICLES.filter((a) => a.available).length;
+  const query = queryText(params.q);
+  const words = normalize(query).split(/\s+/);
+  const filterKey = categoryFilters.find(item => item.key === params.category)?.key ?? "all";
+  const available = ARTICLES.filter(a => a.available);
+  const filtered = available.filter(a => {
+    if (filterKey !== "all" && filterKey !== a.category) return false;
+    const text = normalize([a.title, a.shortTitle, a.description, a.categoryLabel, a.slug].join(" "));
+    return words.every(word => text.includes(word));
+  });
+  const sortedArticles = sortArticles(filtered);
+  const topic = sortedArticles.length === 1 ? fieldGuide(sortedArticles[0].slug) : undefined;
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -181,32 +201,18 @@ export default async function ArticlesIndexPage({ searchParams }: PageProps) {
           </ol>
         </nav>
 
-        <header className="mx-auto max-w-6xl px-4 pb-10 md:px-6">
-          <p className="mb-3 text-sm font-bold uppercase tracking-wider text-primary">
-            Articles
-          </p>
-          <h1 className="text-3xl font-black tracking-tight text-foreground md:text-4xl">
-            作業用品ガイド・記事一覧
-          </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            台車・運搬具・現場作業用品の選び方、比較、使い方・メンテナンスを目的別に解説します。
-          </p>
-          <div className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2">
-              <FileText className="h-4 w-4 text-primary" />
-              公開中{" "}
-              <strong className="text-foreground">{availableCount}</strong> 件
-            </span>
-          </div>
+        <header id="find" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-5 md:px-6">
+          <h1 className="mb-5 text-2xl font-black tracking-tight text-foreground md:text-4xl">作業用品ガイド・記事一覧</h1>
+          <div className="max-w-2xl"><ArticleFinder query={query} category={filterKey} /></div>
         </header>
 
-        <section className="mx-auto max-w-6xl px-4 pb-8 md:px-6">
+        <section aria-label="記事の種類" className="mx-auto max-w-6xl px-4 pb-6 md:px-6">
           <div className="flex flex-wrap gap-2">
             {categoryFilters.map((item) => {
-              const href =
-                item.key === "all"
-                  ? "/articles"
-                  : `/articles?category=${item.key}`;
+              const filter = new URLSearchParams();
+              if (query) filter.set("q", query);
+              if (item.key !== "all") filter.set("category", item.key);
+              const href = "/articles" + (filter.size ? "?" + filter : "") + "#find";
               const isActive = filterKey === item.key;
               const filterStyle =
                 item.key !== "all"
@@ -216,6 +222,7 @@ export default async function ArticlesIndexPage({ searchParams }: PageProps) {
                 <Link
                   key={item.key}
                   href={href}
+                  aria-current={isActive ? "page" : undefined}
                   className={`rounded-full px-4 py-2 text-sm font-bold transition ${
                     isActive
                       ? `${filterStyle} shadow-sm`
@@ -230,6 +237,18 @@ export default async function ArticlesIndexPage({ searchParams }: PageProps) {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 pb-16 md:px-6">
+          <div className="mb-5 flex flex-wrap items-baseline gap-3 leading-7">
+            <p className="break-all font-bold">{query && "「" + query + "」の検索結果　"}{sortedArticles.length}件 <span className="text-sm font-normal text-slate-600">／ 全{available.length}件</span></p>
+            {(query || filterKey !== "all") && <Link className="text-sm text-emerald-800 underline" href="/articles#find">条件をクリア</Link>}
+          </div>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-emerald-50 px-4 py-3 text-emerald-950">
+            <span className="text-sm font-semibold">{topic?.title ?? "数量や納期をまとめて相談したい方へ"}</span>
+            <SafetyGuideLink destination={topic?.destination ?? "https://gc-anzen.com/"} article="articles"
+              placement={topic ? "result-" + sortedArticles[0].slug : "index-consult"}
+              className="inline-flex min-h-11 items-center rounded-lg bg-[#104637] px-4 py-2 text-sm font-bold text-white hover:bg-emerald-800">
+              {topic?.action ?? "グリーンクロスの相談窓口を見る"} ↗
+            </SafetyGuideLink>
+          </div>
           {sortedArticles.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {sortedArticles.map((article) => (
@@ -240,7 +259,7 @@ export default async function ArticlesIndexPage({ searchParams }: PageProps) {
             <div className="rounded-2xl border border-dashed border-border bg-card/80 px-6 py-16 text-center">
               <BookOpen className="mx-auto mb-3 h-10 w-10 text-primary-muted" />
               <p className="text-sm text-muted-foreground">
-                該当する記事はまだありません。
+                条件に合う記事が見つかりませんでした。品名だけにするか、記事の種類を「すべて」にしてお試しください。
               </p>
               <Link
                 href="/articles"

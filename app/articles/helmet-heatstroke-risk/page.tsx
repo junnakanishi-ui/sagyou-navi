@@ -24,9 +24,10 @@ export const metadata: Metadata = {
   description:
     'ヘルメットは屋外作業や工事現場で欠かせない保護具ですが、夏場は頭部のムレや熱こもりによる熱中症リスクに注意が必要です。通気孔付き・遮熱・軽量ヘルメットの選び方、防暑タレやインナー、保護メガネ、手袋、冷却ベスト、工場扇との組み合わせまで現場目線で解説します。',
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/helmet-heatstroke-risk",
     title:
       'ヘルメットの熱中症リスクとは？屋外作業・工事現場で外せない保護具の暑さ対策と選び方',
     description:
@@ -140,8 +141,8 @@ const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://sagyou-navi.com/' },
-    { '@type': 'ListItem', position: 2, name: '保護具・安全衛生', item: 'https://sagyou-navi.com/' },
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://www.sagyou-navi.com/' },
+    { '@type': 'ListItem', position: 2, name: '保護具・安全衛生', item: 'https://www.sagyou-navi.com/' },
     { '@type': 'ListItem', position: 3, name: 'ヘルメットの熱中症リスク' },
   ],
 };

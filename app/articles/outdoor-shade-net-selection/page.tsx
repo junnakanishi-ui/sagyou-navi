@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "outdoor-shade-net-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 export const metadata: Metadata = {
   title:
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "屋外作業場・資材置き場・仮設ヤードの日よけに使う遮光ネットの選び方を解説。遮光率約95％、85〜90％、80〜85％、65〜75％の違い、黒・シルバーの使い分け、ハトメ付き遮光ネットの固定方法、大判サイズの選び方を紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/outdoor-shade-net-selection",
     title:
       "屋外作業場の日よけに使う遮光ネットの選び方｜ハトメ付きネットの固定方法と遮光率を解説",
     description:

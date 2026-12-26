@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://sagyou-navi.com/sitemap.xml",
+    sitemap: "https://www.sagyou-navi.com/sitemap.xml",
   };
 }

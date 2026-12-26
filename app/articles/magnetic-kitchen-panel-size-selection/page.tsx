@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "magnetic-kitchen-panel-size-selection";
 const UTM = "utm_source=sagyou_navi";
-const ARTICLE_URL = `https://sagyou-navi.com/articles/${SLUG}`;
+const ARTICLE_URL = `https://www.sagyou-navi.com/articles/${SLUG}`;
 
 function buildUrl(url: string, utm: string): string {
   if (!url) return url;
@@ -1351,20 +1351,20 @@ const articleSchema = {
   "@type": "Article",
   headline: "マグネットがつくキッチンパネルの選び方｜ホーロー・マグピタボードの違いとサイズ表",
   description: "JFEホーローキッチンパネルとマグピタボードを材質・厚さ・サイズ・梱包単位・施工で比較。49商品をリンク付きサイズ表で確認できます。",
-  image: [`https://sagyou-navi.com/images/${SLUG}/magnetic-kitchen-panel-hero.jpg`],
+  image: [`https://www.sagyou-navi.com/images/${SLUG}/magnetic-kitchen-panel-hero.jpg`],
   datePublished: "2026-07-23",
   dateModified: "2026-07-23",
   mainEntityOfPage: ARTICLE_URL,
   author: { "@type": "Organization", name: "作業用品ナビ編集部" },
-  publisher: { "@type": "Organization", name: "作業用品ナビ", url: "https://sagyou-navi.com/" },
+  publisher: { "@type": "Organization", name: "作業用品ナビ", url: "https://www.sagyou-navi.com/" },
 };
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "作業用品ナビ", item: "https://sagyou-navi.com/" },
-    { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://sagyou-navi.com/articles" },
+    { "@type": "ListItem", position: 1, name: "作業用品ナビ", item: "https://www.sagyou-navi.com/" },
+    { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://www.sagyou-navi.com/articles" },
     { "@type": "ListItem", position: 3, name: "マグネットがつくキッチンパネルの選び方", item: ARTICLE_URL },
   ],
 };

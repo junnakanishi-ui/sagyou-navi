@@ -295,12 +295,6 @@ const PRE_COOLING: Product[] = [
     store: "gc",
     note: "首元などを手軽に冷やす",
   },
-  {
-    id: "1179036040",
-    name: "冷感タオル 超大判サイズ スカイブルー",
-    store: "gc",
-    note: "濡らして使う大判冷感タオル",
-  },
 ];
 
 // =====================================================================
@@ -404,14 +398,15 @@ function H2Summary({ children }: { children: React.ReactNode }) {
 // =====================================================================
 export const metadata: Metadata = {
   title:
-    "屋外作業の暑さ対策は服装から｜冷感インナー・UVカット・遮熱ウェアの選び方｜作業用品ナビ",
+    "屋外作業の暑さ対策は服装から｜冷感インナー・UVカット・遮熱ウェアの選び方",
   description:
     "屋外作業の暑さ対策は、冷感インナー・UVカット・遮熱ウェア・冷却ベスト・ヘルメット・インソールなど、身につける用品を作業環境に合わせて選ぶことが大切です。工事現場・倉庫・警備・イベント設営などで使いやすい服装選びと法人導入のポイントを解説します。",
   alternates: {
     canonical:
-      "https://sagyou-navi.com/articles/outdoor-work-heat-clothing",
+      "https://www.sagyou-navi.com/articles/outdoor-work-heat-clothing",
   },
   openGraph: {
+    url: "/articles/outdoor-work-heat-clothing",
     title:
       "屋外作業の暑さ対策は服装から｜冷感インナー・UVカット・遮熱ウェアの選び方",
     description:
@@ -459,19 +454,19 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "ホーム",
-      item: "https://sagyou-navi.com/",
+      item: "https://www.sagyou-navi.com/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "記事一覧",
-      item: "https://sagyou-navi.com/articles",
+      item: "https://www.sagyou-navi.com/articles",
     },
     {
       "@type": "ListItem",
       position: 3,
       name: "屋外作業の暑さ対策は服装から",
-      item: "https://sagyou-navi.com/articles/outdoor-work-heat-clothing",
+      item: "https://www.sagyou-navi.com/articles/outdoor-work-heat-clothing",
     },
   ],
 };

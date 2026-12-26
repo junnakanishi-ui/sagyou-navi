@@ -98,7 +98,7 @@ const entranceRows = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: `${H1}｜作業用品ナビ`,
+  title: H1,
   description: DESCRIPTION,
   alternates: { canonical: CANONICAL },
   openGraph: {

@@ -64,13 +64,14 @@ const selfEcHref = (url: string) => buildUrlWithHash(url, `${SLUG}_tradesign`);
 
 export const metadata: Metadata = {
   title:
-    "看板照明を後付けしたいときの選び方｜屋外用LEDライト・投光器の注意点｜作業用品ナビ",
+    "看板照明を後付けしたいときの選び方｜屋外用LEDライト・投光器の注意点",
   description:
     "看板照明を後付けしたい方向けに、屋外用LEDライト・LED投光器・外照式看板灯の選び方を解説。看板サイズ、明るさ、色温度、広角・狭角、出幅、防水性能、設置場所、越境リスク、ビューフラッド・ビュートロン・アドビュー・ポラックスの使い分けまで紹介します。",
   alternates: {
-    canonical: `https://sagyou-navi.com/articles/${SLUG}`,
+    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
   },
   openGraph: {
+    url: "/articles/sign-lighting-retrofit",
     title:
       "看板照明を後付けしたいときの選び方｜屋外用LEDライト・投光器の注意点",
     description:

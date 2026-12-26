@@ -368,10 +368,6 @@ const articleLd = {
   publisher: {
     "@type": "Organization",
     name: "作業用品ナビ",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://www.sagyou-navi.com/logo.png",
-    },
   },
   datePublished: "2026-07-16",
   dateModified: "2026-07-30",

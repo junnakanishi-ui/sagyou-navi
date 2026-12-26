@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 
 const SLUG = "steel-composite-board-whiteboard";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 
 const IMAGES = {
   hero: "/images/articles/steel-composite-board-whiteboard-hero.jpg",
@@ -17,11 +17,12 @@ const IMAGES = {
 
 export const metadata: Metadata = {
   title:
-    "ホワイトボードに使える板材の選び方｜スチール複合板とアルミ複合板の違いを解説｜作業用品ナビ",
+    "ホワイトボードに使える板材の選び方｜スチール複合板とアルミ複合板の違いを解説",
   description:
     "ホワイトボードや黒板を作る板材を探している方へ、スチール複合板の特徴と選び方を解説します。マグネットが使える理由、CKホワイトボード・ブラックボード・グリーンボードの違い、アルミ複合板との使い分け、オリジナルホワイトボード制作の相談先まで紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/steel-composite-board-whiteboard",
     title:
       "ホワイトボードに使える板材の選び方｜スチール複合板とアルミ複合板の違いを解説",
     description:

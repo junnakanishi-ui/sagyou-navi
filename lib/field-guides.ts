@@ -1,0 +1,192 @@
+// A short route for readers of existing guides. The source slug remains the campaign.
+export const winterBulk = "https://gc-anzen.com/articles/genba-boukan-yusetsuzai-matomegai";
+export const winterShop = "https://www.gc-select.com/pages/防寒対策2026-2027";
+export const deicerShop = "https://www.gc-select.com/collections/bokan2026-slip";
+
+type Topic = {
+  title: string;
+  action: string;
+  destination: string;
+  shop?: [string, string];
+  related: [string, string][];
+  articles: string[];
+};
+
+const heatShop: [string, string] = ["暑さ対策用品", "https://www.gc-select.com/collections/安全機材用品-熱中症対策"];
+const stockShop: [string, string] = ["防災用品", "https://www.gc-select.com/collections/安全機材用品-災害対策"];
+const coneShop: [string, string] = ["コーン用品", "https://www.gc-select.com/collections/安全機材用品-コーン用品"];
+const heater: [string, string] = ["暖房・防寒用品", winterShop];
+const tools = "https://gc-anzen.com/products/kogu-kanamono";
+const groups: Topic[] = [
+  {
+    title: "台車・ハンドリフトが通る場所の安全対策", action: "倉庫の通路用品を相談",
+    destination: "https://gc-anzen.com/solutions/factory",
+    related: [["hand-lifter-vs-hand-pallet","ハンドリフターとハンドパレットの違い"],["safety-walkway-setup","工場の安全通路を整備する"],["hand-lift-precautions","ハンドリフトを使う際の注意点"]],
+    articles: ["hand-lifter-vs-hand-pallet","trusco-hand-pallet-erabikata","commercial-cart-selection-guide","trusco-kozou-stacker-lifter-selection-guide","trusco-steel-cart-selection-guide","side-handle-cart-guide","grand-cart-box-trolley-selection","kartio-load-capacity","carutio-cart-guide","caritio-720-780-compare","kartio-folding-fixed-selection","board-material-transport-cart","steel-shelf-erabikata"],
+  },
+  {
+    title: "工事用の耐候性大型土のう", action: "1年用・3年用を比較",
+    destination: "https://gc-anzen.com/products/large-sandbag",
+    related: [["large-bag-for-construction-waste","ガラ袋とトン袋の違いを確認する"],["flexible-container-bag-selection","フレコンバッグの形を選ぶ"]],
+    articles: ["large-bag-for-construction-waste","flexible-container-bag-selection"],
+  },
+  {
+    title: "現場事務所の掲示用品", action: "安全掲示板・工程表を相談",
+    destination: "https://gc-anzen.com/solutions/site-office",
+    related: [["whiteboard-size-1200-1800-2400","ホワイトボードの横幅を比較する"],["steel-composite-board-whiteboard","壁面をホワイトボードにするには"]],
+    articles: ["whiteboard-size-1200-1800-2400","steel-composite-board-whiteboard","magnet-sheet-selection"],
+  },
+  {
+    title: "作業台まわりの工具・収納用品", action: "作業場の工具を一括相談",
+    destination: tools,
+    related: [["workbench-tool-organization","使う頻度で工具を整理する"],["trusco-desktop-tool-case-comparison","卓上ツールケースの引き出しを比較する"],["line-work-tool-wagon-selection","ライン作業の工具ワゴンを選ぶ"],["roller-cabinet-tool-storage-workflow-guide","工具箱とキャビネットを使い分ける"]],
+    articles: ["parts-case-selection","milwaukee-packout-selection-guide","pelican-case-size-selection","workbench-tool-organization","trusco-desktop-tool-case-comparison","line-work-tool-wagon-selection","roller-cabinet-tool-storage-workflow-guide","roller-cabinet-trusco","tool-cabinet-moisture-control","heavy-duty-workbench-guide","toolbag-backpack-selection","workbench-erabikata","clamping-kit-t-slot-selection-guide"],
+  },
+  {
+    title: "整備に使う工具と消耗品", action: "整備工具のまとめ買い相談",
+    destination: tools,
+    related: [["grease-gun-pump-guide","グリースガンの詰め方とエア抜き"],["farm-machinery-battery-charger-selection-guide","農機のバッテリーに合う充電器を選ぶ"],["ratchet-narrow-space-fastening-zyklop-guide","狭い場所のボルトを締める工具"],["workbench-tool-organization","整備工具の置き場所を決める"]],
+    articles: ["socket-12kaku-6kaku-sashikomikaku","air-riveter-how-to-choose-guide","grease-gun-pump-guide","grease-lubricator-selection","farm-machinery-battery-charger-selection-guide","nichido-super-booster-battery-charger-guide","hydraulic-jack-tonnage-selection-guide","ratchet-narrow-space-fastening-zyklop-guide","bicycle-maintenance-tool-set-selection","truck-bed-rain-protection-storage-sheet-guide"],
+  },
+  {
+    title: "電気工事に使う工具", action: "工具・金物の手配を相談",
+    destination: tools,
+    related: [["insulated-tool-service-life","絶縁工具の交換時期を確認する"],["duct-cutter-types-selection-guide","ダクトカッターの種類を比較する"],["electric-wire-upper-selection-guide","電動ワイヤーアッパーを選ぶ"],["cable-cutter-selection","ケーブルカッターを選ぶ"]],
+    articles: ["insulated-tool-set-selection","insulated-tool-basics","insulated-tool-service-life","electrical-crimping-work-efficiency-guide","cable-cutter-selection","cable-cutter-cutting-capacity","battery-hydraulic-multifunction-tool-selection-guide","cable-rack-cutting-hydraulic-tool-guide","electric-wire-upper-selection-guide","duct-cutter-types-selection-guide"],
+  },
+  {
+    title: "溶接作業の火花養生", action: "養生シートの寸法を相談",
+    destination: "https://gc-anzen.com/products/kakoi/spatter-sheet",
+    related: [["spatter-sheet-vs-flame-retardant-sheet","スパッタシートと防炎シートの違い"],["welding-spark-protection-sheet-selection","溶接・研削時の火花養生を確認する"],["welding-shade-glass-number-selection","遮光度番号を確認する"]],
+    articles: ["welding-spark-protection-sheet-selection","pipe-welding-alignment-clamp-guide","pipe-welding-rotator-weld-roller-selection"],
+  },
+  {
+    title: "高所での作業に備える", action: "安全保護具を相談",
+    destination: "https://gc-anzen.com/products/safety-gear",
+    related: [["ladder-stepladder-difference","はしごと脚立の違い"],["stepladder-height-law","脚立を使うときの高さとルール"],["construction-work-platform","作業台を使う場面を確認する"]],
+    articles: ["ladder-stepladder-difference","stepladder-height-law","construction-work-platform"],
+  },
+  {
+    title: "駐車場の雪と凍結に備える", action: "融雪剤をまとめて相談",
+    destination: winterBulk, shop: ["凍結対策用品", deicerShop],
+    related: [["snow-pole-parking-lot","除雪の目印を設置する"],["snow-dump-shovel-selection","スコップとスノーダンプを比較する"],["deicer-parking-howto","駐車場ごとに凍結防止剤の発注数を計算する"]],
+    articles: ["snow-pole-parking-lot","snow-dump-shovel-selection","deicer-parking-howto"],
+  },
+  {
+    title: "作業者の防寒と休憩所の準備", action: "防寒用品の一括相談",
+    destination: winterBulk, shop: heater,
+    related: [["kerosene-tank-selection-guide","屋外・室内用の灯油タンクの容量を比較する"],["genba-boukan-taisaku","防寒着と休憩所の備品をそろえる"],["factory-heating-not-effective-heater-guide","暖房が効きにくい工場の見直し方"],["deicer-parking-howto","搬入口と駐車場の凍結に備える"]],
+    articles: ["genba-boukan-taisaku","factory-heating-not-effective-heater-guide","factory-spot-heating-far-infrared-electric-heater-guide","kerosene-tank-selection-guide"],
+  },
+  {
+    title: "暑さの測定から休憩所の手配まで", action: "熱中症対策を相談",
+    destination: "https://gc-anzen.com/heatstroke", shop: heatShop,
+    related: [["construction-heatstroke-procedure","建設現場の報告・対応の手順書を作る"],["wbgt-meter-rental","暑さ指数計のレンタルと記録表"],["worksite-shade-tent-rental","同時に休む人数からテントの数を考える"]],
+    articles: ["wbgt-work-rest-time-guideline","honey-heatstroke-prevention-guide","work-helmet-sweat-hygiene-guide","workwear-heat-measures-procurement-guide","fan-jacket-heatstroke-counterproductive","black-globe-wbgt-meter-selection-guide","jobsite-cooler-box-comparison","wet-towel-heatstroke-worksite","worksite-rest-area-heat","outdoor-shade-net-selection","workwear-heat-protection-clothing","outdoor-work-heat-clothing","helmet-heatstroke-risk","outdoor-work-heat-countermeasure-goods","outdoor-work-heatstroke-measures","portable-refrigerator-vs-cooler-box-worksite"],
+  },
+  {
+    title: "作業台や倉庫の冷房・送風", action: "工場の暑さ対策を相談",
+    destination: "https://gc-anzen.com/heatstroke/factory", shop: heatShop,
+    related: [["industrial-fan-rental","棚の配置から工場扇の台数を考える"],["construction-spot-cooler-rental","スポットクーラーの電源と排熱を確認する"]],
+    articles: ["warehouse-heat-countermeasures-large-fans","warehouse-summer-workwear","warehouse-heatstroke-taisaku","spot-cooler-rest-area","mechanic-heatstroke-prevention"],
+  },
+  {
+    title: "浸水に備えた資材の補充", action: "水防資材の不足を確認",
+    destination: "https://gc-anzen.com/solutions/flood-preparedness", shop: stockShop,
+    related: [["flood-supply-inspection-checklist","水防資材の点検表を使う"],["store-torrential-rain-countermeasure-guide","店舗の出入口と搬入口に備える"],["company-flood-stockpile-sandbag-guide","土のうの備蓄方法を決める"]],
+    articles: ["kigyo-suigai-taisaku-goods","store-torrential-rain-countermeasure-guide","store-flood-countermeasure-bcp-guide","company-flood-stockpile-sandbag-guide","factory-warehouse-flood-entry-protection-guide"],
+  },
+  {
+    title: "人数・日数から備蓄を見直す", action: "防災備蓄の数量を計算",
+    destination: "https://gc-anzen.com/solutions/bcp-stock", shop: stockShop,
+    related: [["corporate-disaster-stockpile-list-guide","企業の備蓄リストを確認する"],["office-emergency-blanket-selection","非常用の毛布を選ぶ"],["car-emergency-kit-disaster-preparedness-guide","社用車の備えを確認する"]],
+    articles: ["kigyo-bousai-bichiku-gimu","corporate-disaster-stockpile-list-guide","saigai-bichiku-rack-trusco","simple-toilet-stock-quantity","business-disaster-stockpile-checklist","office-disaster-prevention-supplies","car-emergency-kit-disaster-preparedness-guide"],
+  },
+  {
+    title: "作業用電源の手配", action: "蓄電池のレンタル相談",
+    destination: "https://gc-anzen.com/products/chikudenmaru",
+    related: [["outdoor-worksite-portable-power","現場で使う機器の消費電力を確認する"],["portable-power-solar-charging-worksite-guide","ソーラー充電の条件を見る"],["asco-chikudenmaru-kps-0202-complete-guide","蓄電丸 KPS-0202の仕様を見る"]],
+    articles: ["outdoor-worksite-portable-power","construction-portable-power-selection","portable-power-solar-charging-worksite-guide","asco-chikudenmaru-kps-0202-complete-guide"],
+  },
+  {
+    title: "工場・倉庫の通路整備", action: "通路の区画を相談",
+    destination: "https://gc-anzen.com/solutions/factory-aisles", shop: coneShop,
+    related: [["safety-walkway-setup","歩行者の通路を表示する"],["plastic-chain-vs-cone-bar","チェーンとコーンバーを使い分ける"],["cart-handle-hand-pinch-prevention-guide","台車を使うときの手の挟まれ対策"]],
+    articles: ["safety-walkway-setup","cart-handle-hand-pinch-prevention-guide","hand-lift-precautions","plastic-chain-vs-cone-bar"],
+  },
+  {
+    title: "駐車場や構内での誘導と区画", action: "駐車場の用品を相談",
+    destination: "https://gc-anzen.com/solutions/parking", shop: coneShop,
+    related: [["temporary-parking-guidance-signs","臨時駐車場の案内を準備する"],["cone-sign-installation-guide","カラーコーンに案内を取り付ける"]],
+    articles: ["parking-lot-curve-mirror-installation-standards","pipe-protector-parking-column-guard"],
+  },
+  {
+    title: "カラーコーンと付属品の手配", action: "コーンの一括見積もり",
+    destination: "https://gc-anzen.com/products/color-cone", shop: coneShop,
+    related: [["cone-sign-installation-guide","コーン用の看板と取付方法"],["plastic-chain-vs-cone-bar","通路を区切るバーとチェーンの違い"]],
+    articles: ["color-cone-types-sizes","color-cone-selection"],
+  },
+  {
+    title: "保護具の選定と数量の確認", action: "安全保護具を相談",
+    destination: "https://gc-anzen.com/products/safety-gear",
+    related: [["safety-shoes-jis-jsaa","安全靴・作業靴の規格を確認する"],["protective-gloves-types-selection-guide","作業に合わせて保護手袋を選ぶ"],["safety-glasses-single-vs-double-lens-selection-guide","保護メガネを比較する"]],
+    articles: ["warehouse-safety-shoes","safety-shoes-jis-jsaa","safety-shoes-replacement","protective-gloves-types-selection-guide","cut-resistant-glove-level-selection-guide","safety-glasses-single-vs-double-lens-selection-guide","grinder-polishing-dust-control-mask-guide","shujinki-bojin-mask-heiyou","welding-shade-glass-number-selection","chemical-protective-clothing-selection"],
+  },
+  {
+    title: "夜間の作業灯と投光器", action: "投光器のレンタル相談",
+    destination: "https://gc-anzen.com/rental/battery-light",
+    related: [["night-patrol-work-light-selection","巡回に使うライトを選ぶ"],["floodlight-lumen-guide","投光器の明るさを比較する"],["outdoor-worksite-portable-power","屋外電源を用意する"]],
+    articles: ["floodlight-lumen-guide","led-floodlight-selection","work-light-selection","night-patrol-work-light-selection"],
+  },
+  {
+    title: "工事の開始前にそろえるもの", action: "着工前の手配表を見る",
+    destination: "https://gc-anzen.com/site-start",
+    related: [["construction-safety-supplies-order-checklist","工事の保安用品を一式手配する"],["construction-site-closure-security-camera","休工中の監視カメラを準備する"]],
+    articles: ["construction-site-safety-checklist","netis-safety-dx-rental"],
+  },
+  {
+    title: "看板の製作と現場への納品", action: "工事看板を相談",
+    destination: "https://gc-anzen.com/products/kouji-kanban",
+    related: [["custom-construction-sign-order-guide","特注看板の発注内容をまとめる"],["construction-safety-banner-guide","安全標語の横幕とたれ幕を選ぶ"]],
+    articles: ["sl-standing-sign-board-selection-guide"],
+  },
+  {
+    title: "受付と待機列の暑さ対策", action: "イベント用品を相談",
+    destination: "https://gc-anzen.com/events", shop: heatShop,
+    related: [["mist-fan-rental","ミストファンの給水量を計算する"],["event-queue-guidance-equipment","待機列の案内と区画を準備する"]],
+    articles: ["summer-festival-heat-tent"],
+  },
+  {
+    title: "測量器具の販売とレンタル", action: "測量器具を相談",
+    destination: "https://gc-anzen.com/products/sokuryo",
+    related: [["one-person-leveling-rotary-laser-guide","一人で行うレベル出しの準備"],["long-distance-measuring-tools-selection","測る距離に合う道具を探す"],["laser-level-line-count-selection","レーザー墨出し器を比較する"]],
+    articles: ["long-distance-measuring-tools-selection","one-person-leveling-rotary-laser-guide","laser-level-line-count-selection"],
+  },
+];
+
+export function fieldGuide(slug: string) {
+  return groups.find(group => group.articles.includes(slug));
+}
+
+
+// A specific follow-up question for this article, independent of the consultation topic.
+export const followUp: Record<string, [string, string]> = {
+  "heavy-duty-workbench-guide": ["clamping-kit-t-slot-selection-guide", "工作機械のT溝に合うクランピングキットを調べる"],
+  "air-blow-automation-chip-mist-control": ["relay-knocker-rkv-rkd-selection-guide", "粉体がホッパーに付着する場合のリレーノッカー選び"],
+  "digital-clamp-meter-selection": ["compact-thermal-camera-flir-c5-c3x-guide", "設備点検用のサーモグラフィカメラを比較する"],
+  "farm-forest-bear-safety": ["bear-spray-environment-ministry-requirements-guide", "クマ対策用品の表示と環境省の推奨要件を確認する"],
+  "genba-boukan-taisaku": ["workwear-rainwear-water-repellent-restoration-guide", "作業着の撥水が落ちたときの手入れ"],
+  "wet-towel-heatstroke-worksite": ["honey-heatstroke-prevention-guide", "暑い日の飲み物にはちみつを入れるときの注意点"],
+  "helmet-heatstroke-risk": ["work-helmet-sweat-hygiene-guide", "ヘルメットの汗・蒸れ・におい対策"],
+  "air-riveter-how-to-choose-guide": ["machine-soundproof-box-acoustic-material-guide", "コンプレッサーの騒音対策と吸音材の選び方"],
+  "factory-window-insect-control": ["foglas-selection-guide", "窓からの視線を遮るフィルムの選び方"],
+  "factory-breakroom-locker-room-odor-control": ["office-air-purifier-room-size", "休憩室の広さと空気清浄機の適用床面積を比べる"],
+  "hose-reel-20m-30m-50m-chigai": ["100v-commercial-pressure-washer-selection", "水道と電源から100V高圧洗浄機を選ぶ"],
+  "parking-lot-curve-mirror-installation-standards": ["hardened-weed-control-sand-bags-installation", "駐車場まわりの防草砂は何袋必要か調べる"],
+  "magnetic-wall-diy": ["magnetic-kitchen-panel-size-selection", "マグネットが使えるキッチンパネルのサイズを比べる"],
+  "jobsite-cooler-box-comparison": ["portable-refrigerator-vs-cooler-box-worksite", "保冷時間と電源でクーラーボックスと冷蔵庫を選ぶ"],
+  "construction-site-safety-checklist": ["anchor-tensile-tester-selection", "アンカーの引張試験に使う機器を比較する"],
+  "steel-composite-board-whiteboard": ["whiteboard-size-1200-1800-2400", "脚付きホワイトボードの幅を選ぶ"],
+  "ratchet-narrow-space-fastening-zyklop-guide": ["bicycle-maintenance-tool-set-selection", "自転車の整備に使う工具とトルク管理"],
+  "worksite-rest-area-heat": ["outdoor-shade-net-selection", "休憩所の遮光ネットを選ぶ"],
+};

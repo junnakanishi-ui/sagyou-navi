@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { articleCls as cls } from "@/lib/article-typography";
 
 const SLUG = "bicycle-maintenance-tool-set-selection";
-const SITE_URL = "https://sagyou-navi.com";
+const SITE_URL = "https://www.sagyou-navi.com";
 const ARTICLE_IMG = "/images/articles";
 
 const IMG = {
@@ -20,11 +20,12 @@ const IMG = {
 
 export const metadata: Metadata = {
   title:
-    "自転車メンテナンス工具セットの選び方｜携帯用・トルク管理・チェーン整備・空気入れまで解説｜作業用品ナビ",
+    "自転車メンテナンス工具セットの選び方｜携帯用・トルク管理・チェーン整備・空気入れまで解説",
   description:
     "自転車メンテナンス工具セットの選び方を、携帯用工具、作業場用工具、トルクレンチ、チェーンカッター、タイヤレバー、電動空気入れ、ネジ外し工具まで用途別に解説。自転車店・レンタサイクル・施設管理の法人備品にも使える工具リストを紹介します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
+    url: "/articles/bicycle-maintenance-tool-set-selection",
     title:
       "自転車メンテナンス工具セットの選び方｜携帯用・トルク管理・チェーン整備・空気入れまで解説",
     description:

@@ -11,7 +11,7 @@ import "./banner-guide.css";
 
 const TITLE = "工事現場の横幕・たれ幕の選び方｜安全標語・サイズ・取付方法";
 const DESCRIPTION = "工事現場の横幕・たれ幕を、掲示場所・安全標語・サイズ・素材・取付方法から選ぶガイド。安全第一の横幕、縦長のたれ幕、単管標識などGCセレクトの6商品を、寸法とひもの付属有無まで比較します。";
-const URL = `https://sagyou-navi.com${SAFETY_BANNER_PATH}`;
+const URL = `https://www.sagyou-navi.com${SAFETY_BANNER_PATH}`;
 const IMG = "/images/articles/construction-safety-banner-guide/";
 const DATE = "2026-11-14";
 const MLIT = "https://www.ktr.mlit.go.jp/edogawa/edogawa01252.html";
@@ -75,12 +75,12 @@ function ProductCard({ product }: { product: typeof PRODUCTS[number] }) {
 export default function ConstructionSafetyBannerGuide() {
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: DESCRIPTION,
-      image: [`https://sagyou-navi.com${IMG}1148010208.jpg`], datePublished: `${DATE}T22:00:00+09:00`, dateModified: `${DATE}T22:00:00+09:00`, mainEntityOfPage: URL,
-      author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://sagyou-navi.com/about" },
+      image: [`https://www.sagyou-navi.com${IMG}1148010208.jpg`], datePublished: `${DATE}T22:00:00+09:00`, dateModified: `${DATE}T22:00:00+09:00`, mainEntityOfPage: URL,
+      author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://www.sagyou-navi.com/about" },
       publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "ホーム", item: "https://sagyou-navi.com" },
-      { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://sagyou-navi.com/articles" },
+      { "@type": "ListItem", position: 1, name: "ホーム", item: "https://www.sagyou-navi.com" },
+      { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://www.sagyou-navi.com/articles" },
       { "@type": "ListItem", position: 3, name: "工事現場の横幕・たれ幕", item: URL },
     ] },
   ];

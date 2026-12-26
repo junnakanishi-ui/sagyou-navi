@@ -166,7 +166,8 @@ function normalize(text: string) {
     .replace(/融雪剤|塩カル/g, "凍結防止剤")
     .replace(/工業扇|大型扇風機/g, "工場扇")
     .replace(/暑さ指数/g, "wbgt").replace(/熱中症/g, "暑さ")
-    .replace(/回転レーザー(?:レベル)?/g, "ローテーティングレーザー").replace(/ハンドリフト/g, "ハンドパレット")
+    .replace(/ローテーティングレーザー|回転レーザー(?:レベル)?/g, "レーザーレベル")
+    .replace(/グラインダ(?!ー)/g, "グラインダー").replace(/ハンドリフト/g, "ハンドパレット")
     .replace(/トラスコ/g, "trusco").replace(/工事現場|建設現場/g, "現場");
 }
 

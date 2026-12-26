@@ -55,9 +55,15 @@ const groups: Topic[] = [
     articles: ["insulated-tool-set-selection","insulated-tool-basics","insulated-tool-service-life","electrical-crimping-work-efficiency-guide","cable-cutter-selection","cable-cutter-cutting-capacity","battery-hydraulic-multifunction-tool-selection-guide","cable-rack-cutting-hydraulic-tool-guide","electric-wire-upper-selection-guide","duct-cutter-types-selection-guide"],
   },
   {
+    title: "研削作業の火花養生と周囲の保護", action: "火花養生の適合を相談",
+    destination: "https://gc-anzen.com/products/kakoi/spatter-sheet#consult",
+    related: [["welding-spark-protection-sheet-selection","溶接時の火花の経路を確認する"],["grinder-polishing-dust-control-mask-guide","研削時の粉じん対策を確認する"],["spatter-sheet-vs-flame-retardant-sheet","防炎シートとの違いを知る"]],
+    articles: ["grinder-spark-protection"],
+  },
+  {
     title: "溶接作業の火花養生", action: "養生シートの寸法を相談",
     destination: "https://gc-anzen.com/products/kakoi/spatter-sheet",
-    related: [["spatter-sheet-vs-flame-retardant-sheet","スパッタシートと防炎シートの違い"],["welding-spark-protection-sheet-selection","溶接・研削時の火花養生を確認する"],["welding-shade-glass-number-selection","遮光度番号を確認する"]],
+    related: [["grinder-spark-protection","グラインダーの火花用衝立と床養生を選ぶ"],["spatter-sheet-vs-flame-retardant-sheet","スパッタシートと防炎シートの違い"],["welding-spark-protection-sheet-selection","溶接・研削時の火花養生を確認する"],["welding-shade-glass-number-selection","遮光度番号を確認する"]],
     articles: ["welding-spark-protection-sheet-selection","pipe-welding-alignment-clamp-guide","pipe-welding-rotator-weld-roller-selection"],
   },
   {
@@ -165,8 +171,8 @@ const groups: Topic[] = [
   {
     title: "測量器具の販売とレンタル", action: "測量器具を相談",
     destination: "https://gc-anzen.com/products/sokuryo",
-    related: [["one-person-leveling-rotary-laser-guide","一人で行うレベル出しの準備"],["long-distance-measuring-tools-selection","測る距離に合う道具を探す"],["laser-level-line-count-selection","レーザー墨出し器を比較する"]],
-    articles: ["long-distance-measuring-tools-selection","one-person-leveling-rotary-laser-guide","laser-level-line-count-selection"],
+    related: [["laser-level-slope-calculation","勾配から測点ごとの高さを計算する"],["one-person-leveling-rotary-laser-guide","一人で行うレベル出しの準備"],["long-distance-measuring-tools-selection","測る距離に合う道具を探す"],["laser-level-line-count-selection","レーザー墨出し器を比較する"]],
+    articles: ["laser-level-slope-calculation","long-distance-measuring-tools-selection","one-person-leveling-rotary-laser-guide","laser-level-line-count-selection"],
   },
 ];
 
@@ -177,6 +183,9 @@ export function fieldGuide(slug: string) {
 
 // A specific follow-up question for this article, independent of the consultation topic.
 export const followUp: Record<string, [string, string]> = {
+  "grinder-polishing-dust-control-mask-guide": ["grinder-spark-protection", "研削火花の飛散と落下を防ぐ用品を選ぶ"],
+  "welding-shade-glass-number-selection": ["welding-spark-protection-sheet-selection", "溶接の火花養生を床・壁・階下ごとに確認する"],
+  "construction-safety-supplies-order-checklist": ["one-person-leveling-rotary-laser-guide", "高さ出しに使う測量用品をそろえる"],
   "temporary-parking-guidance-signs": ["parking-lot-cone-placement", "駐車場の予約枠をコーンで区切る"],
   "plastic-chain-vs-cone-bar": ["parking-lot-cone-placement", "区切る位置を図で選んで本数を調べる"],
   "outdoor-worksite-portable-power": ["night-work-light-rental", "充電式の投光器を夜間工事で使う"],

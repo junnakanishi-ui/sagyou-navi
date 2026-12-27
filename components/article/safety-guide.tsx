@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { FaqJsonLd } from "./scaffold";
 import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 import { SafetyGuideLink } from "./safety-guide-link";
@@ -18,7 +19,7 @@ export function safetyGuideMetadata(key: SafetyGuideKey): Metadata {
     title: { absolute: `${guide.title}｜作業用品ナビ` },
     description: guide.description,
     alternates: { canonical: url },
-    openGraph: { title: guide.title, description: guide.description, url, type: "article", locale: "ja_JP", siteName: "作業用品ナビ", publishedTime: guide.publishedAt, modifiedTime: guide.publishedAt, images: [{ url: image }] },
+    openGraph: { title: guide.title, description: guide.description, url, type: "article", locale: "ja_JP", siteName: "作業用品ナビ", publishedTime: guide.publishedAt, modifiedTime: "updatedAt" in guide ? guide.updatedAt : guide.publishedAt, images: [{ url: image }] },
     twitter: { card: "summary_large_image", title: guide.title, description: guide.description, images: [image] },
   };
 }
@@ -52,13 +53,15 @@ export function SafetyGuide({ guideKey, summary, sections, faq, sources, related
 }) {
   const guide = SAFETY_GUIDES[guideKey];
   const url = `https://www.sagyou-navi.com/articles/${guide.slug}`;
-  const dateLabel = new Intl.DateTimeFormat("ja-JP", { dateStyle: "long", timeZone: "Asia/Tokyo" }).format(new Date(guide.publishedAt));
+  const checked = "updatedAt" in guide ? guide.updatedAt : guide.publishedAt;
+  const dateLabel = new Intl.DateTimeFormat("ja-JP", { dateStyle: "long", timeZone: "Asia/Tokyo" }).format(new Date(checked));
   const crumbs = [{ name: "ホーム", item: "https://www.sagyou-navi.com" }, { name: "記事一覧", item: "https://www.sagyou-navi.com/articles" }, ...(guideKey === "hub" ? [] : [{ name: "安全保安用品の手配", item: `https://www.sagyou-navi.com/articles/${SAFETY_GUIDES.hub.slug}` }]), { name: guide.shortTitle, item: url }];
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, image: [`https://www.sagyou-navi.com${guide.image.endsWith(".svg") ? SAFETY_GUIDES.construction.image : guide.image}`], datePublished: guide.publishedAt, dateModified: guide.publishedAt, mainEntityOfPage: url, inLanguage: "ja-JP", author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://www.sagyou-navi.com/about" }, publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
+    { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, image: [`https://www.sagyou-navi.com${guide.image.endsWith(".svg") ? SAFETY_GUIDES.construction.image : guide.image}`], datePublished: guide.publishedAt, dateModified: checked, mainEntityOfPage: url, inLanguage: "ja-JP", author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://www.sagyou-navi.com/about" }, publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })) },
   ];
   return <><SiteHeader /><main className={`rental-guide safety-guide safety-guide-${guideKey}`}>
+    {guideKey === "fence" && <FaqJsonLd faq={faq} />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <nav className="rental-breadcrumb" aria-label="パンくず"><Link href="/">ホーム</Link><span>/</span><Link href="/articles">記事一覧</Link><span>/</span>{guideKey !== "hub" && <><Link href={`/articles/${SAFETY_GUIDES.hub.slug}`}>安全保安用品の手配</Link><span>/</span></>}<span>{guide.shortTitle}</span></nav>
     <article>
@@ -66,7 +69,7 @@ export function SafetyGuide({ guideKey, summary, sections, faq, sources, related
         <div className="rental-hero-copy"><p className="rental-eyebrow">工事・イベントの手配ガイド</p><h1>{guide.headline.split("、").map((phrase, i, phrases) => <span className="safety-guide-phrase" key={phrase}>{phrase}{i < phrases.length - 1 ? "、" : ""}</span>)}<span className="safety-guide-subhead">{guide.subhead.split("、").map((phrase, i, phrases) => <span className="safety-guide-phrase" key={phrase}>{phrase}{i < phrases.length - 1 ? "、" : ""}</span>)}</span></h1>
           <p className="rental-hero-lead">{guide.description}</p>
           <SafetyGuideLink destination={guide.destination} article={guide.slug} placement="hero" className="rental-button">{guide.cta} ↗</SafetyGuideLink>
-          <p className="rental-meta"><time dateTime={guide.publishedAt.slice(0, 10)}>{dateLabel}</time>公開・情報確認 / {guide.readTime}<br /><Link href="/about">作業用品ナビ編集部・運営者情報</Link></p>
+          <p className="rental-meta"><time dateTime={checked.slice(0, 10)}>{dateLabel}</time>{"updatedAt" in guide ? "更新" : "公開・情報確認"} / {guide.readTime}<br /><Link href="/about">作業用品ナビ編集部・運営者情報</Link></p>
         </div>
         <figure className="rental-hero-photo"><Image src={guide.image} alt={guide.alt} fill preload sizes="(max-width: 767px) 100vw, 580px" /><figcaption>{guide.caption}</figcaption></figure>
       </header>

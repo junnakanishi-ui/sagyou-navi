@@ -19,6 +19,18 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "仮設ガードレールの規格・数量と納品条件", action: "本数を試算・レンタル相談",
+    destination: "https://gc-anzen.com/products/temporary-guardrail#planner",
+    related: [["sl-standing-sign-board-selection-guide","規制用のSL看板を選ぶ"],["pitaring-road-work-mat","減速を促すピタリングの使い方"],["safety-walkway-setup","安全通路の幅と表示を確認する"]],
+    articles: ["temporary-guardrail-rental"],
+  },
+  {
+    title: "作業区画の柵・脚・出入口の手配", action: "区画用フェンスを相談",
+    destination: "https://gc-anzen.com/products/barricade",
+    related: [["safety-walkway-setup","安全通路の幅を確認する"],["event-fence-rental-planning","イベント用の柵を借りる"],["temporary-guardrail-rental","道路工事の仮設ガードレールを手配する"]],
+    articles: ["work-zone-demarcation"],
+  },
+  {
     title: "台車・ハンドリフトが通る場所の安全対策", action: "倉庫の通路用品を相談",
     destination: "https://gc-anzen.com/solutions/factory",
     related: [["hand-lifter-vs-hand-pallet","ハンドリフターとハンドパレットの違い"],["safety-walkway-setup","工場の安全通路を整備する"],["hand-lift-precautions","ハンドリフトを使う際の注意点"]],
@@ -157,8 +169,8 @@ const groups: Topic[] = [
     articles: ["construction-site-safety-checklist","netis-safety-dx-rental"],
   },
   {
-    title: "看板の製作と現場への納品", action: "工事看板を相談",
-    destination: "https://gc-anzen.com/products/kouji-kanban",
+    title: "工事看板の図柄・枠・レンタル日数", action: "工事看板の貸出品を確認",
+    destination: "https://gc-anzen.com/rental/kouji-kanban#finder",
     related: [["custom-construction-sign-order-guide","特注看板の発注内容をまとめる"],["construction-safety-banner-guide","安全標語の横幕とたれ幕を選ぶ"]],
     articles: ["sl-standing-sign-board-selection-guide"],
   },
@@ -183,6 +195,10 @@ export function fieldGuide(slug: string) {
 
 // A specific follow-up question for this article, independent of the consultation topic.
 export const followUp: Record<string, [string, string]> = {
+  "pitaring-road-work-mat": ["temporary-guardrail-rental", "道路工事の仮設ガードレールを借りるときの確認事項"],
+  "custom-construction-sign-order-guide": ["temporary-guardrail-rental", "歩道の切り替えで必要になる仮設防護柵の手配"],
+  "safety-equipment-planning": ["temporary-guardrail-rental", "仮設ガードレールの見積もりを準備する"],
+  "safety-walkway-setup": ["work-zone-demarcation", "荷下ろしや点検中の作業区画を設ける"],
   "grinder-polishing-dust-control-mask-guide": ["grinder-spark-protection", "研削火花の飛散と落下を防ぐ用品を選ぶ"],
   "welding-shade-glass-number-selection": ["welding-spark-protection-sheet-selection", "溶接の火花養生を床・壁・階下ごとに確認する"],
   "construction-safety-supplies-order-checklist": ["one-person-leveling-rotary-laser-guide", "高さ出しに使う測量用品をそろえる"],

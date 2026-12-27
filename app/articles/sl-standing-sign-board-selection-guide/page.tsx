@@ -26,7 +26,7 @@ function SignPairs() {
         <p className="text-base font-bold">{word}</p>
         <p className="flex-1 text-sm leading-6">{model} ／ 幅{width}mm</p>
         <SafetyGuideLink article={slug} placement={"button-sign-"+id} destination={url} sponsored
-          className="grid min-h-11 place-items-center rounded-lg bg-stone-100 p-2 text-center text-sm font-bold leading-5 text-emerald-950 hover:bg-stone-200">サインシティで見る ↗</SafetyGuideLink>
+          className="grid min-h-11 place-items-center rounded-lg bg-stone-100 p-2 text-center text-sm font-bold leading-5 text-emerald-950 hover:bg-stone-200">販売ページへ ↗</SafetyGuideLink>
       </div>;
     })}
   </div>;

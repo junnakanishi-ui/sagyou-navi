@@ -45,12 +45,11 @@ export function FieldNextSteps() {
   </aside>;
 }
 
-export function FieldBar({ slug }: { slug: string }) {
+export function useFieldBarVisibility(slug: string | null) {
   const ref = useRef<HTMLElement>(null);
-  const topic = fieldGuide(slug);
   useEffect(() => {
     const bar = ref.current;
-    if (!bar) return;
+    if (!bar || !slug) return;
     const blockers = new Set<Element>();
     // Keep purchase controls, forms, and the inline links accessible while scrolling.
     const observer = new IntersectionObserver(entries => {
@@ -60,10 +59,16 @@ export function FieldBar({ slug }: { slug: string }) {
       }
       bar.hidden = blockers.size > 0;
     });
-    const targets = "h1, [data-field-panel], footer, article form, article textarea, :is(article, main) a[href^='http']:has(img), :is(article, main) a[href^='http'][class*='rounded']";
+    const targets = "h1, [data-field-panel], footer, .safety-guide-fence :is(.rental-product-grid,.rental-button,.rental-template,.rental-hero), article form, article textarea, :is(article, main) a[href^='http']:has(img), :is(article, main) a[href^='http'][class*='rounded']";
     document.querySelectorAll(targets).forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, [slug]);
+  return ref;
+}
+
+export function FieldBar({ slug }: { slug: string }) {
+  const ref = useFieldBarVisibility(slug);
+  const topic = fieldGuide(slug);
   if (!topic) return null;
   return <nav hidden ref={ref} aria-label="この記事に関連する手配先" className="fixed inset-x-0 bottom-0 z-40 bg-[#133f35] pb-[env(safe-area-inset-bottom)] text-white shadow-lg">
     <div className="mx-auto max-w-6xl gap-6 p-2 md:flex md:items-center md:justify-between md:px-6">

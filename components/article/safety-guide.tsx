@@ -28,7 +28,7 @@ export function GuideCta({ guideKey, placement, title, children }: { guideKey: S
   const guide = SAFETY_GUIDES[guideKey];
   return <aside className="rental-cta">
     <div><p className="rental-eyebrow">グリーンクロスの相談窓口</p><h2>{title}</h2><p>{children}</p></div>
-    <SafetyGuideLink destination={guide.destination} article={guide.slug} placement={placement} className="rental-button">{guide.cta} <span aria-hidden="true">↗</span></SafetyGuideLink>
+    <SafetyGuideLink destination={guide.destination + (guideKey === "fence" ? "#planner" : "")} article={guide.slug} placement={placement} className="rental-button">{guide.cta} <span aria-hidden="true">↗</span></SafetyGuideLink>
   </aside>;
 }
 
@@ -68,7 +68,7 @@ export function SafetyGuide({ guideKey, summary, sections, faq, sources, related
       <header className="rental-hero">
         <div className="rental-hero-copy"><p className="rental-eyebrow">工事・イベントの手配ガイド</p><h1>{guide.headline.split("、").map((phrase, i, phrases) => <span className="safety-guide-phrase" key={phrase}>{phrase}{i < phrases.length - 1 ? "、" : ""}</span>)}<span className="safety-guide-subhead">{guide.subhead.split("、").map((phrase, i, phrases) => <span className="safety-guide-phrase" key={phrase}>{phrase}{i < phrases.length - 1 ? "、" : ""}</span>)}</span></h1>
           <p className="rental-hero-lead">{guide.description}</p>
-          <SafetyGuideLink destination={guide.destination} article={guide.slug} placement="hero" className="rental-button">{guide.cta} ↗</SafetyGuideLink>
+          <SafetyGuideLink destination={guide.destination + (guideKey === "fence" ? "#fence-size" : "")} article={guide.slug} placement="hero" className="rental-button">{guide.cta} ↗</SafetyGuideLink>
           <p className="rental-meta"><time dateTime={checked.slice(0, 10)}>{dateLabel}</time>{"updatedAt" in guide ? "更新" : "公開・情報確認"} / {guide.readTime}<br /><Link href="/about">作業用品ナビ編集部・運営者情報</Link></p>
         </div>
         <figure className="rental-hero-photo"><Image src={guide.image} alt={guide.alt} fill preload sizes="(max-width: 767px) 100vw, 580px" /><figcaption>{guide.caption}</figcaption></figure>

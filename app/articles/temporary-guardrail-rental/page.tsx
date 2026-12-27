@@ -10,7 +10,7 @@ export const metadata = planningMetadata(slug);
 export default function Page() {
   return <PlanningPage slug={slug} wrapBefore="リース料金" heroAlt="仮設ガードレールで工事区間と通路を分けた例"
     lead={<><strong>仮設ガードレールを借りるときは、出入口で分けた各区間の長さと、同時に使う期間を伝えます。</strong> 図面に「仮設防護柵 20m」とあっても、直線の20mと、乗り入れ口の左右に分かれた9m・11mでは、手配する本数が変わります。</>}
-    action={{href: rail + "#planner", label: "区間の長さから本数・重量を試算する"}}
+    action={{href: rail + "#planner", label: "延長から本数と重量を試算"}}
     sections={[
       {id:"purpose", heading:"「置き式」「仮設防護柵」と書かれた図面で最初に見るところ", body:<>
         <p>歩道の舗装を打ち替えるため、工事中だけ歩行者の通る位置を変える場面を考えます。平面図には通路の線、数量表には延長があっても、その二つだけではどの製品を借りるか決まりません。まず特記仕様書と標準断面図を開きます。</p>

@@ -40,15 +40,13 @@
   .safety-guide .rental-cta > a { min-width: 0; max-width: 100%; width: 100%; }
   .safety-guide-example { padding: 22px; }
 }
-@media (max-width: 639px) {
-}
 
 /* Four comparable rental items, grouped in pairs on small screens. */
 .safety-guide-fence .rental-product-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
 .safety-guide-fence .rental-product-image {aspect-ratio:1.35;}
 .safety-guide-fence .rental-product-image a {position:absolute;inset:0;}
 .safety-guide-fence .rental-product-copy {padding:14px;overflow-wrap:anywhere;}
-.safety-guide-fence .rental-product-copy h3 {font-size:1.08rem;line-height:1.5;}
+.safety-guide-fence .rental-product-copy h3 {font-size:1.08rem;line-height:1.5;text-wrap:balance;}
 .safety-guide-fence .rental-product-copy p {font-size:.92rem;line-height:1.75;}
 .safety-guide-fence .rental-product-link {font-size:.9rem;line-height:1.6;}
 @media (min-width:1024px) {

@@ -1,3 +1,4 @@
+import { RailConsult } from "@/components/article/road-protection";
 import { Buy, Call, Compare, Example, NextGuide, Options, PlanningPage, planningMetadata } from "@/components/article/field-planning";
 import { coneModels, coneParts, coneRental, cones } from "@/lib/field-products";
 
@@ -18,6 +19,7 @@ export default function Page() {
           ["イベント", "受付列の最後尾と入口を案内したい", "変更しやすいチェーンと最後尾の表示板"],
         ]} />
         <p>コーンやバーは車の衝突や人の転落を防ぐ強度を前提にした設備ではありません。車両と人が交差する箇所、掘削部や開口部の周囲、群衆が集中する場所では、現場責任者と防護設備や誘導方法を別途検討してください。</p>
+        <RailConsult slug={slug}>道路工事で仮の歩行者通路を設けるときは、コーンで案内する区間と、図面で防護柵が指定された区間を分けて拾います。防護柵は出入口で区切った長さと、規格を控えておきましょう。</RailConsult>
         <NextGuide slug="parking-lot-cone-placement">駐車場のコーンの置き方と、予約枠を分けたときの本数を図で試す</NextGuide>
       </> },
       { id: "models", heading: "カラーコーンの種類は、置く時間と取り付ける物で選ぶ", body: <>

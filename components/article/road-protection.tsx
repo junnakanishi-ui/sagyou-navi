@@ -17,8 +17,8 @@ export function RailConsult({ slug, children }: { slug: string; children: React.
     <div className="space-y-3">
       <p className="font-bold text-emerald-950">道路工事で仮設ガードレールを借りる場合</p>
       <p className="text-base leading-7">{children}</p>
-      <Call slug={slug} placement="guardrail" action={{ href: rail + "#planner", label: "グリーンクロスで本数を試算・相談" }} />
-      <NextGuide slug="temporary-guardrail-rental">3m材と5m材の違い、工区別の見積もり例</NextGuide>
+      <Call slug={slug} placement="guardrail" action={{ href: rail + "#planner", label: "本数を試算してレンタル相談" }} />
+      <NextGuide slug="temporary-guardrail-rental">3m・5m材の重量と見積もり例</NextGuide>
     </div>
   </aside>;
 }

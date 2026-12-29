@@ -19,9 +19,21 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "交通規制の資材をまとめて手配", action: "道路工事の用品を見積もる",
+    destination: "https://gc-anzen.com/cases/road#quote",
+    related: [["temporary-guardrail-rental","仮設ガードレールの重量と本数を試算する"],["traffic-baton-battery-guide","誘導棒の電池と予備を確認する"],["night-work-light-rental","夜間作業用の投光器を選ぶ"]],
+    articles: ["roadwork-traffic-control-equipment"],
+  },
+  {
+    title: "誘導棒の手配と貸出の相談", action: "誘導棒の品番と電池を確認",
+    destination: "https://gc-anzen.com/products/hoan-light/traffic-baton#compare",
+    related: [["temporary-parking-guidance-signs","臨時駐車場の案内板を手配する"],["roadwork-traffic-control-equipment","道路工事の保安用品を確認する"]],
+    articles: ["traffic-baton-battery-guide"],
+  },
+  {
     title: "仮設ガードレールの規格・数量と納品条件", action: "本数を試算・レンタル相談",
     destination: "https://gc-anzen.com/products/temporary-guardrail#planner",
-    related: [["sl-standing-sign-board-selection-guide","規制用のSL看板を選ぶ"],["pitaring-road-work-mat","減速を促すピタリングの使い方"],["safety-walkway-setup","安全通路の幅と表示を確認する"]],
+    related: [["roadwork-traffic-control-equipment","道路工事の保安用品一覧を見る"],["sl-standing-sign-board-selection-guide","規制用のSL看板を選ぶ"],["pitaring-road-work-mat","減速を促すピタリングの使い方"],["safety-walkway-setup","安全通路の幅と表示を確認する"]],
     articles: ["temporary-guardrail-rental"],
   },
   {
@@ -195,6 +207,8 @@ export function fieldGuide(slug: string) {
 
 // A specific follow-up question for this article, independent of the consultation topic.
 export const followUp: Record<string, [string, string]> = {
+  "night-work-light-rental": ["traffic-baton-battery-guide", "手持ちの誘導棒の電池とレンタル品を確認する"],
+  "parking-lot-cone-placement": ["temporary-parking-guidance-signs", "入口と満車時の案内板を借りるには"],
   "pitaring-road-work-mat": ["temporary-guardrail-rental", "道路工事の仮設ガードレールを借りるときの確認事項"],
   "custom-construction-sign-order-guide": ["temporary-guardrail-rental", "歩道の切り替えで必要になる仮設防護柵の手配"],
   "safety-equipment-planning": ["temporary-guardrail-rental", "仮設ガードレールの見積もりを準備する"],

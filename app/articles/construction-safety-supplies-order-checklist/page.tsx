@@ -63,6 +63,8 @@ export default function Page() {
         ["掲示・周知", "安全掲示板、注意標識、横幕・たれ幕", "現場指定の文言、寸法、掲示面、取付方法"],
       ]} />
       <p>同じ「コーン20本」でも、反射仕様や高さ、組み合わせるバーが異なれば手配内容は変わります。型式が分からない手持ち品は、全体と接続部の写真を用意すると相談に使えます。<Link href="/articles/color-cone-types-sizes">カラーコーンの種類とサイズ</Link>も、仕様を整理する際の参考になります。</p>
+      <h3>道路工事で、昼間の作業後も仮通路が残る場合</h3>
+      <p><Link href="/articles/roadwork-traffic-control-equipment">道路工事の保安用品一覧とレンタル明細例</Link>を使って、撤去する物と翌朝まで残す物を照合します。仮設ガードレールの指定があれば、規格と区間ごとの延長を控えます。<SafetyGuideLink article={guide.slug} placement="field-rail" destination="https://gc-anzen.com/products/temporary-guardrail#planner">グリーンクロスの仮設ガードレールのレンタル相談ページ</SafetyGuideLink>では、3m材と5m材の本数や重量を試算できます。</p>
       <p>看板に工事名や期間を入れる場合は、既製品の発注と分けて管理します。文言を決める人、原稿を確認する人、製作承認を出す人を先に決めると、品物はそろったのに看板だけ間に合わない、といった行き違いを防ぎやすくなります。</p>
     </GuideSection>
     <GuideSection id="quantity" number="03 / 不足数" title="手持ち数ではなく、今回使える数を差し引く">

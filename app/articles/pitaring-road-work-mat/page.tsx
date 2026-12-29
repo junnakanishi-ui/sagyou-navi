@@ -142,6 +142,7 @@ export default function Page() {
             <p>販売元が明記している注意点です。渋滞の末尾が時間帯で動く現場では、規制図上の位置だけで判断せず、車がどこで減速・停止するかを現場責任者と確認してください。</p>
             <p>ピタリングには車両を止める機能はなく、通過速度を一定に抑える保証もありません。公道では発注者・道路管理者の基準、所轄警察との必要な協議、承認された規制計画、製品の取扱説明書に従ってください。</p>
           </div>
+          <p>規制図に車両用の仮設防護柵が指定されている場合は、体感マットと別に手配します。歩道の切り替え区間など、出入口を除いた長さが分かれば、<SafetyGuideLink article={guide.slug} placement="field-rail" destination="https://gc-anzen.com/products/temporary-guardrail#planner">グリーンクロスで仮設ガードレールの本数と重量を試算してレンタルを相談</SafetyGuideLink>できます。</p>
         </section>
 
         <section className="rental-section" id="compare">
@@ -226,6 +227,7 @@ export default function Page() {
         <PitaringLinks placement="end" />
         <nav className="rental-related" aria-label="道路工事の関連記事">
           <h2>道路工事の資材を手配する前に</h2>
+          <Link href="/articles/roadwork-traffic-control-equipment">交通規制に使う保安用品の一覧とレンタル明細例 →</Link>
           <Link href="/articles/safety-supplies-rental-guide">安全用品のレンタルと購入を比較する →</Link>
           <Link href="/articles/construction-safety-supplies-order-checklist">工事現場の安全用品を一括で手配するチェックリスト →</Link>
           <Link href="/articles/custom-construction-sign-order-guide">工事看板を注文するときの確認事項 →</Link>

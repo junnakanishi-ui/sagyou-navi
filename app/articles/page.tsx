@@ -160,6 +160,9 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 
 function normalize(text: string) {
   return text.normalize("NFKC").toLowerCase()
+    .replace(/(?:パーキング|駐車場)の?案内(?:看板|板)/g, "駐車場案内板")
+    .replace(/h(?:形|型)?鋼(?:一体型)?(?:付(?:き)?)?(?:仮設)?ガードレール/g, "仮設ガードレール")
+    .replace(/重さ/g, "重量").replace(/交通整理灯/g, "誘導棒")
     .replace(/パイロン|三角コーン|カラーコーン/g, "コーン")
     .replace(/ルーメン/g, "lm")
     .replace(/雪スコップ|雪かきスコップ/g, "雪スコ")

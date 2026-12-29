@@ -59,7 +59,7 @@ export function useFieldBarVisibility(slug: string | null) {
       }
       bar.hidden = blockers.size > 0;
     });
-    const targets = "h1, [data-field-panel], footer, .safety-guide-fence :is(.rental-product-grid,.rental-button,.rental-template,.rental-hero), article form, article textarea, :is(article, main) a[href^='http']:has(img), :is(article, main) a[href^='http'][class*='rounded']";
+    const targets = "h1, [data-field-panel], footer, :is(.safety-guide-fence,.safety-guide-parking) :is(.rental-product-grid,.rental-button,.rental-template,.rental-hero), article form, article textarea, :is(article, main) a[href^='http']:has(img), :is(article, main) a[href^='http'][class*='rounded']";
     document.querySelectorAll(targets).forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, [slug]);

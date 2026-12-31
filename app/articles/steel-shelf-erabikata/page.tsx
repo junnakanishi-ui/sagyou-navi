@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { Call, NextGuide, planningMetadata, planningSchema } from "@/components/article/field-planning";
 import {
   ArticleLayout,
   ArticleContent,
@@ -28,24 +28,7 @@ import { STORE_LINKS } from "@/lib/product-links";
 const SLUG = "steel-shelf-erabikata";
 const YQ = STORE_LINKS.yahoo;
 
-export const metadata: Metadata = {
-  title:
-    "スチール棚の選び方｜軽量・中量・重量ラックの耐荷重区分と使い分け",
-  description:
-    "スチール棚の選び方を軽量・軽中量・中量・重量棚の耐荷重区分から解説。80〜1000kg/段の違い、1段あたり耐荷重と最大積載量の違い、集中荷重の注意、単体型・連結型、現場別の使い分けまで法人向けに整理します。",
-  alternates: {
-    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
-  },
-  openGraph: {
-    url: "/articles/steel-shelf-erabikata",
-    images: ["/images/articles/steel-shelf-selection-hero.jpg"],
-    title:
-      "スチール棚の選び方｜軽量・中量・重量ラックの耐荷重区分と使い分け",
-    description:
-      "スチール棚の選び方を軽量・軽中量・中量・重量棚の耐荷重区分から解説。80〜1000kg/段の違い、均等積載量・集中荷重・単体/連結の違いまで整理。",
-    type: "article",
-  },
-};
+export const metadata = planningMetadata(SLUG);
 
 const LIGHT = [
   {
@@ -225,26 +208,6 @@ const FAQ = [
   },
 ];
 
-const articleJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline:
-    "スチール棚の選び方｜軽量・中量・重量ラックの耐荷重区分と使い分け",
-  description:
-    "軽量・軽中量・中量・重量棚の耐荷重区分と、均等積載量・集中荷重・単体/連結の違いから選ぶスチール棚の選定ガイド。",
-  datePublished: "2026-06-12",
-  author: {
-    "@type": "Organization",
-    name: "株式会社トレード",
-    url: "https://trade-sign.jp/",
-  },
-  publisher: {
-    "@type": "Organization",
-    name: "株式会社トレード",
-    url: "https://trade-sign.jp/",
-  },
-};
-
 const RELATED: RelatedArticle[] = [
   {
     href: "/articles/saigai-bichiku-rack-trusco",
@@ -268,7 +231,7 @@ const RELATED: RelatedArticle[] = [
 
 export default function SteelShelfErabikataPage() {
   return (
-    <ArticleLayout faq={FAQ} articleJsonLd={articleJsonLd}>
+    <ArticleLayout faq={FAQ} articleJsonLd={planningSchema(SLUG)}>
       <Breadcrumb current="スチール棚の選び方" />
       <ArticleHeader
         category="guide"
@@ -282,6 +245,7 @@ export default function SteelShelfErabikataPage() {
       />
 
       <ArticleContent>
+        <p className="mb-4 text-sm text-gray-600">作業用品ナビ編集部　<time dateTime="2026-12-31">2026.12.31</time> 更新</p>
         <Lead>
           スチール棚を選ぶとき、「軽量ラックで十分か」「中量ラックにすべきか」「重量ラックまで必要か」で迷う方は多いです。商品ページには80〜1000kg/段の耐荷重表記が並びますが、「重いものが載る棚ほど良い」わけではありません。本記事では軽量・軽中量・中量・重量棚の違いを耐荷重区分と用途別に整理し、倉庫・工場・店舗バックヤード・備品庫の担当者が商品選定まで進めやすい実務ガイドにしました。
         </Lead>
@@ -306,10 +270,21 @@ export default function SteelShelfErabikataPage() {
           <Lead>
             同じ棚でも、荷重が1点に集中したり片側に偏ると危険です。中央だけに重い物を置かず、均等に分散させます（後述）。
           </Lead>
-          <H3>サイズ・奥行・段数も合わせて考える</H3>
+          <H3>幅1,200mmの棚に、幅300mmの箱が4個並ぶとは限らない</H3>
           <Lead>
-            収納物がはみ出さない奥行、必要な段数、設置スペースに収まる幅と高さも同時に確認します。耐荷重が合っても物理的に入らなければ意味がありません。
+            カタログの幅が棚の外寸なら、支柱の間で使える幅はそれより狭くなります。例えば有効間口が1,160mmなら、幅300mmの部品箱は4個で1,200mmになり入りません。箱の持ち手やふたの張り出しも含めて測ります。
           </Lead>
+          <H3>箱を出し入れできる個数から、段数と棚札を数える</H3>
+          <Lead>
+            同じ棚に3個ずつ並べると、1段で余る幅は合計260mm。指を掛ける空間と仕切りの厚みをここから引きます。高さ方向も、棚板の間隔から板や梁の厚みを除き、箱を持ち上げられるか確認します。奥行きは前にはみ出さず、奥の在庫に無理なく手が届く範囲で選びます。
+          </Lead>
+          <Lead>
+            1連に4段、各段に3箱を置くと、保管位置は12か所。2連なら24か所です。箱ごとに管理するなら棚札は24枚、段ごとにまとめるなら8枚です。棚板の前面に札が収まるか、耐荷重表示やボルトを隠さないかも確認してください。
+          </Lead>
+          <div className="my-5 space-y-4">
+            <Call slug={SLUG} placement="labels" action={{href:"https://gc-sign.com/guide/shelf-labels#tool",label:"棚番と品名のラベルを試し印刷する"}}/>
+            <NextGuide slug="warehouse-shelf-numbering">列・段・間口の番号の付け方とマグネット棚札12点</NextGuide>
+          </div>
         </ArticleSection>
 
         <ArticleSection>

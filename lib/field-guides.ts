@@ -19,6 +19,41 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "工事写真用の黒板・測量用品",
+    action: "記入欄と板面を比べる",
+    destination: "https://gc-anzen.com/products/kokuban/hand-board#list",
+    related: [["one-person-leveling-rotary-laser-guide","一人でレベル出しする手順"],["ky-board-size","KYボードのサイズと記入例"],["construction-site-safety-checklist","朝礼前からの安全点検項目"]],
+    articles: ["construction-photo-board-solo"],
+  },
+  {
+    title: "倉庫の棚ラベルと案内表示",
+    action: "棚番表示の印刷例を見る",
+    destination: "https://gc-sign.com/guide/shelf-labels#examples",
+    related: [["steel-shelf-erabikata","スチール棚の寸法と耐荷重"],["factory-indoor-safety-mirror","工場の屋内安全ミラー"],["hand-lift-precautions","ハンドリフトの注意点"]],
+    articles: ["warehouse-shelf-numbering"],
+  },
+  {
+    title: "交差点の安全対策",
+    action: "壁と天井のミラーを比較する",
+    destination: "https://gc-anzen.com/solutions/factory/indoor-mirror#check",
+    related: [["hand-lift-precautions","ハンドリフトの注意点"],["warehouse-shelf-numbering","倉庫の棚番とマグネット棚札"],["warehouse-safety-shoes","倉庫作業の安全靴の選び方"]],
+    articles: ["factory-indoor-safety-mirror"],
+  },
+  {
+    title: "階段と通路の転倒対策",
+    action: "下地別にテープを選ぶ",
+    destination: "https://gc-anzen.com/solutions/factory/anti-slip-tape#compare",
+    related: [["warehouse-safety-shoes","倉庫作業の安全靴の選び方"],["factory-indoor-safety-mirror","工場の屋内安全ミラー"],["hand-lift-precautions","ハンドリフトの注意点"]],
+    articles: ["outdoor-stair-anti-slip-tape"],
+  },
+  {
+    title: "工事現場の危険予知活動",
+    action: "作業別の記入例を見る",
+    destination: "https://gc-anzen.com/articles/ky-katsudou-kinyurei#sec-2",
+    related: [["construction-site-safety-checklist","朝礼前からの安全点検項目"],["construction-photo-board-solo","一人で撮る工事写真と小黒板"],["outdoor-stair-anti-slip-tape","階段の滑り止めテープ"]],
+    articles: ["ky-board-size"],
+  },
+  {
     title: "作業台の工具と収納用品", action: "手工具の取扱品を見る",
     destination: "https://gc-anzen.com/products/kogu-kanamono#g1",
     related: [["workbench-tool-organization","作業台に戻しやすい工具整理"],["socket-12kaku-6kaku-sashikomikaku","6角・12角と差込角の違い"],["roller-cabinet-trusco","引き出し付きの工具収納を選ぶ"]],

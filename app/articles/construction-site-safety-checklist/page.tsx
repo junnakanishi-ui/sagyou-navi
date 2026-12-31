@@ -1,3 +1,5 @@
+import { Call, NextGuide } from "@/components/article/field-planning";
+import { FaqJsonLd } from "@/components/article/scaffold";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -10,7 +12,7 @@ const SLUG = "construction-site-safety-checklist";
 const ARTICLE_URL = `https://www.sagyou-navi.com/articles/${SLUG}`;
 const UTM = "utm_source=sagyou_navi";
 const TITLE =
-  "建設現場の安全対策チェックリスト｜朝礼前・作業中・片付けまで確認すべき項目【2026年版】";
+  "建設現場の安全対策チェックリスト｜朝礼前・作業中・片付けまで確認すべき項目";
 const DESCRIPTION =
   "建設現場の安全対策チェックリストを、朝礼前・作業前・作業中・片付けまでの流れで整理。保護具、暑熱対策、荷役・搬送、仮置き、計量まで実務で確認したい項目と関連用品の比較を掲載しています。";
 const HERO = `/images/${SLUG}/construction-safety-checklist-hero.jpg`;
@@ -363,7 +365,7 @@ const articleSchema = {
   headline: TITLE,
   description: DESCRIPTION,
   datePublished: "2026-07-27",
-  dateModified: "2026-07-27",
+  dateModified: "2026-12-31",
   mainEntityOfPage: ARTICLE_URL,
   image: [`https://www.sagyou-navi.com${HERO}`],
   author: { "@type": "Organization", name: "作業用品ナビ編集部" },
@@ -630,6 +632,7 @@ export default function Page() {
 
   return (
     <>
+      <FaqJsonLd faq={faqs.map(({question, answer}) => ({q:question, a:answer}))} />
       <SiteHeader />
       <main className="mx-auto max-w-[850px] px-4 py-8 text-gray-900 sm:px-6">
         <script
@@ -673,11 +676,11 @@ export default function Page() {
           <h1 className={cls.h1}>
             建設現場の安全対策チェックリスト
             <span className="mt-3 block text-2xl font-black sm:text-3xl">
-              朝礼前・作業中・片付けまで確認すべき項目【2026年版】
+              朝礼前・作業中・片付けまで確認すべき項目
             </span>
           </h1>
           <p className={cls.meta}>
-            公開日・最終更新日：2026年7月27日 ｜ 作業用品ナビ編集部
+            公開日 2026年7月27日　更新日 2026年12月31日 ｜ 作業用品ナビ編集部
           </p>
         </header>
 
@@ -891,6 +894,22 @@ export default function Page() {
           alt="作業前に保護具や工具を点検するイメージ"
         />
 
+        <SubTitle>朝礼のKY活動で、昨日から変わった条件を確認する</SubTitle>
+        <p className={cls.body}>
+          同じ作業を続ける日ほど、作業内容だけを読み上げると小さな変更が抜けます。例えば午後に来る予定の搬入車が午前に変わると、資材置き場へ向かう班と搬入経路が重なるかもしれません。朝礼で次の三つを確認します。
+        </p>
+        <ul className={cls.list}>
+          <li>変わったこと　搬入予定時刻、仮置き場、作業をする班を工程表と照合したか。</li>
+          <li>重なる場所　搬入車と作業者の動線が交わる場所を図で示せるか。</li>
+          <li>開始の判断　区画や誘導体制を誰がいつ確認し、未整備のとき誰に報告するか。</li>
+        </ul>
+        <p className={cls.body}>
+          朝礼後に経路が変わったら、変更前の図を残したままにせず、関係する班と後から入場する人にも変更点を伝えます。KYボードは朝礼で書き込む欄と、作業中も見せたい配置図の余白を分けると使いやすくなります。
+        </p>
+        <div className="my-6 space-y-4">
+          <Call slug={SLUG} placement="ky" action={{href:"/articles/ky-katsudou-kinyurei#sec-2",label:"グリーンクロスで建設現場のKY記入例を8件見る"}}/>
+          <NextGuide slug="ky-board-size">朝礼で使うKYボードの書式とA4用紙2枚を貼れるサイズ</NextGuide>
+        </div>
         <SubTitle>1. 服装・保護具の確認</SubTitle>
         <p className={cls.body}>
           作業前に最初に確認したいのが、作業者の服装と保護具です。ヘルメット、手袋、安全靴などの基本装備はもちろん、夏場は暑熱対策として空調服や冷却服を使うかも判断ポイントになります。

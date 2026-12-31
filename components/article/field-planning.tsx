@@ -37,18 +37,10 @@ export function planningMetadata(slug: string): Metadata {
 type Action = { href: string; label: string; shop?: boolean; contain?: boolean };
 type Section = { id: string; heading: string; body: ReactNode };
 
-export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections, faq, sources }: {
-  slug: string; wrapBefore: string; lead: ReactNode; heroAlt: string; action: Action;
-  sections: Section[]; faq: FaqItem[]; sources: Action[];
-}) {
-  const { path, title, shortTitle, thumbnail, date, updated, categoryLabel, description, readTime } = getArticle(slug);
-  const [heading, subtitle] = title.split("｜");
-  const headingSize = heading.length >= 15
-    ? "text-[clamp(1.1875rem,6vw,2.5rem)]"
-    : heading.length === 14 ? "text-[clamp(1.25rem,6.4vw,2.5rem)]" : "text-[clamp(1.375rem,7.1vw,2.5rem)]";
-  const split = Math.max(0, subtitle.indexOf(wrapBefore));
+export function planningSchema(slug: string) {
+  const { path, title, shortTitle, thumbnail, date, updated, description } = getArticle(slug);
   const crumbs = [["ホーム", "/"], ["記事一覧", "/articles"], [shortTitle, path]];
-  const json = {
+  return {
     "@context": "https://schema.org",
     "@graph": [{
       "@type": "Article", headline: title, description, mainEntityOfPage: host + path,
@@ -62,6 +54,20 @@ export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections
       })),
     }],
   };
+}
+
+export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections, faq, sources }: {
+  slug: string; wrapBefore: string; lead: ReactNode; heroAlt: string; action: Action;
+  sections: Section[]; faq: FaqItem[]; sources: Action[];
+}) {
+  const { path, title, shortTitle, thumbnail, date, updated, categoryLabel, readTime } = getArticle(slug);
+  const [heading, subtitle] = title.split("｜");
+  const headingSize = heading.length >= 15
+    ? "text-[clamp(1.1875rem,6vw,2.5rem)]"
+    : heading.length === 14 ? "text-[clamp(1.25rem,6.4vw,2.5rem)]" : "text-[clamp(1.375rem,7.1vw,2.5rem)]";
+  const split = Math.max(0, subtitle.indexOf(wrapBefore));
+  const crumbs = [["ホーム", "/"], ["記事一覧", "/articles"], [shortTitle, path]];
+  const json = planningSchema(slug);
   const contents = [...sections, { id: "faq", heading: "よくある質問" }];
   return <ArticleLayout faq={faq} articleJsonLd={json}>
     <article className="mx-auto max-w-6xl px-4 pb-8 pt-5 text-foreground [line-break:strict] [overflow-wrap:anywhere] sm:px-6">

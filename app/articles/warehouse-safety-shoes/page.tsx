@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { Call, NextGuide, planningMetadata, planningSchema } from "@/components/article/field-planning";
 import Link from 'next/link';
 import {
   ArticleLayout,
@@ -19,24 +19,7 @@ import { buildUrl } from '@/lib/product-links';
 
 const SLUG = 'warehouse-safety-shoes';
 
-export const metadata: Metadata = {
-  title:
-    '倉庫作業に向く安全靴の選び方｜疲れにくい・滑りにくい・台車作業で安心な靴を解説',
-  description:
-    '倉庫作業に安全靴は必要？ピッキング・検品・梱包・入出荷・台車作業など作業内容別に、安全靴・プロテクティブスニーカーの選び方を解説。疲れにくさ・滑りにくさ・先芯・軽量性・法人導入のポイントと、ニューバランス安全靴・TRUSCO製品も紹介します。',
-  alternates: {
-    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
-  },
-  openGraph: {
-    url: "/articles/warehouse-safety-shoes",
-    title:
-      '倉庫作業に向く安全靴の選び方｜疲れにくい・滑りにくい・台車作業で安心な靴を解説',
-    description:
-      'ピッキング・検品・梱包・入出荷・台車作業など作業内容別に、安全靴・プロテクティブスニーカーの選び方を解説します。',
-    type: 'article',
-    images: ['/記事画像/warehouse-safety-shoes-hero.jpg'],
-  },
-};
+export const metadata = planningMetadata(SLUG);
 
 // 日本語クエリを含む一覧URLはエンコード済み文字列をそのまま定数化（再エンコード禁止）
 const LIST = {
@@ -131,20 +114,9 @@ const FAQ: FaqItem[] = [
   { q: '安全靴だけで倉庫作業の負担は減らせますか？', a: '安全靴だけでは不十分です。重量物の手運びが多い現場では、運搬台車や補助機器を使って作業者の負担を減らすことも大切です。' },
 ];
 
-const breadcrumbJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://www.sagyou-navi.com/' },
-    { '@type': 'ListItem', position: 2, name: '保護具・安全衛生', item: 'https://www.sagyou-navi.com/' },
-    { '@type': 'ListItem', position: 3, name: '倉庫作業の安全靴の選び方' },
-  ],
-};
-
 export default function Page() {
   return (
-    <ArticleLayout faq={FAQ}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+    <ArticleLayout faq={FAQ} articleJsonLd={planningSchema(SLUG)}>
       <Breadcrumb current="倉庫作業の安全靴の選び方" />
       <ArticleHeader
         category="guide"
@@ -158,6 +130,7 @@ export default function Page() {
       />
 
       <ArticleContent>
+        <p className="mb-4 text-sm text-gray-600">作業用品ナビ編集部　<time dateTime="2026-12-31">2026.12.31</time> 更新</p>
         <p className="mb-4 leading-relaxed">
           倉庫作業では、ピッキングや検品、梱包、入出荷、台車での運搬など、1日の中で歩く・立つ・運ぶ作業が多く発生します。そのため安全靴を選ぶときは、単に「先芯が入っているか」だけでなく、<strong>疲れにくさ、滑りにくさ、つまずきにくさ、台車や荷物から足先を守れるか</strong>まで確認することが大切です。
         </p>
@@ -256,8 +229,18 @@ export default function Page() {
         <h3 className="mt-6 mb-2 text-lg font-semibold text-gray-900">検品・梱包作業：立ち作業の疲れにくさ</h3>
         <p className="mb-4 text-sm leading-relaxed">同じ場所での立ち作業が中心。クッション性・フィット感・屈曲性で足の疲れを軽減します。</p>
 
-        <h3 className="mt-6 mb-2 text-lg font-semibold text-gray-900">入出荷作業：先芯・滑りにくさ・耐久性</h3>
-        <p className="mb-4 text-sm leading-relaxed">荷物落下・台車接触・パレット周辺作業が多く、先芯とつま先保護、耐滑性、耐久性が重要です。</p>
+        <h3 className="mt-6 mb-2 text-lg font-semibold text-gray-900">入出荷作業で滑りにくい安全靴を選ぶには？ 雨の日の搬入口で確認</h3>
+        <p className="mb-4 leading-8">荷物を扱う入出荷担当は、指定された先芯の性能に加え、靴底と床の組み合わせも確認します。屋外のアスファルト、屋根の下の鉄階段、倉庫内の塗装床では、同じ靴でも条件が変わります。耐滑性の表示を比べるときは、メーカーがどの床材や液体で試験したかを確認します。</p>
+        <ul className="mb-4 list-disc space-y-2 pl-5">
+          <li>雨の後に入口だけで滑る場合は、床に持ち込まれた水や泥、靴底の溝に詰まった汚れを確認。</li>
+          <li>同じ靴を履く一人だけが滑る場合は、かかとの片減り、溝の摩耗、靴底の傷みを新品と比較。</li>
+          <li>何人も同じ階段で滑る場合は、排水、踏み面の摩耗、既設の滑り止めの浮きを設備担当者と確認。</li>
+        </ul>
+        <p className="mb-4 leading-8">油に触れる現場で見る「耐油」と、滑りにくさを表す「耐滑」は別の性能です。油漏れがあれば通行を管理し、漏れの原因を取り除き、現場の手順に従って清掃します。</p>
+        <div className="my-5 space-y-4">
+          <Call slug={SLUG} placement="stair" action={{href:"/solutions/factory/anti-slip-tape#compare",label:"平らな床用と縞鋼板用の滑り止めを見比べる"}}/>
+          <NextGuide slug="outdoor-stair-anti-slip-tape">屋外階段の滑り止めテープの幅と必要な巻数を調べる</NextGuide>
+        </div>
 
         <h3 className="mt-6 mb-2 text-lg font-semibold text-gray-900">台車・カゴ車作業：つま先保護とつまずきにくさ</h3>
         <ArticleFigure

@@ -1,5 +1,5 @@
 import { Call, Compare, Example, NextGuide, PlanningPage, planningMetadata } from "@/components/article/field-planning";
-import { SparkMemo } from "@/components/article/measurement-planners";
+import { SparkChecklist } from "@/components/article/measurement-planners";
 import { screens, SheetSizes, ShopItems, spark, sparkSources } from "@/components/article/site-equipment";
 
 const slug = "grinder-spark-protection";
@@ -42,11 +42,11 @@ export default function Page() {
         <SheetSizes slug={slug} />
         <NextGuide slug="welding-spark-protection-sheet-selection">溶接・溶断を伴う場合のシートの寸法と階下の養生を見る</NextGuide>
       </> },
-      { id: "memo", heading: "通路・床・開口部の状況から、養生用品の相談メモを作る", body: <>
+      { id: "memo", heading: "通路・床・開口部の状況から、必要な養生用品を確認", body: <>
         <p>撮影が許可されていれば、作業台の正面、床、隣の通路の写真を用意します。写真を使えない場合は、位置関係を描いた簡単な図を添えます。写真に写らない階下や裏側は、確認した人と状況を書き添えましょう。</p>
-        <SparkMemo />
+        <SparkChecklist />
         <p>グリーンクロスでは、種類が決まっていない段階から相談できます。研削する材料や作業時間、火花が向かう方向、欲しい幅と高さを伝え、消火器や立入表示も必要ならまとめて取扱可否と納期を確認します。</p>
-        <Call slug={slug} placement="result" action={{ href: spark + "#consult", label: "メモを使ってグリーンクロスに相談" }} />
+        <Call slug={slug} placement="result" action={{ href: spark + "#consult", label: "グリーンクロスで養生用品を見る" }} />
       </> },
       { id: "checks", heading: "作業前・作業中・作業後の確認事項", body: <>
         <p><strong>作業前。</strong> 火気使用の手続き、消火の備え、監視の担当、緊急時の連絡方法を確認します。工具は説明書に従って作業に適した砥石・保護カバーを使い、保護めがねなど指定の保護具を着用します。衝立を置いても、工具の保護カバーは外しません。</p>

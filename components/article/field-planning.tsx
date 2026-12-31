@@ -9,6 +9,10 @@ import type { FaqItem } from "./types";
 
 const host = "https://www.sagyou-navi.com";
 const gc = "https://gc-anzen.com";
+function destination(path: string) {
+  return path.startsWith("/") ? gc + path : path;
+}
+
 const byline = "作業用品ナビ編集部";
 
 function getArticle(slug: string) {
@@ -30,7 +34,7 @@ export function planningMetadata(slug: string): Metadata {
   };
 }
 
-type Action = { href: string; label: string };
+type Action = { href: string; label: string; shop?: boolean };
 type Section = { id: string; heading: string; body: ReactNode };
 
 export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections, faq, sources }: {
@@ -75,12 +79,13 @@ export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections
         </h1>
         <p className="text-sm text-gray-600">{byline}　<time dateTime={updated || date}>{(updated || date).replaceAll("-", ".")}</time> {updated ? "更新" : "公開"}</p>
         <div className="mt-6 grid items-center gap-5 rounded-2xl bg-[#eef5f1] p-4 sm:p-6 md:grid-cols-[.85fr_1.15fr] md:gap-8">
-          <div className="relative aspect-[2.3] overflow-hidden rounded-xl md:aspect-[1.5]">
-            <Image src={thumbnail} alt={heroAlt} fill preload className="object-cover" sizes="(min-width: 768px) 460px, 95vw" />
-          </div>
+          <SafetyGuideLink article={slug} placement="image-hero" destination={destination(action.href)} sponsored={action.shop}
+            className="relative block aspect-[2.3] overflow-hidden rounded-xl md:aspect-[1.5]">
+            <Image src={thumbnail} alt={heroAlt + "｜" + action.label} fill preload className={action.shop ? "bg-white object-contain" : "object-cover"} sizes="(min-width: 768px) 460px, 95vw" />
+          </SafetyGuideLink>
           <div>
             <div className="text-base leading-[1.9] md:text-lg">{lead}</div>
-            <p className="mb-2 mt-4 text-xs font-bold text-emerald-900">グリーンクロスの法人向けサービス</p>
+            <p className="mb-2 mt-4 text-xs font-bold text-emerald-900">{action.shop ? "看板のサインシティ" : "グリーンクロスの取扱情報"}</p>
             <Call slug={slug} action={action} placement="hero" />
           </div>
         </div>
@@ -106,8 +111,8 @@ export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections
       <aside className="mt-6 rounded-xl bg-stone-50 p-5 text-sm leading-7">
         <h2 className="font-bold">参考資料・製品仕様</h2>
         <ul className="list-disc pl-5">
-          {sources.map(({ href, label }) => <li key={href}>{href.startsWith("/") ?
-            <SafetyGuideLink article={slug} destination={gc + href} placement={"source-" + href.split("/").pop()} className="underline underline-offset-4">{label}</SafetyGuideLink> :
+          {sources.map(({ href, label }) => <li key={href}>{href.startsWith("/") || href.startsWith("https://gc-sign.com/") ?
+            <SafetyGuideLink article={slug} destination={destination(href)} placement={"source-" + href.split("/").pop()} className="underline underline-offset-4">{label}</SafetyGuideLink> :
             <a href={href} className="underline underline-offset-4">{label}</a>}</li>)}
         </ul>
         <p className="mt-2">仕様・取扱条件は記事掲載時点のものです。発注前に対象の品番と最新の条件をご確認ください。</p>
@@ -117,7 +122,7 @@ export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections
 }
 
 export function Call({ slug, action, placement }: { slug: string; action: Action; placement: string }) {
-  return <SafetyGuideLink article={slug} destination={gc + action.href} placement={"field-" + placement}
+  return <SafetyGuideLink article={slug} destination={destination(action.href)} sponsored={action.shop} placement={"field-" + placement}
     className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#115143] gap-2 px-4 py-3 text-center text-sm font-bold leading-6 text-white sm:text-base hover:bg-emerald-900">
     <span className="text-balance">{action.label}</span><span aria-hidden="true">↗</span>
   </SafetyGuideLink>;
@@ -149,12 +154,12 @@ export function Options({ slug, items }: { slug: string; items: Choice[] }) {
   return <div data-field-panel="" className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
     {items.map(({ code, image, name, detail, path, label }) =>
       <div className="flex min-w-0 flex-col rounded-xl border border-emerald-900/20 bg-white p-3 sm:p-4" key={code}>
-        <SafetyGuideLink article={slug} destination={gc + path} placement={"image-" + code} className="relative block aspect-[1.5]">
+        <SafetyGuideLink article={slug} destination={destination(path)} placement={"image-" + code} className="relative block aspect-[1.5]">
           <Image src={image.startsWith("/") ? image : "/images/field-planning/" + image} alt={name + "の仕様を見る"} fill className="object-contain" sizes="(max-width: 1023px) 45vw, 230px" />
         </SafetyGuideLink>
         <p className="mt-3 text-base font-bold leading-6 sm:text-lg">{name}</p>
         <p className="mb-4 mt-1 flex-1 text-sm leading-6">{detail}</p>
-        <SafetyGuideLink article={slug} destination={gc + path} placement={"button-" + code} className="flex min-h-11 items-center justify-center rounded-lg bg-yellow-400 px-2 py-2 text-center text-sm font-bold leading-5 text-gray-950 hover:bg-yellow-300">
+        <SafetyGuideLink article={slug} destination={destination(path)} placement={"button-" + code} className="flex min-h-11 items-center justify-center rounded-lg bg-yellow-400 px-2 py-2 text-center text-sm font-bold leading-5 text-gray-950 hover:bg-yellow-300">
           <span className="text-balance">{label} ↗</span>
         </SafetyGuideLink>
       </div>)}

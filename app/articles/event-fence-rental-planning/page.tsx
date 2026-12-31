@@ -1,14 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SafetyGuide, GuideSection, GuideTable, GuideCta, safetyGuideMetadata } from "@/components/article/safety-guide";
-import { ConsultationBrief } from "@/components/article/consultation-brief";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { SAFETY_GUIDES } from "@/lib/safety-guides";
 
 export const metadata = safetyGuideMetadata("fence");
 const guide = SAFETY_GUIDES.fence;
 const images = "/images/articles/safety-equipment-planning/";
-const sections = [["purpose", "使う目的を整理"], ["types", "4種類を写真で比較"], ["count", "枚数と付属品の数え方"], ["estimate", "料金と搬入条件"], ["brief", "相談メモ"], ["faq", "よくある質問"]] as const;
+const sections = [["purpose", "使う目的を整理"], ["types", "4種類を写真で比較"], ["count", "枚数と付属品の数え方"], ["estimate", "料金と搬入条件"], ["brief", "手配の確認点"], ["faq", "よくある質問"]] as const;
 const products = [
   { code: "4104600001", anchor: "#rental-stadium", name: "アルミスタジアムフェンス", image: "fence.webp", label: "見通しを残す区画", size: "幅1,800 × 高さ1,120mm", body: "観覧エリアや沿道などで境界を示す候補。格子越しの見通しと、脚が通路へ張り出す範囲を確認します。", check: "公式掲載例の脚幅は500mm。本体の線だけで通路幅を判断しないようにします。" },
   { code: "4104501301", anchor: "#rental-mesh", name: "メッキオールネットフェンス", image: "mesh-fence.jpg", label: "高さのある境界", size: "幅1,800 × 高さ1,800mm", body: "機材置場やバックヤードなどの区分に。高さに加えて、設置面と支持方法を伝えて選びます。", check: "本体、ベース、控えなどの構成を確認。目隠しを付けたい場合は追加条件として伝えます。" },
@@ -84,21 +83,8 @@ export default function Page() {
       ]} />
       <p>設置後の見回りや、開口を開閉する担当も主催者側で決めます。搬入車が通る時間帯にフェンスを動かすなら、誰が戻し、誰が再確認するかまで共有しましょう。受付まわりの運用は、<Link href="/articles/event-queue-guidance-equipment">待機列と案内用品の準備</Link>で確認できます。</p>
     </GuideSection>
-    <GuideSection id="brief" number="05 / 相談メモ" title="枚数が未定でも伝えられる、会場の条件">
+    <GuideSection id="brief" number="05 / 手配の確認点" title="枚数が未定でも伝えられる、会場の条件">
       <p>最初の相談では、完成した施工図がなくても、会場図と区切りたい場所、日程、設置面の情報が役立ちます。未定の部分は「相談」として残してお使いください。</p>
-      <ConsultationBrief template={`イベント用フェンスのレンタルを相談したいです。
-・イベント名／開催地：
-・納品希望日時／開催日時／回収希望日時：
-・用途（外周・観覧・待機列・バックヤードなど）：
-・区間ごとの長さ／出入口の位置と幅：
-・希望する高さ／見通し・目隠しの要否：
-・設置面（舗装・土・屋内床など）／固定の制約：
-・看板や幕の取付予定：
-・数量／種類から相談したい範囲：
-・搬入車両や荷下ろし時間の制限：
-・設置撤去の担当と回収用の集約場所：
-・会場図、写真の有無：
-本体・付属部材・配送回収費と最低保証期間を確認したいです。`} />
     </GuideSection>
   </SafetyGuide>;
 }

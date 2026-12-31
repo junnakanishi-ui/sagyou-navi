@@ -61,7 +61,7 @@ export function SafetyGuide({ guideKey, summary, sections, faq, sources, related
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })) },
   ];
   return <><SiteHeader /><main className={`rental-guide safety-guide safety-guide-${guideKey}`}>
-    {(guideKey === "fence" || guideKey === "parking" || guideKey === "camera") && <FaqJsonLd faq={faq} />}
+    {(guideKey === "fence" || guideKey === "parking" || guideKey === "camera" || guideKey === "queue" || guideKey === "signs") && <FaqJsonLd faq={faq} />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <nav className="rental-breadcrumb" aria-label="パンくず"><Link href="/">ホーム</Link><span>/</span><Link href="/articles">記事一覧</Link><span>/</span>{guideKey !== "hub" && <><Link href={`/articles/${SAFETY_GUIDES.hub.slug}`}>安全保安用品の手配</Link><span>/</span></>}<span>{guide.shortTitle}</span></nav>
     <article>
@@ -81,7 +81,7 @@ export function SafetyGuide({ guideKey, summary, sections, faq, sources, related
       <section className="rental-section rental-faq" id="faq"><p className="rental-eyebrow">よくある質問</p><h2>手配前の疑問を確認</h2>{faq.map(item => <details key={item.q}><summary>{item.q}<span aria-hidden="true">＋</span></summary><p>{item.a}</p></details>)}</section>
       <GuideCta guideKey={guideKey} placement="bottom" title="分かっている条件から、相談を始める">使う場所・日程・必要な作業を、分かる範囲でまとめてお伝えください。品名や数量が未定の項目も、相談内容として整理できます。</GuideCta>
       <nav className="rental-related" aria-label="関連する準備ガイド"><h2>あわせて確認したい準備</h2>{guideKey !== "hub" && <Link href={`/articles/${SAFETY_GUIDES.hub.slug}`}>工事・イベントの安全保安用品ガイドに戻る <span>→</span></Link>}{related.map(item => <Link key={item.href} href={item.href}>{item.title}<span aria-hidden="true">→</span></Link>)}</nav>
-      <section className="rental-sources"><h2>参照資料・情報の確認について</h2><p>{dateLabel}に公式情報を確認。手配表・案内文・相談メモは編集部が作成した記入例です。現場・会場ごとの計画や指定様式に合わせて調整してください。</p><ul>{sources.map(source => <li key={source.url}><a href={source.url}>{source.title}</a></li>)}</ul></section>
+      <section className="rental-sources"><h2>参照資料・情報の確認について</h2><p>{dateLabel}に公式情報を確認。手配表・案内文は編集部が作成した記入例です。現場・会場ごとの計画や指定様式に合わせて調整してください。</p><ul>{sources.map(source => <li key={source.url}><a href={source.url}>{source.title}</a></li>)}</ul></section>
     </article>
   </main><SiteFooter /></>;
 }

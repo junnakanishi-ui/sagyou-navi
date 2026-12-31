@@ -1,5 +1,4 @@
 import { Call, Compare, Example, NextGuide, Options, PlanningPage, planningMetadata } from "@/components/article/field-planning";
-import { Memo } from "@/components/article/field-planners";
 import { RailConsult } from "@/components/article/road-protection";
 
 const slug = "work-zone-demarcation";
@@ -54,7 +53,6 @@ export default function Page() {
       </>},
       {id:"brief",heading:"レンタル相談の記入例。入口の数と、同時に閉じる場所を伝える",body:<>
         <p>入口が3か所あっても、同時に閉じる数が1か所か3か所かで、用意する数が変わります。長さだけを合計せず、入口ごとに固定面や開閉回数を書き添えましょう。見積もり時には、販売品と貸出品の区分も確認します。</p>
-        <Memo text={"作業区画の用品を相談します。\n現場・使用期間（　）／作業内容（　）\n立入制限の範囲と迂回路（　）\n入口ごとの幅・固定先（　）／同時に閉じる数（　）\n必要な表示・開閉頻度（　）／屋内外と床面の条件（　）\n本体、脚、連結材、表示、納品・回収の内訳とレンタル可否を教えてください。"} />
         <Call slug={slug} placement="result" action={{href:fence,label:"作業区画の柵と付属品をまとめて相談"}}/>
       </>},
     ]}

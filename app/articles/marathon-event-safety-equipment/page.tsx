@@ -214,7 +214,7 @@ export default function MarathonEventSafetyEquipment() {
         <section id="checklist" className="rental-section">
           <p className="rental-eyebrow">06 / 発注前の確認</p>
           <h2>用品と、当日の担当が決まっているかを確かめる</h2>
-          <p>品名と数が決まったら、設置・点検・撤去を誰が行うかも確認します。以下の項目を打ち合わせのメモとして使い、未確認の内容を次の相談につなげてください。</p>
+          <p>品名と数が決まったら、設置・点検・撤去を誰が行うかも確認します。以準備が済んだ項目にチェックを入れると、残りの項目を確認できます。</p>
           <MarathonChecklist />
           <h3>相談するときは、この5点があると伝わりやすい</h3>
           <ol className="rental-steps">

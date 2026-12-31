@@ -45,7 +45,7 @@ export default function Page() {
       <p>例えばコーンは自社の保有品を使い、足りないフェンスを借り、現場名入りの看板を製作することもあります。全部を同じ方法にそろえる必要はありません。自社でできる部分と、選定や作業を相談したい部分を分けて伝えましょう。</p>
     </GuideSection>
     <GuideSection id="guides" number="02 / 用途から探す" title="いま準備している場所に合うガイドへ">
-      <p>各ガイドには、必要な条件を整理する比較表と相談メモを掲載しています。商品名がまだ決まっていない場合は、使う場面から選んでください。</p>
+      <p>各ガイドには、必要な条件を整理する比較表や具体例を掲載しています。商品名がまだ決まっていない場合は、使う場面から選んでください。</p>
       <div className="safety-guide-grid">{guideKeys.map((key, i) => { const g = SAFETY_GUIDES[key]; return <div className="safety-guide-card" key={key}><span>準備ガイド {String(i + 1).padStart(2, "0")}</span><h3>{g.shortTitle}</h3><p>{g.description}</p><Link href={`/articles/${g.slug}`}>準備の進め方を読む →</Link></div>; })}
         <div className="safety-guide-card"><span>大会の運営</span><h3>マラソン大会の備品チェックリスト</h3><p>受付、コース、交差する場所、ゴール後の案内まで。大会運営で手配する用品と、コーン・フェンス・看板の確認点を整理します。</p><Link href="/articles/marathon-event-safety-equipment">大会の準備を読む →</Link></div>
       </div>

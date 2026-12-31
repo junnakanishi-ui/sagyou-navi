@@ -1,9 +1,9 @@
+import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import Link from "next/link";
 import { SafetyGuide, GuideSection, GuideTable, GuideCta, safetyGuideMetadata } from "@/components/article/safety-guide";
-import { ConsultationBrief } from "@/components/article/consultation-brief";
 
 export const metadata = safetyGuideMetadata("signs");
-const sections = [["ready-or-custom", "既製品と特注の選び分け"], ["manuscript", "相談に必要な原稿・写真"], ["size", "板面・枠・材質の確認"], ["proof", "校正で確認する項目"], ["brief", "費用・日程と相談メモ"], ["faq", "よくある質問"]] as const;
+const sections = [["ready-or-custom", "既製品と特注の選び分け"], ["manuscript", "相談に必要な原稿・写真"], ["size", "板面・枠・材質の確認"], ["proof", "校正で確認する項目"], ["brief", "費用と日程"], ["faq", "よくある質問"]] as const;
 const standardSource = "https://www.ktr.mlit.go.jp/road/shihon/road_shihon00000054.html";
 
 export default function Page() {
@@ -40,6 +40,16 @@ export default function Page() {
     </GuideSection>
     <GuideSection id="manuscript" number="02 / 原稿の準備" title="デザインの前に、文字と設置場所を共有する">
       <p>最初から印刷用データを完成させる必要はありません。まずは、載せたい文字を一覧にし、設置場所の写真と使用日をそろえます。グリーンクロスの製作案内でも、寸法やデータが未確定の段階から相談できると案内されています。</p>
+      <h3>工事名・施工者名の記入例。正式名称と案内文は別々に確認</h3>
+      <p>例えば「南棟外壁改修工事」という工事名だけを看板に入れても、来店した方には店舗へ入れるか分かりません。正式な工事情報を載せる面と、入口を案内する面では、優先して見せる情報が違います。</p>
+      <GuideTable caption="複合施設の外壁工事を想定した架空の記入例" headers={["表示する場所","原稿の例","照合するもの"]} rows={[
+        ["工事名の欄","南棟外壁改修工事（第2期）","契約上の名称、期や工区の区別、発注者の指定様式"],
+        ["施工者の欄","株式会社あおば建設","正式な商号と表記。共同企業体の扱いは指定原稿と照合"],
+        ["敷地内の来客案内","南棟は営業中です。入口は東側へ →","施設管理者が確認した経路と、見る人からの矢印の向き"],
+      ]}/>
+      <p>工期と通行できない期間が違う場合、日付欄を一つにまとめると誤解が生じます。工事の期間、実際に閉鎖する時間、通行を再開する日を別々に照合します。上の例は法定掲示の様式や必須項目の一覧ではありません。</p>
+      <SafetyGuideLink article="custom-construction-sign-order-guide" placement="road-signs" destination="https://gc-sign.com/guide/road-work-signs" className="rental-button">道路工事の看板と設置位置の図を見る ↗</SafetyGuideLink>
+      <p>店舗の改修なら、<Link href="/articles/shop-entrance-change-sign">工事中も営業する場合の貼り紙と仮入口の案内例</Link>で入口や駐車場に必要な表示を確認できます。</p>
       <GuideTable caption="特注看板の相談に用意する資料" headers={["資料", "書いておく内容", "未定なら伝えること"]} rows={[
         ["表示内容のメモ", "工事名、会社名、期間、連絡先、案内先", "文言を決める人と確認できる時期"],
         ["設置場所の写真", "周辺全体、設置面、見る方向", "場所が候補段階であること"],
@@ -66,19 +76,6 @@ export default function Page() {
     <GuideSection id="brief" number="05 / 注文前の確認" title="製作費と、原稿・配送・取付の費用を分けて聞く">
       <p>見積もりでは、板面の製作、データ作成、枠・固定部材、配送、取付・撤去のうち、どこまでが含まれるかを確認します。表示面の交換なら既存品の撤去や処分、複数現場への納品なら届け先ごとの条件も伝えます。</p>
       <p>日程は「使う日」「受け取れる日」「原稿を承認できる日」を別々に整理しましょう。先に製作日数だけを聞いても、原稿の確定が遅れれば間に合わなくなるためです。<Link href="/articles/construction-safety-supplies-order-checklist">保安用品の一式手配</Link>に含める場合も、看板は原稿待ちの状態を分けて管理すると確認しやすくなります。</p>
-      <ConsultationBrief template={`工事現場の特注・名入れ看板を相談したいです。
-・用途／設置する現場：
-・使う日／納品希望日：
-・記載内容（工事名、期間、連絡先、案内先など）：
-・指定様式や発注者の指示の有無：
-・板面の横幅×高さ（mm）／概寸か実測か：
-・数量／片面・両面：
-・屋内外、昼夜、設置面、見る方向：
-・既存の枠を使うか／枠も必要か：
-・写真、ロゴ、図面など手元にある資料：
-・原稿作成、配送、取付撤去の希望範囲：
-・原稿の確認担当と承認予定日：
-必要な資料、費用の内訳、承認から納品までの日程を教えてください。`} />
     </GuideSection>
   </SafetyGuide>;
 }

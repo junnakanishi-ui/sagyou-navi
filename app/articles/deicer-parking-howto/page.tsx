@@ -167,11 +167,11 @@ export default function DeicerParkingArticle() {
         </section>
         <section className="rental-section" id="summary">
           <h2>見積もりには納品先と荷下ろし条件を添える</h2>
-          <p>同じ3袋でも、1か所に届ける場合と2拠点に分ける場合で、送料や受け取りの手配が変わります。各拠点の希望納期、車両が入れる場所、荷下ろしや保管の条件を依頼文に書き足してください。</p>
+          <p>同じ3袋でも、1か所に届ける場合と2拠点に分ける場合で、送料や受け取りの手配が変わります。各拠点の希望納期、車両が入れる場所、荷下ろしや保管の条件を確認しましょう。</p>
           <p>グリーンクロスでは全国の営業拠点と物流網を通じて、冬の安全用品や作業者の防寒具も一緒に相談できます。納品可能な地域や分納条件は、見積もり時に確認しましょう。</p>
           <div className="ice-links">
             <SafetyGuideLink article={guide.slug} destination={winterBulk} placement="end-winter" className="ice-link">グリーンクロスにまとめて相談 ↗</SafetyGuideLink>
-            <a href="#order" className="ice-copy">計算と依頼文に戻る ↑</a>
+            <a href="#order" className="ice-copy">袋数の計算に戻る ↑</a>
           </div>
         </section>
         <nav className="rental-related" id="related" aria-label="駐車場管理の関連記事">

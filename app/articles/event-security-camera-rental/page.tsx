@@ -1,5 +1,4 @@
 import { Call, Compare, Example, NextGuide, Options, PlanningPage, planningMetadata } from "@/components/article/field-planning";
-import { Memo } from "@/components/article/field-planners";
 
 const slug = "event-security-camera-rental";
 const hire = "/events/camera-rental";
@@ -66,7 +65,6 @@ export default function Page() {
       {id:"order",heading:"1日だけのイベントでも、受取日から返却日まで伝える",body:<>
         <p>土曜開催で、金曜に設置テスト、月曜に返送するなら、開催日と機材を確保したい期間は異なります。最低貸出期間、通信・録画プラン、本体以外の取付金具、モニター、配送や設置作業の費用を分けて聞くと、見積もりを比較できます。</p>
         <div className="rounded-xl bg-emerald-50 px-4 pb-5" data-field-panel="">
-          <Memo text={["イベントの運営本部で会場映像を確認するためのレンタル相談です。","会場・開催日時（　）／受け取り・テスト・返却日（　）","同時に見たい場所（　）／同時に動く巡回班（　）","取付場所・電源・携帯回線の状況（　）","本部PC・モニター・回線（　）／閲覧人数（　）","録画したい時間と保存日数（　）／設置撤去の希望（　）","貸出できる機種と付属品、費用の内訳を教えてください。"].join("\n")}/>
           <div className="mt-4"><Call slug={slug} placement="request" action={{href:hire+"#planner",label:"会場図をもとにカメラのレンタルを相談"}}/></div>
         </div>
       </>},

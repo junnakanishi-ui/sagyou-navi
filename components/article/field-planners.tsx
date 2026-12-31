@@ -2,30 +2,6 @@
 
 import { useState } from "react";
 
-export function Memo({ text }: { text: string }) {
-  const [copied, setCopied] = useState("");
-  const [failed, setFailed] = useState(false);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setFailed(false);
-      setCopied(text);
-    } catch {
-      setFailed(true);
-      setCopied("");
-    }
-  }
-  return <div className="mt-5 border-t border-emerald-900/20 pt-4">
-    <p className="mb-2 text-sm font-bold">相談用メモ</p>
-    <p className="select-all whitespace-pre-line rounded-lg bg-white p-4 text-[15px] leading-7">{text}</p>
-    <button type="button" onClick={copy} className="mt-3 min-h-11 cursor-pointer rounded-lg border border-emerald-900 px-4 text-sm font-bold text-emerald-950 hover:bg-white">
-      メモをコピー
-    </button>
-    <span className="ml-2 text-sm" role="status">{failed ? "メモの文字を選択してコピーしてください。" : copied === text ? "コピーしました" : ""}</span>
-    <p className="mt-2 text-xs leading-5">入力内容は自動送信されません。相談先でメモを貼り付けてお使いください。</p>
-  </div>;
-}
-
 const initialBars = [true, true, false, true, false, false];
 const panel = "rounded-2xl bg-[#edf5f0] p-4 text-emerald-950 sm:p-7";
 const reset = "min-h-11 cursor-pointer text-sm underline underline-offset-4";
@@ -62,7 +38,6 @@ export function ConePlanner() {
     </div>
     <p aria-live="polite" className="mt-3 text-lg font-bold sm:text-2xl">コーン {cones}本　バー {total}本　列数 {runs}列</p>
     <p className="text-sm leading-6">本体ごとに重りを1枚ずつ使う場合は{cones}枚。独立した目印や予備品は別に足します。</p>
-    {total > 0 && <Memo text={"駐車場の区画用に、バー" + total + "本（" + runs + "列）、コーン" + cones + "本を検討中です。重りは各1枚なら" + cones + "枚です。\n列ごとのバーの内訳は" + groups.join("本、") + "本。実測した長さと手持ち品を照合し、必要数を相談したいです。"} />}
   </div>;
 }
 
@@ -127,6 +102,5 @@ export function LightPlanner() {
     <button type="button" className={reset} onClick={() => setZones(initialLights)}>例に戻す</button>
     <p aria-live="polite" className="text-lg font-bold sm:text-xl">{summary || "点灯する場所を選択してください。"}</p>
     <p className="mt-2 text-sm leading-6">照明の移動時間や必要な照度は計算に含みません。場所の数から必要台数を確定することはできません。</p>
-    {peak > 0 && <Memo text={active.map(z => z.name + " " + clock(z.start) + "〜" + clock(z.end)).join("、") + "。\n" + summary + "\n現場の広さと作業内容に合う機種・台数、予備機と充電方法を相談したいです。"} />}
   </div>;
 }

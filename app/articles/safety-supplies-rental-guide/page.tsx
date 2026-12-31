@@ -4,12 +4,11 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 import { RentalLink } from "@/components/article/rental-link";
-import { RentalInquiryTemplate } from "@/components/article/rental-inquiry-template";
 import { RENTAL_PATH } from "@/lib/rental-links";
 import "./rental-guide.css";
 
 const TITLE = "安全用品レンタルは短期でも使える？料金・購入比較と見積もりの準備";
-const DESCRIPTION = "工事・イベントの安全用品レンタルを検討する方へ。カラーコーン・バリケード・工事看板などの選び方、短期利用の確認点、配送回収を含む料金の比較、購入との使い分けを解説。見積もり依頼文のテンプレート付き。";
+const DESCRIPTION = "工事・イベントの安全用品レンタルを検討する方へ。カラーコーン・バリケード・工事看板などの選び方、短期利用の確認点、配送回収を含む料金の比較、購入との使い分けを解説。納品から返却までの流れも紹介します。";
 const URL = `https://www.sagyou-navi.com${RENTAL_PATH}`;
 const IMG = "/images/articles/safety-supplies-rental-guide/";
 const DATE = "2026-11-10";
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
 const sections = [
   ["short-term", "短期レンタルの確認点"], ["equipment", "借りられる用品と付属品"],
   ["cost", "料金・見積もりの比べ方"], ["rent-or-buy", "レンタルと購入の使い分け"],
-  ["scenes", "工事・イベント別の準備"], ["checklist", "見積もり依頼テンプレート"], ["faq", "よくある質問"],
+  ["scenes", "工事・イベント別の準備"], ["checklist", "付属品と返却の確認"], ["faq", "よくある質問"],
 ] as const;
 
 const products = [
@@ -142,9 +141,9 @@ export default function SafetySuppliesRentalGuide() {
         </section>
 
         <section id="checklist" className="rental-section">
-          <p className="rental-eyebrow">06 / そのまま使える準備リスト</p><h2>安全用品レンタルの<br />見積もり依頼テンプレート</h2>
-          <p>品名や数量が未定でも、<strong>「どこで・何に・いつ使うか」</strong>は相談の手掛かりになります。以下を分かる範囲で埋め、相談先のフォームやメールに貼り付けて使ってください。不明な項目は「相談」として残して構いません。</p>
-          <RentalInquiryTemplate />
+          <p className="rental-eyebrow">06 / そのまま使える準備リスト</p><h2>安全用品レンタルの<br />付属品と返却の確認</h2>
+          <p>最初に、本体と一緒に借りられる付属品を確認します。例えばコーンはバーや重り、仮設フェンスは脚や連結金具まで含めて比べると、追加手配の見落としを減らせます。</p>
+          <RentalLink placement="checklist-products" anchor="lineup" className="rental-button">レンタルできる安全用品を写真で探す ↗</RentalLink>
           <h3>依頼から返却までの流れ</h3><ol className="rental-steps"><li><strong>現場条件を伝える</strong><span>用途、場所、日程、候補用品・数量を共有します。</span></li><li><strong>仕様と費用を確認する</strong><span>付属品、配送回収、設置撤去、変更時の条件を含めて確認します。</span></li><li><strong>納品時に内容を照合する</strong><span>品目・数量・付属品・状態を確認し、不足や不具合は貸出元へ連絡します。</span></li><li><strong>変更は早めに連絡し、返却する</strong><span>延長や回収日の変更は事前に相談。返却時の集約場所・清掃の範囲も確認します。</span></li></ol>
           <Cta placement="checklist" title="整理できた条件から、相談を始める">グリーンクロスでは購入・レンタルを同じ窓口で相談できます。取扱用品を確認し、現場に合う構成と見積もりを相談してください。</Cta>
         </section>
@@ -152,7 +151,7 @@ export default function SafetySuppliesRentalGuide() {
         <section id="faq" className="rental-section"><p className="rental-eyebrow">07 / よくある質問</p><h2>安全用品レンタルの疑問</h2><div className="rental-faq">{faq.map((f) => <details key={f.q}><summary>{f.q}<span aria-hidden="true">＋</span></summary><p>{f.a}</p></details>)}</div></section>
         <section className="rental-section rental-summary"><h2>必要なものを、無理なく手配するために</h2><p>短期の安全用品レンタルは、用品の単価だけでなく、付属品・運搬・設置・返却までをまとめて考えると比較しやすくなります。買うか借りるか迷う場合も、現場条件をそろえて相談することから始めましょう。</p><RentalLink placement="summary" className="rental-button rental-button-dark">グリーンクロスのレンタル案内を見る ↗</RentalLink></section>
         <aside className="rental-related" aria-label="関連記事"><h2>用品選びを、もう少し詳しく</h2><Link href="/articles/safety-equipment-planning">工事・イベントの安全保安用品を用途から探す <span>→</span></Link><Link href="/articles/construction-safety-supplies-order-checklist">着工前に保安用品を一式で手配する <span>→</span></Link><Link href="/articles/event-fence-rental-planning">イベント用フェンスの種類・枚数・付属品を確認する <span>→</span></Link><Link href="/articles/construction-safety-banner-guide">安全標語の横幕・たれ幕をサイズと取付方法で選ぶ <span>→</span></Link><Link href="/articles/marathon-event-safety-equipment">マラソン大会の備品・区画・案内看板を準備する <span>→</span></Link><Link href="/articles/color-cone-types-sizes">カラーコーンの種類とサイズを比較する <span>→</span></Link><Link href="/articles/safety-walkway-setup">安全通路・作業区画の作り方を確認する <span>→</span></Link><Link href="/articles/color-cone-selection">駐車場・イベント向けのコーンを選ぶ <span>→</span></Link></aside>
-        <footer className="rental-sources"><h2>出典・掲載情報について</h2><p>取扱品目、個別見積もり、短期・少量相談、購入との併用に関する記述は、<RentalLink placement="source">グリーンクロス「安全用品・保安用品レンタル」</RentalLink>を2026年11月10日に確認して作成しました。写真も同ページ掲載の画像を使用しています。構成例・数量の数え方・依頼テンプレートは編集部による整理です。</p><p>価格・在庫・貸出期間・配送回収・設置対応は、用品と現場条件によって異なります。最新の条件は相談先でご確認ください。</p><Link href="/about">運営者情報・メディアについて →</Link></footer>
+        <footer className="rental-sources"><h2>出典・掲載情報について</h2><p>取扱品目、個別見積もり、短期・少量相談、購入との併用に関する記述は、<RentalLink placement="source">グリーンクロス「安全用品・保安用品レンタル」</RentalLink>を2026年11月10日に確認して作成しました。写真も同ページ掲載の画像を使用しています。構成例・数量の数え方は編集部による整理です。</p><p>価格・在庫・貸出期間・配送回収・設置対応は、用品と現場条件によって異なります。最新の条件は相談先でご確認ください。</p><Link href="/about">運営者情報・メディアについて →</Link></footer>
       </article>
     </main>
     <SiteFooter />

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Memo } from "./field-planners";
 
 const panel = "rounded-2xl bg-[#edf5f0] p-4 text-emerald-950 sm:p-7";
 const reset = "min-h-11 cursor-pointer text-sm font-semibold underline underline-offset-4";
@@ -59,7 +58,6 @@ export function SlopePlanner() {
         </tr>)}</tbody>
       </table>
       <p className="mt-3 text-sm leading-6">表は小数第3位までの表示です。機器の精度や施工の許容差とは別です。すべての読みがスタッフと受光器の可動範囲内か確認してください。</p>
-      <Memo text={"水平距離" + length + "m、" + (slope === 0 ? "水平" : (down ? "下り" : "上り") + slope + "％") + "、高低差" + format(diff) + "mm。水平なレーザー面で始点の読み" + reading + "mm、終点の読み" + format(end) + "mmを想定しています。\nこの範囲で使えるスタッフと受光器、ホルダー、三脚を含む測量器具の手配について相談したいです。"} />
     </>}
   </div>;
 }
@@ -72,12 +70,12 @@ const locations = [
   ["屋外で風の影響がある", "風向きの変化、衝立の転倒防止、使用制限と作業中止条件"],
 ];
 
-export function SparkMemo() {
+export function SparkChecklist() {
   const [selected, set] = useState<number[]>([0, 1]);
   return <div className={panel} data-field-panel="">
     <fieldset>
       <legend className="font-bold">作業場所で気になる点を選択</legend>
-      <p className="mb-3 mt-1 text-sm leading-6">初期表示は通路に面した工場の例です。選んだ項目を問い合わせ用の文章にします。作業の可否や安全な距離は判定しません。</p>
+      <p className="mb-3 mt-1 text-sm leading-6">初期表示は通路に面した工場の例です。選んだ場所ごとに確認するポイントを表示します。作業の可否や安全な距離は判定しません。</p>
       {locations.map(([label], i) => <label className="flex min-h-12 cursor-pointer items-center gap-3 border-t border-emerald-900/15 py-2 text-base font-semibold" key={label}>
         <input type="checkbox" checked={selected.includes(i)} className="size-5 shrink-0 accent-emerald-800"
           onChange={e => set(e.target.checked ? [...selected, i] : selected.filter(n => n !== i))} />
@@ -85,9 +83,11 @@ export function SparkMemo() {
       </label>)}
     </fieldset>
     <button className={reset} type="button" onClick={() => set([])}>選択をクリア</button>
-    {selected.length > 0 ? <Memo text={"金属をディスクグラインダーで研削します。次の条件で、使用できる養生用品や手配の可否を相談したいです。\n" +
-      locations.filter((_, i) => selected.includes(i)).map(([name, request]) => "・" + name + "場合の確認事項　" + request).join("\n") +
-      "\n作業場所の写真・寸法、作業日、必要数は別途お伝えします。"} /> :
-      <p role="status" className="text-sm">該当する条件を選ぶとメモが表示されます。</p>}
+    <div aria-live="polite">
+      {selected.length > 0 ? <ul className="space-y-2">
+        {locations.filter((_, i) => selected.includes(i)).map(([name, check]) =>
+          <li key={name} className="rounded-lg bg-white p-3"><b>{name}</b><p>{check}</p></li>)}
+      </ul> : <p>条件を選ぶと、その場所で確認するポイントが表示されます。</p>}
+    </div>
   </div>;
 }

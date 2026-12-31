@@ -1,4 +1,6 @@
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
+import { Call, Example, NextGuide } from "@/components/article/field-planning";
+import { oilKit, SpillKits } from "@/components/article/workplace-products";
 import { FieldConsult } from "@/components/article/field-consult";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -15,7 +17,7 @@ const canonicalUrl = `${siteUrl}/articles/${slug}`;
 const imgBase = `/images/articles/${slug}`;
 const heroImage = `${imgBase}/kerosene-tank-selection-hero.webp`;
 const EXT_REL = "nofollow sponsored noopener noreferrer";
-const updated = productData.updatedAt;
+const updated = "2026-12-31";
 const published = "2026-09-18";
 
 const title =
@@ -450,7 +452,7 @@ export default function Page() {
         <article className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
           <header>
             <div className="inline-flex rounded-full bg-orange-100 px-3 py-1 text-sm font-bold text-orange-950">
-              作業用品ナビ編集部 / 2026年12月26日更新
+              作業用品ナビ編集部 / 2026年12月31日更新
             </div>
             <h1 className={cls.h1}>{h1}</h1>
             <P>
@@ -462,11 +464,13 @@ export default function Page() {
             <nav className="my-5 flex flex-wrap gap-x-5 gap-y-3 font-bold text-emerald-800 underline underline-offset-4">
               <a href="#key-points">屋外用の容量・寸法を見る</a>
               <a href="#indoor-size">室内用の容量を見る</a>
+              <a href="#refill">残量と給油記録の読み方</a>
               <a href="#products">6機種の仕様を比較する</a>
             </nav>
           </header>
           <section className="my-8">
-            <H2 id="key-points">屋外用の容量と寸法を比較</H2>
+            <H2 id="key-points">屋外のホームタンクは何リットル？ 95型の容量と寸法</H2>
+            <P>「95」の文字が読めても容量は一つに決まりません。下の例では、オーティ・マットーのOT95SW14Bは88L、OT95S12BとダイケンのHT95NSは89Lです。同じメーカーでも末尾まで見て、購入時の仕様書と照合します。</P>
             <P>
               壁際の通路が狭い場合、容量の差が1Lでも、機種によって奥行きは大きく変わります。下の壁ピタタイプは奥行312mm、レギュラータイプは482mmで、差は17cmです。給油口の上や配管・点検に必要な空間も施工店と確認しましょう。
             </P>
@@ -610,6 +614,11 @@ export default function Page() {
             <P>
               前回と同じ残量になるまでに使った灯油の量を、使用した日数で割ります。たとえば7日間で28Lなら1日平均4L。次の給油まで10日空くと、単純計算で40Lを使う見込みです。容量22Lの機種では途中の給油が必要です。50Lの機種でも、寒い日の消費量や配送の遅れを見込んで給油時期を決めましょう。
             </P>
+            <H3 id="refill">「あと何リットル使えるか」は、容量と給油記録を分けて考える</H3>
+            <Example><strong>給油量が前回と同じ残量まで戻した量かを確認</strong>
+              <p>例えば月初に30L残っていたタンクに、月内に計60Lを給油。月末に20L残っていれば、使ったのは30＋60−20＝70Lです。給油伝票の60Lだけで計算すると、消費量を10L少なく見積もります。</p>
+            </Example>
+            <P>残量の数字は説明用です。目盛りを正確なリットル数に読み替えられない機種では、同じ目盛りに戻った期間での比較が便利です。容量から推定残量を引いた数字を、そのまま今回の給油量に指定しないでください。</P>
             <H3 id="cap-25">25型（DK25S・容量22L）が向くケース</H3>
             <Ul>
               <li>使用量が少ない</li>
@@ -831,6 +840,16 @@ export default function Page() {
           </section>
 
           {/* 関連カテゴリ（サブCTA） */}
+          <section className="my-10 space-y-5">
+            <H2 id="spill">屋外タンクを使う事業所で、給油前に点検すること</H2>
+            <P>タンクの容量を調べる機会に、タンクの脚や配管に傷みがないか、バルブの周りににじみがないかも点検します。小分け中はその場を離れず、灯油が流出した場合は速やかに消防へ通報してください。水路に流れた油を洗剤で処理しないでください。</P>
+            <p className="text-sm leading-7">参考　<a className="underline" href="https://www.m-kouiki119.jp/sonae/kikembutsu/toyu-ryushutsu/">松本広域消防局の点検項目</a> ／ <a className="underline" href="https://www.pref.niigata.lg.jp/sec/sanjou_kenkou/1264107661210.html">新潟県の油流出時の注意</a></p>
+            <P>平常時に事業所の緊急用備品を見直すなら、排水溝用が必要な場所と、床面用が必要な場所を分けます。以下は内容品の比較です。灯油への適合と取り扱いは各部材の仕様、事業所の対応手順を確認してください。</P>
+            <SpillKits slug={slug}/>
+            <Call slug={slug} placement="spill" action={{href:oilKit+"#specs",label:"油液処理キットの中身を比較する"}}/>
+            <NextGuide slug="oil-absorbent-mat-selection">油専用と油・水両用の吸着マットを使い分ける</NextGuide>
+          </section>
+
           <section>
             <H2 id="related-categories">
               ストーブ・草焼バーナーと一緒に見直したい関連カテゴリ

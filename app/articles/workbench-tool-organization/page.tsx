@@ -1,3 +1,5 @@
+import { NextGuide } from "@/components/article/field-planning";
+import { Products } from "@/components/article/workplace-products";
 import { FieldConsult } from "@/components/article/field-consult";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -12,7 +14,6 @@ import {
   H2,
   H3,
   Lead,
-  LeadMuted,
   GroupLabel,
   ArticleTable,
   ArticleFigure,
@@ -25,7 +26,6 @@ import {
 
 const SLUG = "workbench-tool-organization";
 
-const gcImageUrl = (id: string) => `/products/${id}.jpg`; // 外部URL禁止
 
 const buildUrl = (base: string, utmContent: string) => {
   const sep = base.includes("?") ? "&" : "?";
@@ -56,6 +56,8 @@ export const metadata: Metadata = {
     description:
       "作業台まわりに工具が散らかる、必要な工具を探す時間が長い、使った工具が戻らない。そんな工場・倉庫・メンテナンス現場向けに、工具整理の考え方、ツールワゴン・パーツケース・工具箱の使い分け、法人導入時のチェックポイントを解説します。",
     type: "article",
+    publishedTime: "2026-06-18",
+    modifiedTime: "2026-12-31",
     images: ["/images/articles/workbench-tool-organization-hero.jpg"],
   },
 };
@@ -213,7 +215,7 @@ const FAQ = [
   },
 ];
 
-const articleJsonLd = {
+const articleDetails = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline:
@@ -223,6 +225,7 @@ const articleJsonLd = {
   image:
     "https://www.sagyou-navi.com/images/articles/workbench-tool-organization-hero.jpg",
   datePublished: "2026-06-18",
+  dateModified: "2026-12-31",
   author: {
     "@type": "Organization",
     name: "株式会社トレード",
@@ -233,6 +236,18 @@ const articleJsonLd = {
     name: "株式会社トレード",
     url: "https://trade-sign.jp/",
   },
+};
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [articleDetails, {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      ["トップ", "/"], ["記事一覧", "/articles"], ["作業台まわりの工具整理術", "/articles/" + SLUG],
+    ].map(([name, url], i) => ({
+      "@type": "ListItem", name, position: i + 1, item: "https://www.sagyou-navi.com" + url,
+    })),
+  }],
 };
 
 export default function WorkbenchToolOrganizationPage() {
@@ -251,50 +266,25 @@ export default function WorkbenchToolOrganizationPage() {
       />
 
       <ArticleContent>
+        <p className="mb-4 text-sm text-stone-600"><time dateTime="2026-12-31">2026年12月31日更新</time></p>
         <Lead>
-          工場や倉庫、メンテナンス現場では、作業台まわりに工具や部品が集まりやすくなります。最初は「少し置いただけ」のつもりでも、ドライバー、レンチ、測定具、ネジ、端子、手袋、書類などが増えていくと、作業台の上がすぐに散らかってしまいます。
+          工具の整理は、昨日いちばん探した道具を一つ選び、使った後にどこで手を離したかを確かめるところから始めます。例えば10mmのソケット。工具箱には戻っていても、違う引き出しに紛れるなら、箱を増やすより戻す位置を一つに決める方が早く見つかります。
         </Lead>
-        <LeadMuted>
-          その結果、「必要な工具がすぐ見つからない」「使った人が元に戻さない」「作業者ごとに置き方が違う」「部品と工具が混ざって取り違えそうになる」といった問題が起こりやすくなります。作業台まわりの工具整理で大切なのは、収納用品を増やすことではありません。工具の置き場所を決め、使う場所の近くに配置し、戻しやすい仕組みにすることです。
-        </LeadMuted>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          この記事では、作業台まわりの工具整理を進める考え方と、ツールワゴン・パーツケース・工具箱・ツールボックスの使い分けを、工場・倉庫・メンテナンス現場向けにわかりやすく解説します。
-        </p>
-
-        <div className="my-8 rounded-lg border-2 border-primary/40 bg-primary-light px-5 py-4 text-base leading-relaxed">
-          <p className="font-bold text-foreground">
-            Q. 作業台まわりの工具整理は何から始めればいい？
-          </p>
-          <p className="mt-2 text-foreground">
-            <strong>A.</strong>{" "}
-            工具を作業台の上に置くのをやめ、使用頻度で「手元」「作業台横」「共有置き場」に分けるのが基本です。
-            よく使う工具はツールワゴン、ネジなど小物部品はパーツケース、現場へ持ち出す工具は工具箱に分けると、探す時間や戻し忘れを減らせます。
-          </p>
-        </div>
-
         <ConclusionBox>
-          <strong>
-            結論：作業台まわりの工具整理は「置き場所」より「使う流れ」で決める。
-          </strong>
-          <p className="mt-3">工具をまず3つに分けます。</p>
-          <ul className="mt-2 space-y-1">
-            <li>
-              ・<strong>よく使う工具</strong> →
-              作業台の近くに置き、すぐ取れるように（ツールワゴン、卓上ツールケース）
-            </li>
-            <li>
-              ・<strong>ネジ・端子・小物部品</strong> →
-              種類ごとに分け、取り違えを防ぐ（パーツケース、引き出し式ケース）
-            </li>
-            <li>
-              ・<strong>現場へ持ち出す工具</strong> →
-              持ち運びやすく、紛失しにくく（工具箱、ツールボックス）
-            </li>
+          <strong>どの場面で見つからないか、3つに分けてみます。</strong>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>作業しながら何度も探す工具は、手元のトレーやワゴンの上段へ。</li>
+            <li>よく似たサイズを取り違えるものは、仕切りやレールで並び順を固定。</li>
+            <li>他の人の作業台に残る共用工具は、貸し出し中だと分かる表示を付けて専用棚へ。</li>
           </ul>
-          <p className="mt-3">
-            作業台の上にすべて置くと作業スペースが狭くなり、探す時間も増えます。固定棚だけでは取りに行く・戻す手間が残ります。その中間として、作業台横に置けて必要に応じて移動できるツールワゴンを使うと、工具整理と作業効率の両方を改善しやすくなります。
-          </p>
         </ConclusionBox>
+        <ArticleSection>
+          <H2>工具整理のアイデア。10mmのソケットが戻る引き出しを作る</H2>
+          <Lead>整備台で差込角9.5mmのソケットを6個使う例です。引き出しの手前から見て、8・10・12・13・14・17mmの順に並べ、各位置の下に同じ数字を表示します。「10」の上だけ空いていれば、片付ける人が違っても探すサイズが分かります。</Lead>
+          <Lead>引き出しを開けるとレールごとずれるなら磁石付き、クリップだけ欠けたなら専用アダプタが候補です。次の2本のレールは全長340mm。ソケットを持っていない場合は、TS3-S-6Sの6点セットにこの6サイズが入っています。</Lead>
+          <Products slug={SLUG} group="toolbox" />
+          <NextGuide slug="socket-holder-rail">6.35・9.5・12.7mmのソケットホルダーを写真で比べる</NextGuide>
+        </ArticleSection>
 
         <FieldConsult slug={SLUG}
           title="複数の作業台に同じ工具をそろえるなら"

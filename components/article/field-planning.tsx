@@ -34,7 +34,7 @@ export function planningMetadata(slug: string): Metadata {
   };
 }
 
-type Action = { href: string; label: string; shop?: boolean };
+type Action = { href: string; label: string; shop?: boolean; contain?: boolean };
 type Section = { id: string; heading: string; body: ReactNode };
 
 export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections, faq, sources }: {
@@ -81,7 +81,7 @@ export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections
         <div className="mt-6 grid items-center gap-5 rounded-2xl bg-[#eef5f1] p-4 sm:p-6 md:grid-cols-[.85fr_1.15fr] md:gap-8">
           <SafetyGuideLink article={slug} placement="image-hero" destination={destination(action.href)} sponsored={action.shop}
             className="relative block aspect-[2.3] overflow-hidden rounded-xl md:aspect-[1.5]">
-            <Image src={thumbnail} alt={heroAlt + "｜" + action.label} fill preload className={action.shop ? "bg-white object-contain" : "object-cover"} sizes="(min-width: 768px) 460px, 95vw" />
+            <Image src={thumbnail} alt={heroAlt + "｜" + action.label} fill preload className={(action.contain ?? action.shop) ? "bg-white object-contain" : "object-cover"} sizes="(min-width: 768px) 460px, 95vw" />
           </SafetyGuideLink>
           <div>
             <div className="text-base leading-[1.9] md:text-lg">{lead}</div>
@@ -94,7 +94,7 @@ export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections
       <nav className="mt-7 grid gap-x-8 border-y border-emerald-900/20 py-3 md:grid-cols-2" aria-label="この記事の目次">
         {contents.map(({ id, heading }, i) => <a key={id} href={"#" + id}
           className="flex items-baseline gap-3 py-2 text-sm font-bold leading-6 text-emerald-950 hover:underline sm:text-base">
-          <span className="font-mono text-sm text-emerald-700">0{i + 1}</span>{heading}
+          <span className="shrink-0 whitespace-nowrap font-mono text-sm text-emerald-700">0{i + 1}</span>{heading}
         </a>)}
       </nav>
       {sections.map(({ id, heading, body }) => <section id={id} key={id} className="mt-12 scroll-mt-24 sm:mt-16">
@@ -151,7 +151,7 @@ export function Example({ children }: { children: ReactNode }) {
 type Choice = { code: string; image: string; name: string; detail: string; path: string; label: string };
 
 export function Options({ slug, items }: { slug: string; items: Choice[] }) {
-  return <div data-field-panel="" className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+  return <div data-field-panel="" className={"grid grid-cols-2 gap-3 md:gap-5 " + (items.length === 2 ? "mx-auto max-w-2xl" : "lg:grid-cols-4")}>
     {items.map(({ code, image, name, detail, path, label }) =>
       <div className="flex min-w-0 flex-col rounded-xl border border-emerald-900/20 bg-white p-3 sm:p-4" key={code}>
         <SafetyGuideLink article={slug} destination={destination(path)} placement={"image-" + code} className="relative block aspect-[1.5]">

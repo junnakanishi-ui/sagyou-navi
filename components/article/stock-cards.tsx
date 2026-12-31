@@ -40,7 +40,7 @@ export const stands = {
 } as const;
 
 function shops(id: string) {
-  if (id.startsWith("6300")) return [
+  if (/^\d{10}$/.test(id)) return [
     { key: "gc", name: "GCセレクト", url: "https://www.gc-select.com/products/" + id },
   ];
   return [
@@ -49,17 +49,18 @@ function shops(id: string) {
   ];
 }
 
-export function StockCards({ slug, items }: { slug: string; items: readonly Item[] }) {
-  return <div data-field-panel="" className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+export function StockCards({ slug, items, folder = "floor-signs" }: { slug: string; items: readonly Item[]; folder?: string }) {
+  return <div data-field-panel="" className={"grid grid-cols-2 gap-3 sm:gap-5 " + (items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
     {items.map(([id, name, model, specs]) => {
       const links = shops(id);
+      const rail = items.length === 3 && /^TASH-[234]10/.test(model);
       return <div className="flex min-w-0 flex-col rounded-xl border border-emerald-900/20 bg-white p-2.5 sm:p-4" key={id}>
         <SafetyGuideLink article={slug} sponsored destination={links[0].url} placement={"image-" + links[0].key + "-" + id}
-          className="relative block aspect-square">
-          <Image src={"/images/floor-signs/" + id + ".jpg"} alt={name + " " + model + "を" + links[0].name + "で見る"} fill sizes="(min-width:1024px) 230px, 42vw" className="object-contain"/>
+          className={"relative block " + (rail ? "aspect-[2/1]" : "aspect-square")}>
+          <Image src={"/images/" + folder + "/" + id + ".jpg"} alt={name + " " + model + "を" + links[0].name + "で見る"} fill sizes="(min-width:1024px) 230px, 42vw" className={rail ? "object-cover" : "object-contain"}/>
         </SafetyGuideLink>
-        <h4 className="mt-3 text-base font-bold text-emerald-950 sm:text-lg">{name}</h4>
-        <span className="text-[13px] font-medium text-stone-600 sm:text-sm">{model}</span>
+        <p className="mt-3 text-base font-bold text-emerald-950 sm:text-lg">{name}</p>
+        <span className="[overflow-wrap:anywhere] text-[13px] font-medium text-stone-600 sm:text-sm">{model}</span>
         <p className="mt-1 mb-3 flex-1 text-sm leading-6">{specs}</p>
         {links.map(({ key, name, url }) =>
           <SafetyGuideLink key={key} sponsored article={slug} destination={url} placement={"button-" + key + "-" + id}

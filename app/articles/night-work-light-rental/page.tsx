@@ -55,6 +55,7 @@ export default function Page() {
         <Example><strong>台数が決まっていない場合の相談例</strong>
           <p>「〇〇市の物流倉庫で土曜の夜に停電工事をします。通路は17時30分から翌3時30分、荷受けと作業が重なるのは19時から30分間です。幅1.2mの扉と段差があり、現地充電はできません。通路を確保できる機材と予備機、金曜納品・月曜回収での費用を相談したいです」</p>
         </Example>
+        <NextGuide slug="outdoor-cable-protector-rental">電源から投光器までの配線が通路を横切るときの養生材の選び方</NextGuide>
         <p>分かる範囲で、図面に作業範囲と高い設備、搬入経路、使える電源を書き込みます。グリーンクロスでは全国の拠点を通じ、投光器に加えて区画用コーン、案内看板、配線保護材もまとめて相談できます。</p>
         <Call slug={slug} placement="quote" action={{ href: lights + "#selection-fields", label: "機種・台数が未定のまま相談を準備する" }} />
       </> },

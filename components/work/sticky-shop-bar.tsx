@@ -84,7 +84,8 @@ export function StickyShopBar() {
   const pathname = usePathname();
   const isFence = pathname === "/articles/" + SAFETY_GUIDES.fence.slug;
   const isParking = pathname === "/articles/" + SAFETY_GUIDES.parking.slug;
-  const hideOnPanels = isFence || isParking;
+  const isCamera = pathname === "/articles/" + SAFETY_GUIDES.camera.slug;
+  const hideOnPanels = isFence || isParking || isCamera;
   const guideBar = useFieldBarVisibility(hideOnPanels ? pathname : null);
   if (pathname === fanGuide.path) return <HeatRentalBar article={fanGuide.slug} name="工場扇" shortcut="電力を試算" />;
   if (pathname === tentGuide.path) return <HeatRentalBar article={tentGuide.slug} name="日よけテント" shortcut="張数を試算" />;
@@ -118,7 +119,7 @@ export function StickyShopBar() {
       <nav key={pathname} hidden={hideOnPanels} ref={hideOnPanels ? guideBar : undefined} aria-label="安全保安用品の相談先" className="fixed inset-x-0 bottom-0 z-50 border-t border-emerald-800 bg-[#173e30] text-white shadow-lg" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-3 sm:px-6 sm:py-4">
           <div className="hidden sm:block"><p className="text-base font-bold">{safetyGuide.shortTitle}</p><p className="mt-1 text-xs text-emerald-100">品名・数量が未定でも、用途と日程から相談</p></div>
-          <SafetyGuideLink destination={safetyGuide.destination + (isFence ? "#planner" : isParking ? "#consultation" : "")} article={safetyGuide.slug} placement="sticky" className="flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-yellow-400 px-4 py-3 text-center text-sm font-bold text-gray-950 hover:bg-yellow-300 sm:w-auto">{safetyGuide.cta} <span aria-hidden="true">↗</span></SafetyGuideLink>
+          <SafetyGuideLink destination={safetyGuide.destination + (isCamera ? "#camera-models" : isFence ? "#planner" : isParking ? "#consultation" : "")} article={safetyGuide.slug} placement="sticky" className="flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-yellow-400 px-4 py-3 text-center text-sm font-bold text-gray-950 hover:bg-yellow-300 sm:w-auto">{safetyGuide.cta} <span aria-hidden="true">↗</span></SafetyGuideLink>
         </div>
       </nav>
     );

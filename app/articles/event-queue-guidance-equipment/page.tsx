@@ -1,3 +1,4 @@
+import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import Link from "next/link";
 import { SafetyGuide, GuideSection, GuideTable, GuideCta, safetyGuideMetadata } from "@/components/article/safety-guide";
 import { ConsultationBrief } from "@/components/article/consultation-brief";
@@ -65,6 +66,8 @@ export default function Page() {
       <p>予定した範囲に収まらなくなってから、空いている通路へ列を伸ばす対応は避けます。受付の進み方と来場の集中に合わせ、時間指定や整理券、受付の一時停止など、どの方法を採るかを事前に運営・警備担当と検討してください。</p>
       <ul className="rental-list"><li><strong>判断する人：</strong>受付担当が困ったときに、誰へ連絡するか。</li><li><strong>連絡のきっかけ：</strong>列が計画した範囲を超えそうな場合、通路を塞ぎそうな場合など、会場ごとに確認する。</li><li><strong>表示の切替：</strong>受付中・受付休止・終了の案内を、現場と告知でそろえる。</li><li><strong>再案内：</strong>列を移す場合の移動先、誘導担当、取り残される人への案内を決める。</li></ul>
       <p><a href={crowdSource}>長岡市の雑踏事故防止の案内</a>では、主催者・施設管理者に対して、混雑する場所の整理員や放送設備を使った誘導などを呼びかけています。用品だけで対応を完結させず、人員と連絡手順を一緒に用意することが大切です。</p>
+      <p>受付から最後尾が見えない会場では、現地の担当者からの連絡を補うため、運営本部で列の様子を確認できると便利です。<Link href="/articles/event-security-camera-rental">待機列の撮影範囲と本部での確認方法</Link>を決めておくと、必要な機材を絞れます。</p>
+      <SafetyGuideLink article="event-queue-guidance-equipment" destination="https://gc-anzen.com/events/camera-rental#compare" placement="overflow-camera" className="rental-button">グリーンクロスで会場向けのレンタルカメラを比較する ↗</SafetyGuideLink>
       <p>屋外では、雨や暑さで待機場所を変える可能性もあります。移動先が一般通路や避難場所を兼ねていないか、変更後も受付と出口を案内できるかを確認しましょう。</p>
     </GuideSection>
     <GuideSection id="brief" number="05 / 当日の準備" title="設営後は、初めて来た人の動きで確かめる">

@@ -39,6 +39,9 @@ export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections
 }) {
   const { path, title, shortTitle, thumbnail, date, updated, categoryLabel, description, readTime } = getArticle(slug);
   const [heading, subtitle] = title.split("｜");
+  const headingSize = heading.length >= 15
+    ? "text-[clamp(1.1875rem,6vw,2.5rem)]"
+    : heading.length === 14 ? "text-[clamp(1.25rem,6.4vw,2.5rem)]" : "text-[clamp(1.375rem,7.1vw,2.5rem)]";
   const split = Math.max(0, subtitle.indexOf(wrapBefore));
   const crumbs = [["ホーム", "/"], ["記事一覧", "/articles"], [shortTitle, path]];
   const json = {
@@ -65,7 +68,7 @@ export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections
       <header data-field-panel="">
         <p className="text-sm font-bold text-emerald-800">{categoryLabel}　<span className="font-normal">{readTime}</span></p>
         <h1 className="my-3 font-black leading-[1.45] tracking-tight">
-          <span className="text-[clamp(1.375rem,7.1vw,2.5rem)]">{heading}</span><span className="sr-only">｜</span>
+          <span className={"block text-balance " + headingSize}>{heading}</span><span className="sr-only">｜</span>
           <span className="mt-1 block text-[clamp(1.1rem,5vw,1.65rem)] font-bold text-emerald-950">
             <span className="inline-block">{subtitle.slice(0, split)}</span><span className="inline-block">{subtitle.slice(split)}</span>
           </span>
@@ -147,7 +150,7 @@ export function Options({ slug, items }: { slug: string; items: Choice[] }) {
     {items.map(({ code, image, name, detail, path, label }) =>
       <div className="flex min-w-0 flex-col rounded-xl border border-emerald-900/20 bg-white p-3 sm:p-4" key={code}>
         <SafetyGuideLink article={slug} destination={gc + path} placement={"image-" + code} className="relative block aspect-[1.5]">
-          <Image src={"/images/field-planning/" + image} alt={name + "の仕様を見る"} fill className="object-contain" sizes="(max-width: 1023px) 45vw, 230px" />
+          <Image src={image.startsWith("/") ? image : "/images/field-planning/" + image} alt={name + "の仕様を見る"} fill className="object-contain" sizes="(max-width: 1023px) 45vw, 230px" />
         </SafetyGuideLink>
         <p className="mt-3 text-base font-bold leading-6 sm:text-lg">{name}</p>
         <p className="mb-4 mt-1 flex-1 text-sm leading-6">{detail}</p>

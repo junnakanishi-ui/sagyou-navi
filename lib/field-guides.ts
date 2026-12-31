@@ -19,6 +19,24 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "道路工事の仮設防護柵を手配", action: "仮設ガードレールを試算・相談",
+    destination: "https://gc-anzen.com/products/temporary-guardrail#planner",
+    related: [["temporary-guardrail-rental","3m・5m材の重量と工区別の本数"],["event-fence-rental-planning","イベント用の区画フェンスを選ぶ"],["safety-walkway-setup","工場の安全通路を見直す"]],
+    articles: ["pedestrian-barrier-rental"],
+  },
+  {
+    title: "通路の配線保護とレンタル", action: "径と距離から必要巻数を試算",
+    destination: "https://gc-anzen.com/products/road-material/code-protector#planner",
+    related: [["pedestrian-barrier-rental","仮通路の車両側に必要な柵を調べる"],["event-security-camera-rental","イベント本部のカメラと電源を確認する"],["night-work-light-rental","夜間の作業照明を手配する"]],
+    articles: ["outdoor-cable-protector-rental"],
+  },
+  {
+    title: "イベント本部と巡回班のカメラ", action: "会場カメラのレンタル相談",
+    destination: "https://gc-anzen.com/events/camera-rental#planner",
+    related: [["event-queue-guidance-equipment","受付での待機列を準備する"],["temporary-parking-guidance-signs","駐車場の案内を整える"],["construction-site-closure-security-camera","資材置き場の防犯カメラを選ぶ"]],
+    articles: ["event-security-camera-rental"],
+  },
+  {
     title: "交通規制の資材をまとめて手配", action: "道路工事の用品を見積もる",
     destination: "https://gc-anzen.com/cases/road#quote",
     related: [["temporary-guardrail-rental","仮設ガードレールの重量と本数を試算する"],["traffic-baton-battery-guide","誘導棒の電池と予備を確認する"],["night-work-light-rental","夜間作業用の投光器を選ぶ"]],
@@ -207,6 +225,10 @@ export function fieldGuide(slug: string) {
 
 // A specific follow-up question for this article, independent of the consultation topic.
 export const followUp: Record<string, [string, string]> = {
+  "color-cone-selection": ["pedestrian-barrier-rental", "車両と歩行者を分ける柵の選び方"],
+  "temporary-guardrail-rental": ["pedestrian-barrier-rental", "歩車道分離柵と仮設ガードレールの違い"],
+  "outdoor-worksite-portable-power": ["night-work-light-rental", "充電式の投光器を夜間工事で使う"],
+  "construction-portable-power-selection": ["outdoor-cable-protector-rental", "通路を横切る配線を保護するには"],
   "night-work-light-rental": ["traffic-baton-battery-guide", "手持ちの誘導棒の電池とレンタル品を確認する"],
   "parking-lot-cone-placement": ["temporary-parking-guidance-signs", "入口と満車時の案内板を借りるには"],
   "pitaring-road-work-mat": ["temporary-guardrail-rental", "道路工事の仮設ガードレールを借りるときの確認事項"],
@@ -218,7 +240,6 @@ export const followUp: Record<string, [string, string]> = {
   "construction-safety-supplies-order-checklist": ["one-person-leveling-rotary-laser-guide", "高さ出しに使う測量用品をそろえる"],
   "temporary-parking-guidance-signs": ["parking-lot-cone-placement", "駐車場の予約枠をコーンで区切る"],
   "plastic-chain-vs-cone-bar": ["parking-lot-cone-placement", "区切る位置を図で選んで本数を調べる"],
-  "outdoor-worksite-portable-power": ["night-work-light-rental", "充電式の投光器を夜間工事で使う"],
   "heavy-duty-workbench-guide": ["clamping-kit-t-slot-selection-guide", "工作機械のT溝に合うクランピングキットを調べる"],
   "air-blow-automation-chip-mist-control": ["relay-knocker-rkv-rkd-selection-guide", "粉体がホッパーに付着する場合のリレーノッカー選び"],
   "digital-clamp-meter-selection": ["compact-thermal-camera-flir-c5-c3x-guide", "設備点検用のサーモグラフィカメラを比較する"],

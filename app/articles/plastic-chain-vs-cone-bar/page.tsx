@@ -1,3 +1,4 @@
+import { RailConsult } from "@/components/article/road-protection";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -455,7 +456,7 @@ export default function PlasticChainVsConeBarPage() {
         <ArticleSection>
           <H2>通路・倉庫・施設内で使うなら、歩行者の引っかかりに注意</H2>
           <ConclusionBox>
-            人をやわらかく誘導するならチェーン、完全にふさぐならバー。チェーンはたるませすぎないこと。
+            曲がり角に沿って区切るならチェーン、直線で境界を示すならバーが候補です。どちらも人や車の進入を物理的に止める設備ではありません。
           </ConclusionBox>
           <ArticleFigure
             src="/images/articles/event-facility-plastic-chain-guidance.jpg"
@@ -465,7 +466,7 @@ export default function PlasticChainVsConeBarPage() {
           <Lead>
             イベント会場、施設内通路、受付列、倉庫内の一時区画では、直線で強く遮断するより、人の流れを自然に誘導したい場面があります。この場合はプラチェーンが向きます。
           </Lead>
-          <H3>通路を完全にふさぎたいならコーンバー</H3>
+          <H3>通行禁止の範囲を直線で示すならコーンバー</H3>
           <Lead>
             「この先は通行禁止」「ここから先は作業中」という意図を明確に伝えたい場合は、コーンバーの方が境界がはっきりします。
           </Lead>
@@ -484,6 +485,7 @@ export default function PlasticChainVsConeBarPage() {
             src="/images/articles/construction-site-cone-bar-safety-zone.jpg"
             alt="工事現場でコーンバーを使い立入禁止エリアを区切るイメージ"
           />
+          <RailConsult slug={SLUG}>車道に面した作業帯では、まず規制図の記号を確認します。車両用の仮設防護柵が必要な場所では、プラチェーンやコーンバーとは別に、指定に合う防護柵を手配します。</RailConsult>
           <H3>朝夕に設置撤去する現場では、運びやすさが重要</H3>
           <Lead>
             朝に区画を作り夕方に片付ける運用では、用品の選び方だけでなく「何本運ぶのか、誰が設置するのか、保管場所はあるか」まで考えると実務的です。

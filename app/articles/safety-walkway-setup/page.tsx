@@ -58,6 +58,7 @@ export default function Page() {
       {id:"road",heading:"道路工事で歩行者用の仮通路を切り替える場合",body:<>
         <p>通路の起点と終点で、歩道が途切れずに目的地までつながっているか確認します。工事車両の出入口、店舗への乗り入れ、段差、夜間の見通し、柵の脚や看板を除いた幅を図面に書き込み、道路管理者等と協議した条件に合わせましょう。</p>
         <RailConsult slug={slug}>コーンや床表示には車両を受け止める機能がありません。仮設防護柵の指定がある場合は、構造、区間ごとの長さ、端部や開口の条件を確認しましょう。</RailConsult>
+        <NextGuide slug="pedestrian-barrier-rental">歩車道分離柵の脚や看板を置いたときに残る通路幅を試算する</NextGuide>
       </>},
       {id:"check",heading:"通路の点検表。始業前とレイアウト変更後の確認項目",body:<>
         <Compare columns={["見る場所","確認すること","改善・引き継ぎの例"]} rows={[

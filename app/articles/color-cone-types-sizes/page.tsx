@@ -1,3 +1,4 @@
+import { RailConsult } from "@/components/article/road-protection";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -864,6 +865,7 @@ export default function Page() {
               </Link>
               も参考になります。
             </P>
+            <RailConsult slug={slug}>規制図で車両用の仮設防護柵が指定されている区間は、コーンの高さや重さを変えても代用できません。指定の種別と、出入口で分けた区間ごとの長さを確認します。</RailConsult>
             <H3>駐車場・施設管理</H3>
             <P>
               車両視認性を重視し、反射タイプや表示併用タイプが有力です。夜間利用があるならLEDタイプも比較対象にしたいところです。出口の死角対策は

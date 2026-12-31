@@ -170,6 +170,10 @@ function normalize(text: string) {
     .replace(/(?:タイヤストッパー|車輪止め|輪留め)/g, "輪止め")
     .replace(/車止めステッカー/g, "車止めシール").replace(/車止めブロック/g, "車止め")
     .replace(/オイル吸着(?:マット|シート)|油吸着シート/g, "油吸着マット")
+    .replace(/荷台用はしご|荷台梯子/g, "荷台はしご").replace(/トラック昇降ステップ/g, "トラックステップ")
+    .replace(/踏み台/g, "踏台").replace(/泥おとし/g, "泥落とし")
+    .replace(/見学ルート/g, "見学順路").replace(/シューズカバー/g, "靴カバー")
+    .replace(/荷締め?ベルト|ベルト荷締機/g, "ラッシングベルト")
     .replace(/ソケットレール/g, "ソケットホルダー")
     .replace(/工事写真用黒板|工事黒板/g, "工事用黒板").replace(/ひとり|1人/g, "一人")
     .replace(/棚番号|棚ばん/g, "棚番").replace(/棚ラベル/g, "棚札")
@@ -264,7 +268,7 @@ export default async function ArticlesIndexPage({ searchParams }: PageProps) {
           </div>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-emerald-50 px-4 py-3 text-emerald-950">
             <span className="text-sm font-semibold">{topic?.title ?? "数量や納期をまとめて相談したい方へ"}</span>
-            <SafetyGuideLink destination={topic?.destination ?? "https://gc-anzen.com/"} article="articles"
+            <SafetyGuideLink destination={topic?.destination ?? "https://gc-anzen.com/"} article="articles" sponsored={!!topic?.storeLabel}
               placement={topic ? "result-" + sortedArticles[0].slug : "index-consult"}
               className="inline-flex min-h-11 items-center rounded-lg bg-[#104637] px-4 py-2 text-sm font-bold text-white hover:bg-emerald-800">
               {topic?.action ?? "グリーンクロスの相談窓口を見る"} ↗

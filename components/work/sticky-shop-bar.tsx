@@ -85,7 +85,7 @@ export function StickyShopBar() {
   const isFence = pathname === "/articles/" + SAFETY_GUIDES.fence.slug;
   const isParking = pathname === "/articles/" + SAFETY_GUIDES.parking.slug;
   const isCamera = pathname === "/articles/" + SAFETY_GUIDES.camera.slug;
-  const hideOnPanels = isFence || isParking || isCamera;
+  const hideOnPanels = isFence || isParking || isCamera || pathname === "/articles/" + SAFETY_GUIDES.queue.slug || pathname === "/articles/" + SAFETY_GUIDES.signs.slug;
   const guideBar = useFieldBarVisibility(hideOnPanels ? pathname : null);
   if (pathname === fanGuide.path) return <HeatRentalBar article={fanGuide.slug} name="工場扇" shortcut="電力を試算" />;
   if (pathname === tentGuide.path) return <HeatRentalBar article={tentGuide.slug} name="日よけテント" shortcut="張数を試算" />;

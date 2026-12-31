@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Call, Compare, Example, NextGuide, Options, PlanningPage, planningMetadata } from "@/components/article/field-planning";
-import { Memo } from "@/components/article/field-planners";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 
 const slug = "outdoor-cable-protector-rental";
@@ -65,7 +64,6 @@ export default function Page() {
       {id:"request",heading:"見積もりで聞くのは賃料、部材、搬入・返却の条件",body:<>
         <p>会期が1日でも、前日に音響設備を入れるなら保護材もその時点で必要です。搬入時刻、配線を外せる時刻、返却できる日を伝え、最低貸出期間、送料、回収方法まで同じ条件で比べます。</p>
         <div data-field-panel="" className="rounded-xl bg-emerald-50 px-4 pb-5">
-          <Memo text={["屋外のケーブル保護材のレンタルを相談します。","会場・納品日時・返却予定（　）","横断箇所ごとの長さ・路面・曲がり（　）","線の外径と本数、端子の最大幅と高さ（　）","配線済みか、両端を外せるか（　）","通行者・車種・荷重・車輪・通行回数（　）","スロープの要否、既設の品番・写真（　）","適合する製品の貸出単位、必要部材、固定と返却の条件を教えてください。"].join("\n")}/>
           <div className="mt-4"><Call slug={slug} placement="request" action={{href:cable+"#order",label:"グリーンクロスで配線保護材を相談する"}}/></div>
         </div>
       </>},

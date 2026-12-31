@@ -5,7 +5,6 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { spotGuide as guide, spotUrl } from "@/lib/spot-cooler";
-import { QuoteBuilder } from "./quote-builder";
 import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
 import "./guide.css";
 
@@ -47,7 +46,7 @@ const sections = [
   ["cost", "1か月の料金例と見積もりの内訳"],
   ["units", "作業場と休憩所に何台必要？"],
   ["check", "仮設100V・排熱・排水の下見シート"],
-  ["quote", "現場に合わせて見積もり依頼文を作る"],
+  ["quote", "現場別の機種選び"],
   ["lineup", "冷房機器と一緒に手配したい用品"],
   ["faq", "屋外テント・発電機・工期延長の疑問"],
 ];
@@ -144,7 +143,7 @@ export default function Page() {
             <SafetyGuideLink article={guide.slug} destination={spotUrl} placement="hero-rental" className="rental-button">
               グリーンクロスにレンタルを相談 ↗
             </SafetyGuideLink>
-            <div className="spot-shortcuts"><a href="#quote">見積もり依頼文を作る ↓</a><a href="#check">下見シートを見る ↓</a></div>
+            <div className="spot-shortcuts"><a href="#quote">貸出機種を確認する ↓</a><a href="#check">下見シートを見る ↓</a></div>
           </div>
           <SafetyGuideLink article={guide.slug} destination={spotUrl + "#shelter"} placement="hero-spc-25acnt" className="spot-hero-photo">
             <Image src={guide.thumbnail} alt="屋内用スポットクーラー SPC-25ACNTの本体と冷風・排熱ダクト" width={800} height={800} sizes="(max-width: 879px) 68vw, 350px" preload />
@@ -230,9 +229,9 @@ export default function Page() {
         </section>
 
         <section className="rental-section" id="quote" data-heat-links="">
-          <h2>スポットクーラーの見積もり依頼文を作る</h2>
-          <p>分かっている項目だけ入力してください。依頼文をコピーして、グリーンクロスの熱中症対策ページにある「現場に合う対策を相談する」から、相談内容に貼り付けて使えます。</p>
-          <QuoteBuilder />
+          <h2>スポットクーラーを設置場所から選ぶ</h2>
+          <p>休憩所なら同時に休む人数と排熱を逃がす方向、作業場なら冷やす位置とダクトの距離が選ぶ手掛かりです。ドレン水を捨てに行けない場所では、排水方法も機種ごとに比べましょう。</p>
+          <SafetyGuideLink article={guide.slug} destination={spotUrl} placement="equipment-detail" className="rental-button">スポットクーラーの貸出機種を見る ↗</SafetyGuideLink>
         </section>
 
         <section className="rental-section" id="lineup">

@@ -1,32 +1,17 @@
 import Link from "next/link";
 import { SafetyGuide, GuideSection, GuideTable, GuideCta, safetyGuideMetadata } from "@/components/article/safety-guide";
-import { ConsultationBrief } from "@/components/article/consultation-brief";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { SAFETY_GUIDES } from "@/lib/safety-guides";
 
 export const metadata = safetyGuideMetadata("construction");
 const guide = SAFETY_GUIDES.construction;
-const sections = [["scope", "一式手配に含める範囲"], ["list", "場所別の準備リスト"], ["quantity", "手持ち品と不足数の整理"], ["schedule", "搬入・追加・回収の段取り"], ["brief", "一括見積もりの相談メモ"], ["faq", "よくある質問"]] as const;
+const sections = [["scope", "一式手配に含める範囲"], ["list", "場所別の準備リスト"], ["quantity", "手持ち品と不足数の整理"], ["schedule", "搬入・追加・回収の段取り"], ["brief", "一括手配の確認点"], ["faq", "よくある質問"]] as const;
 const sources = [
   { title: "グリーンクロス：用品の購入・一括見積り", url: "https://gc-anzen.com/quote" },
   { title: "グリーンクロス：着工前の準備チェックリスト", url: "https://gc-anzen.com/site-start" },
   { title: "グリーンクロス：現場の進行に合わせた用品提案", url: "https://gc-anzen.com/proposal" },
   { title: "国土交通省 関東地方整備局：道路工事保安施設設置基準", url: "https://www.ktr.mlit.go.jp/road/shihon/road_shihon00000054.html" },
 ];
-const template = `工事現場の保安用品を一式で相談したいです。
-・工事の種類／現場所在地：
-・着工日／用品を使い始める日：
-・納品希望日／回収予定日：
-・図面や規制図、現場写真の有無：
-・使用場所ごとの品目と予定数量：
-・手持ち品の型式・数量・状態：
-・不足分／数量から相談したい品目：
-・看板の文言・寸法／特注の要否：
-・昼夜の使用時間／電源の条件：
-・購入／レンタルの希望：
-・車両制限、荷下ろし場所、受入担当：
-・設置・撤去で依頼したい範囲：
-付属品、配送・回収、延長時の条件を分けた見積もりを希望します。`;
 
 export default function Page() {
   return <SafetyGuide guideKey="construction" sections={sections} sources={sources}
@@ -87,9 +72,8 @@ export default function Page() {
       </ol>
       <p>配送、荷下ろし、現場内の運搬、設置は、それぞれ作業範囲が異なります。「納品込み」という見積もりでも、含まれる内容を文章で確認しましょう。レンタル費用の比較は、<Link href="/articles/safety-supplies-rental-guide#cost">付属品と配送回収を含めた見積もりの見方</Link>で詳しく整理しています。</p>
     </GuideSection>
-    <GuideSection id="brief" number="05 / 相談メモ" title="未定の項目を残したまま、相談できる形にする">
+    <GuideSection id="brief" number="05 / 手配の確認点" title="未定の項目を残したまま、相談できる形にする">
       <p>全部を決めてから問い合わせる必要はありません。何が決まっていて、どこを一緒に検討したいかが分かると、確認の往復を減らせます。図面や現場写真の送付方法は、相談先の案内に従ってください。</p>
-      <ConsultationBrief template={template} />
       <p>見積もりを受け取ったら、品名・仕様・数量に加えて、付属品、期間、納品回収、設置撤去、追加料金の条件を照合します。確認中の品が残っている場合は、手配済みと区別して管理しましょう。</p>
     </GuideSection>
   </SafetyGuide>;

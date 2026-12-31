@@ -6,7 +6,6 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { PitaringLinks } from "@/components/article/pitaring-links";
 import { pitaringGuide as guide, pitaringStores } from "@/lib/pitaring";
-import { QuoteMemo } from "./quote-memo";
 import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
 import "./guide.css";
 
@@ -49,7 +48,7 @@ const sections = [
   ["size", "φ600×9輪の寸法と注文単位"],
   ["purpose", "音と振動で注意を促す仕組み"],
   ["compare", "ピタリングライン・エイトとの違い"],
-  ["rental", "購入とレンタルの比較・見積もり文例"],
+  ["rental", "購入とレンタルの比較"],
   ["materials", "一緒に手配できる路面資材・反射材"],
   ["faq", "濡れた路面やNETISについての質問"],
 ];
@@ -195,7 +194,7 @@ export default function Page() {
           <h3>見積もり例｜月曜と金曜の夜だけ使う場合</h3>
           <p>同じ場所で2夜、各2組を使うとします。月曜に借りて金曜の作業後にまとめて返すと、手元に置くのは2組で済みますが、使わない日も料金がかかるかもしれません。毎回返すと、今度は納品と回収がそれぞれ2回になります。</p>
           <p>この場合は「2夜分」だけで依頼せず、<strong>最初の納品から最終返却まで借りる場合と、1夜ずつ借りる場合</strong>の両方を見積もってもらいましょう。現場で保管できるか、最終日の翌朝に引き渡せるかも判断材料です。</p>
-          <QuoteMemo />
+          <SafetyGuideLink article={guide.slug} destination={pitaringStores[2].url + "#code-1118-0303-01"} placement="equipment-detail" className="rental-button">ピタリングの規格と貸出条件を見る ↗</SafetyGuideLink>
         </section>
 
         <section className="rental-section" id="materials">

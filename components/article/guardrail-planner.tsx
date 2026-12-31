@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Memo } from "./field-planners";
 
 const example = ["3", "0", "2", "1"];
 const configurations = [
@@ -21,7 +20,6 @@ export function GuardrailPlanner() {
   const result = format(three, five);
   const weight = (a: number, b: number) => "約" + (a * 330 + b * 550).toLocaleString("ja-JP") + "kg";
   const siteWeights = "A工区 " + weight(a3, a5) + " ／ B工区 " + weight(b3, b5);
-  const condition = configurations[reuse ? 1 : 0][1];
 
   return <div data-field-panel="" className="rounded-2xl bg-[#edf5f0] p-4 sm:p-7">
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -54,15 +52,5 @@ export function GuardrailPlanner() {
         <p className="mt-2 text-sm leading-6">{reuse ? "規格ごとに多い方の数を借りて使い回す想定。移設と保管の費用は別途確認します。" : "各規格のA工区とB工区の本体数を合算しています。"}</p>
       </> : <p>各欄に0〜9999の整数を入力し、合計を1基以上にしてください。</p>}
     </div>
-    {valid && <Memo text={[
-      "仮設ガードレールのレンタル見積もりをお願いします。",
-      "A工区　" + format(a3, a5) + "／期間（　）",
-      "B工区　" + format(b3, b5) + "／期間（　）",
-      condition + "想定で、貸出希望は" + result + "です。",
-      "各工区の使用分は" + siteWeights + "、貸出希望分は計" + weight(three, five) + "（本体のみの概算）です。",
-      "現場所在地（　）／納品・回収希望日（　）",
-      "図面の指定・出入口・端部（　）／荷下ろし条件（　）",
-      "連結部材、運搬、延長時の料金を分けてご提示ください。",
-    ].join("\n")} />}
   </div>;
 }

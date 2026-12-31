@@ -5,7 +5,6 @@ import { SiteHeader } from "@/components/work/site-header";
 import { SiteFooter } from "@/components/work/site-footer";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { wbgtGuide as guide } from "@/lib/wbgt-rental";
-import { RentalBrief } from "./rental-brief";
 import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
 import "./guide.css";
 
@@ -47,7 +46,7 @@ const sections = [
   ["cost", "1か月のレンタル料金例と総額の見方"],
   ["plan", "工区ごとの測定場所と台数の決め方"],
   ["models", "黒球式・大型表示・CSV保存の選び方"],
-  ["quote", "見積もり依頼文を作成する"],
+  ["quote", "測定と表示の台数を比べる"],
   ["record", "測定記録表をダウンロードする"],
   ["faq", "設置義務・校正証明書などの疑問"],
 ];
@@ -104,7 +103,7 @@ export default function Page() {
             <h1><small>工事現場の</small>WBGT測定器レンタル<span>暑さ指数計は何台必要？<wbr />1か月の料金例も紹介</span></h1>
             <p>「舗装中の路面と資材置き場で測り、朝礼場所に表示したい」ときは、<strong>実測2地点、表示1か所</strong>で見積もりを依頼します。測定器・表示器・記録機能を分けて伝えると、必要な機材と費用が分かります。</p>
             <HeatLink placement="hero-rental" className="rental-button">グリーンクロスにレンタルを相談 ↗</HeatLink>
-            <div className="wb-shortcuts"><a href="#record">記録表を入手する ↓</a><a href="#quote">見積もり依頼文を作る ↓</a></div>
+            <div className="wb-shortcuts"><a href="#record">記録表を入手する ↓</a><a href="#quote">測定と表示の台数を見る ↓</a></div>
           </div>
           <HeatLink placement="hero-meter" anchor="meter" className="wb-cover">
             <Image src={guide.thumbnail} alt="工事現場の作業位置で黒球の付いたWBGT測定器を確認するイメージ" width={1000} height={625} sizes="(max-width:900px) 94vw, 580px" preload />
@@ -182,9 +181,9 @@ export default function Page() {
         </section>
 
         <section className="rental-section" id="quote" data-heat-links="">
-          <h2>工事条件を選んで、WBGT測定器の見積もり依頼文を作る</h2>
-          <p>台数が決まっていない場合は、作業場所や工期だけでも入力できます。実測したい地点数と、大型表示が必要な場所の数は分けて指定してください。発注仕様書に測定器の規格や必要書類の指定があれば、最後の欄に書き添えます。</p>
-          <RentalBrief />
+          <h2>WBGT測定器と大型表示器の台数を分けて考える</h2>
+          <p>東西の工区を同時に実測し、朝礼場で結果を共有する例では、測る場所は2か所、表示したい場所は1か所です。大型表示器が本体とどうつながるか、測定値を保存できるかを比べます。</p>
+          <SafetyGuideLink article={guide.slug} destination={guide.destination} placement="equipment-detail" className="rental-button">暑さ指数計と大型表示器を見る ↗</SafetyGuideLink>
         </section>
 
         <section className="rental-section" id="record">

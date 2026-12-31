@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Memo } from "./field-planners";
 
 const rows = [
   {label:"GC型・GL型など", cells:2},
@@ -16,10 +15,6 @@ export function BatonBatteries() {
   const [two, spareTwo, three, spareThree] = quantities.map(Number);
   const initial = two * 2 + three * 3;
   const spare = spareTwo * 2 + spareThree * 3;
-  const sets = [
-    "単2形2本の機種　初回" + two + "台分・交換用" + spareTwo + "組",
-    "単2形3本の機種　初回" + three + "台分・交換用" + spareThree + "組",
-  ];
   const result = "初回" + initial + "本 ＋ 交換用" + spare + "本 ＝ 単2形 計" + (initial + spare) + "本";
 
   return <div data-field-panel="" className="rounded-2xl bg-emerald-50 p-4 sm:p-7">
@@ -46,10 +41,5 @@ export function BatonBatteries() {
         <p className="mt-1 text-sm leading-6">2本組が{two + spareTwo}組、3本組が{three + spareThree}組。種類・銘柄の指定は機種ごとに確認してください。</p></> :
         <p>各欄を0〜9999の整数で入力し、少なくとも1台分または1組を指定してください。</p>}
     </div>
-    {valid && <Memo text={[
-      "交通誘導棒の電池について、下記の準備を予定しています。", ...sets, result,
-      "本体の品番・借りたい本数（　）／場所・納品日・回収日（　）",
-      "貸出品に含まれる電池の有無と種類、追加で必要な電池の費用を教えてください。",
-    ].join("\n")}/>}
   </div>;
 }

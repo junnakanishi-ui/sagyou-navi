@@ -3,7 +3,6 @@ import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { SAFETY_GUIDES } from "@/lib/safety-guides";
 import Link from "next/link";
 import { SafetyGuide, GuideSection, GuideTable, GuideCta, safetyGuideMetadata } from "@/components/article/safety-guide";
-import { ConsultationBrief } from "@/components/article/consultation-brief";
 
 export const metadata = safetyGuideMetadata("parking");
 const guide = SAFETY_GUIDES.parking;
@@ -14,7 +13,7 @@ const products = [
   { code:"1128-0105-01", name:"交通整理灯 G&R", image:"4966.jpg", size:"全長600mm", desc:"係員が持つ誘導棒。単2形3本。短期の貸出も相談できます。", path:"hoan-light/traffic-baton#item-1128-0105-01" },
 ];
 const roadSource = "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html";
-const sections = [["rental", "案内板の台数と表示面数"], ["routes", "車と歩行者の経路"], ["signs", "場所別に必要な看板"], ["equipment", "コーン・矢印板・照明"], ["changes", "満車・雨天・搬入の切替"], ["brief", "設営確認と相談メモ"], ["faq", "よくある質問"]] as const;
+const sections = [["rental", "案内板の台数と表示面数"], ["routes", "車と歩行者の経路"], ["signs", "場所別に必要な看板"], ["equipment", "コーン・矢印板・照明"], ["changes", "満車・雨天・搬入の切替"], ["brief", "開場前の確認"], ["faq", "よくある質問"]] as const;
 
 export default function Page() {
   return <SafetyGuide guideKey="parking" sections={sections}
@@ -54,6 +53,7 @@ export default function Page() {
         <p>開場時の3面に、分岐と入口の差し替え用を2面追加します。差し替え式で同じ枠を使える場合に限り、枠は3台で済みます。完成品を入れ替える方式なら、予備を含めて5台分の保管場所や運搬費を見込みます。</p>
       </div>
       <p>「片面スタンド3台、原稿5面。うち2面を当日差し替えたい」と伝えると、板面の製作費、枠の賃料、重しや固定部材、配送・回収費を分けて比較できます。貸出対象と設置方法は会場条件に応じて確認してください。</p>
+      <p>改装に伴う変更なら、車を降りた後も仮入口まで誘導が必要です。<Link href="/articles/shop-entrance-change-sign">営業中の店舗で入口が変わる場合の文例と矢印の向き</Link>も確認できます。</p>
       <p>打ち合わせの前に、<SafetyGuideLink article={guide.slug} placement="sign-builder" destination="https://gc-anzen.com/events/sign-builder#sign-tool">グリーンクロスの無料案内看板テンプレート</SafetyGuideLink>で矢印の向きを変えた見本を作れます。A4の見本で内容を確かめたら、屋外で運転者が読む位置から文字が見えるか、どの大きさや材質で製作するかを相談します。</p>
       <GuideCta guideKey="parking" placement="sign-count" title="この図なら何台必要？ 駐車場の案内板を相談する">会場図に入口・分岐・出口の番号を書き込み、開催日と満車時の案内先を添えます。既製品で借りられる物と、表示の製作が必要な物をまとめて確認できます。</GuideCta>
     </GuideSection>
@@ -113,22 +113,8 @@ export default function Page() {
       <p>雨でぬかるむ場所や、暗くなって使いにくくなる区画は、利用できるかを事前に会場側と確認します。使わない区画を決めたら、駐車可能台数の案内と現地表示も合わせて更新してください。使えない場所を当日だけ用品で囲えばよい、とは考えないようにします。</p>
       <p>設営・撤収中は、来場者が残っていないかを確認したうえで運用を切り替えます。看板やコーンを回収する担当と、車両の誘導担当の連絡方法も決めておきましょう。</p>
     </GuideSection>
-    <GuideSection id="brief" number="06 / 相談メモ" title="車の目線と、歩く人の目線で最終確認する">
+    <GuideSection id="brief" number="06 / 手配の確認点" title="車の目線と、歩く人の目線で最終確認する">
       <p>設営後は、主催者・会場・警備担当で案内の連続性を確認します。運転者から文字や矢印が見えるか、歩く人が車路へ迷い込まないか、脚やケーブルが通行を妨げていないか。夜間も使う場合は、その時間帯の見え方を確認する段取りも必要です。</p>
-      <ConsultationBrief template={`臨時駐車場の案内板のレンタルと、表示面の製作について相談したいです。
-・イベント名／駐車場所在地：
-・開催日／納品回収希望日：
-・来場車、歩行者、搬入車の経路：
-・入口、出口、会場への徒歩ルート：
-・満車時の案内先と表示の切替方法：
-・場所ごとの看板の文言／矢印／見る方向：
-・枠の台数／当初の表示面数／差し替え用の面数：
-・借りたい既製品／製作したい板面／固定部材：
-・区画する範囲と長さ／数量から相談したい品：
-・夜間利用、電源、雨天時の予定：
-・会場・道路管理者等との確認状況：
-・設置撤去、荷下ろし、受入担当：
-看板・コーン・区画用品をまとめて検討したいです。`} />
       <p>入場後に受付の列ができる場合は、<Link href="/articles/event-queue-guidance-equipment">待機列の準備</Link>とつなげて考えます。駐車場から受付まで、同じ名称と案内の向きが続くように確認してください。</p>
     </GuideSection>
   </SafetyGuide>;

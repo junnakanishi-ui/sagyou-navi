@@ -19,6 +19,30 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "工場の床面表示と通路の区画", action: "通路の表示用品を写真で比較",
+    destination: "https://gc-anzen.com/solutions/factory-aisles#tape",
+    related: [["safety-walkway-setup", "工場の安全通路の幅と歩車分離"], ["shop-entrance-change-sign", "改装中の入口案内と看板"], ["exhibition-booth-sign-size", "展示会1小間の看板と配置例"]],
+    articles: ["factory-floor-line-tape"],
+  },
+  {
+    title: "展示会の看板とブース装飾", action: "ブースの看板を写真で見る",
+    destination: "https://gc-sign.com/guide/exhibition-sign#order-options",
+    related: [["reception-sign-stand", "受付の案内板スタンド8機種"], ["event-queue-guidance-equipment", "待機列と最後尾の看板の選び方"], ["shop-entrance-change-sign", "改装中の入口案内と看板"]],
+    articles: ["exhibition-booth-sign-size"],
+  },
+  {
+    title: "イベントの受付・待機列を整える", action: "会場の案内用品を見る",
+    destination: "https://gc-anzen.com/events/queue-management#products",
+    related: [["event-queue-guidance-equipment", "待機列と最後尾の看板の選び方"], ["exhibition-booth-sign-size", "展示会1小間の看板と配置例"], ["shop-entrance-change-sign", "改装中の入口案内と看板"]],
+    articles: ["reception-sign-stand"],
+  },
+  {
+    title: "改修中の入口と仮通路の用品", action: "仮通路の区画用品を見る",
+    destination: "https://gc-anzen.com/cases/renovation#scene-route",
+    related: [["custom-construction-sign-order-guide", "工事看板の特注と名入れ"], ["reception-sign-stand", "受付の案内板スタンド8機種"], ["safety-walkway-setup", "工場の安全通路の幅と歩車分離"]],
+    articles: ["shop-entrance-change-sign"],
+  },
+  {
     title: "道路工事の仮設防護柵を手配", action: "仮設ガードレールを試算・相談",
     destination: "https://gc-anzen.com/products/temporary-guardrail#planner",
     related: [["temporary-guardrail-rental","3m・5m材の重量と工区別の本数"],["event-fence-rental-planning","イベント用の区画フェンスを選ぶ"],["safety-walkway-setup","工場の安全通路を見直す"]],
@@ -225,12 +249,14 @@ export function fieldGuide(slug: string) {
 
 // A specific follow-up question for this article, independent of the consultation topic.
 export const followUp: Record<string, [string, string]> = {
+  "work-zone-demarcation": ["factory-floor-line-tape", "工場の区画線の色とラインテープの巻数を確認する"],
   "color-cone-selection": ["pedestrian-barrier-rental", "車両と歩行者を分ける柵の選び方"],
   "temporary-guardrail-rental": ["pedestrian-barrier-rental", "歩車道分離柵と仮設ガードレールの違い"],
   "outdoor-worksite-portable-power": ["night-work-light-rental", "充電式の投光器を夜間工事で使う"],
   "construction-portable-power-selection": ["outdoor-cable-protector-rental", "通路を横切る配線を保護するには"],
   "night-work-light-rental": ["traffic-baton-battery-guide", "手持ちの誘導棒の電池とレンタル品を確認する"],
   "parking-lot-cone-placement": ["temporary-parking-guidance-signs", "入口と満車時の案内板を借りるには"],
+  "temporary-parking-guidance-signs": ["parking-lot-cone-placement", "駐車場の予約枠をコーンで区切る"],
   "pitaring-road-work-mat": ["temporary-guardrail-rental", "道路工事の仮設ガードレールを借りるときの確認事項"],
   "custom-construction-sign-order-guide": ["temporary-guardrail-rental", "歩道の切り替えで必要になる仮設防護柵の手配"],
   "safety-equipment-planning": ["temporary-guardrail-rental", "仮設ガードレールの見積もりを準備する"],
@@ -238,7 +264,7 @@ export const followUp: Record<string, [string, string]> = {
   "grinder-polishing-dust-control-mask-guide": ["grinder-spark-protection", "研削火花の飛散と落下を防ぐ用品を選ぶ"],
   "welding-shade-glass-number-selection": ["welding-spark-protection-sheet-selection", "溶接の火花養生を床・壁・階下ごとに確認する"],
   "construction-safety-supplies-order-checklist": ["one-person-leveling-rotary-laser-guide", "高さ出しに使う測量用品をそろえる"],
-  "temporary-parking-guidance-signs": ["parking-lot-cone-placement", "駐車場の予約枠をコーンで区切る"],
+
   "plastic-chain-vs-cone-bar": ["parking-lot-cone-placement", "区切る位置を図で選んで本数を調べる"],
   "heavy-duty-workbench-guide": ["clamping-kit-t-slot-selection-guide", "工作機械のT溝に合うクランピングキットを調べる"],
   "air-blow-automation-chip-mist-control": ["relay-knocker-rkv-rkd-selection-guide", "粉体がホッパーに付着する場合のリレーノッカー選び"],

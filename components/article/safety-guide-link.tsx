@@ -5,6 +5,7 @@ import { track } from "@vercel/analytics";
 import { safetyGuideUrl } from "@/lib/safety-guides";
 
 const sites: Record<string, string> = {
+  "gc-sign.com": "gc_sign",
   "gc-anzen.com": "gc_anzen",
   "www.gc-select.com": "gc_select",
   "store.shopping.yahoo.co.jp": "yahoo",

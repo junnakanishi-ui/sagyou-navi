@@ -6,7 +6,6 @@ import { SiteFooter } from "@/components/work/site-footer";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { AedLinks } from "@/components/article/aed-links";
 import { aedGuide as guide, aedRental, aedShop } from "@/lib/aed";
-import { QuoteBuilder } from "./quote-builder";
 import { SignCards } from "./signs";
 import "@/app/articles/safety-supplies-rental-guide/rental-guide.css";
 import "./guide.css";
@@ -53,7 +52,7 @@ const sheet = guide.path + "/aed-daily-check.pdf";
 const sections = [
   ["cost", "短期・長期の料金と延長条件"],
   ["bundle", "現場別にまとめて手配できる用品"],
-  ["quote", "見積もり依頼文を作る"],
+  ["quote", "貸出条件を確認する"],
   ["placement", "設置義務と置き場所の決め方"],
   ["check", "日常点検表をダウンロード"],
   ["signs", "AED看板・標識12点の比較"],
@@ -88,7 +87,7 @@ export default function Page() {
             <h1>工事現場のAEDレンタル<span>料金の見方と設置場所の決め方</span></h1>
             <p>工事現場でAEDを借りるなら、まず<strong>いつから必要か、どこに置くか、夜間も取り出せるか</strong>を確認します。グリーンクロスでは、全国の拠点を通じて、AEDと安全保安用品、熱中症対策品を一つの窓口で相談できます。</p>
             <SafetyGuideLink article={guide.slug} destination={aedRental} placement="hero-rental" className="rental-button">AEDレンタルの料金・納期を相談 ↗</SafetyGuideLink>
-            <div className="aed-shortcuts"><a href="#quote">見積もり依頼文を作る ↓</a><a href="#check">日常点検表を見る ↓</a></div>
+            <div className="aed-shortcuts"><a href="#quote">貸出条件を確認する ↓</a><a href="#check">日常点検表を見る ↓</a></div>
           </div>
           <SafetyGuideLink article={guide.slug} destination={aedRental} placement="hero-4134051001" className="aed-feature">
             <Image src={guide.thumbnail} width={800} height={800} alt="グリーンクロスのレンタル対応品 ZOLL AED Plus 本体" sizes="(max-width:859px) 72vw, 350px" preload />
@@ -145,15 +144,15 @@ export default function Page() {
           <aside className="rental-cta" data-aed-links="">
             <div><p className="rental-eyebrow">全国の工事現場・イベント会場へ</p>
               <h2>AEDを起点に、必要な用品をまとめて見積もり</h2>
-              <p>商品ページでAEDとコーン、バー、誘導灯、案内板などを選べます。暑さ指数計やスポットクーラーなど、選択肢にない品目は依頼文に書き添えてください。</p></div>
+              <p>商品ページでAEDとコーン、バー、誘導灯、案内板などを選べます。暑さ指数計やスポットクーラーなど、ほかの用品を一緒に借りられるかも確認できます。</p></div>
             <SafetyGuideLink article={guide.slug} destination={aedRental + "#together"} placement="bundle-main" className="rental-button">AEDと安全用品を一括見積もり ↗</SafetyGuideLink>
           </aside>
         </section>
 
         <section className="rental-section" id="quote">
-          <h2>AEDレンタルの見積もり依頼文を作る</h2>
-          <p>台数や工期が確定していなくても、分かる範囲で相談できます。AEDだけなら追加用品を選ばずにお使いください。納品先は市区町村までで十分です。個人名や連絡先は入力せず、相談先のフォームでお伝えください。</p>
-          <QuoteBuilder />
+          <h2>AEDの貸出条件と利用期間を確認する</h2>
+          <p>現場の休工日や夜間も含め、どの時間帯にどこから取り出せるかを確認します。返却日が変わる可能性があれば、延長時の費用や連絡期限も比べておきましょう。</p>
+          <SafetyGuideLink article={guide.slug} destination={aedRental} placement="equipment-detail" className="rental-button">AEDのレンタル内容を見る ↗</SafetyGuideLink>
         </section>
 
         <section className="rental-section" id="placement">

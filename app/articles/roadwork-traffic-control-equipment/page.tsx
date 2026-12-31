@@ -1,22 +1,9 @@
 import { Call, Compare, Example, NextGuide, Options, PlanningPage, planningMetadata } from "@/components/article/field-planning";
-import { Memo } from "@/components/article/field-planners";
 import { rail, RailConsult, roadSource } from "@/components/article/road-protection";
 
 const slug = "roadwork-traffic-control-equipment";
 const road = "/cases/road";
 export const metadata = planningMetadata(slug);
-
-const brief = [
-  "道路工事の保安用品をまとめてレンタルしたいです。",
-  "工事名・所在地（　）／規制図の図番・改訂日（　）",
-  "規制期間（　）／夜間も残す範囲（　）／切り替え日時（　）",
-  "仮設防護柵の指定（　）／出入口で分けた各区間の長さ（　）",
-  "看板・矢印板の種類と向き（　）／区画用品と付属品（　）",
-  "保安灯の色・取付先（　）／作業照明・電源（　）",
-  "使える手持ち品（　）／追加分の明細・未確定の品（　）",
-  "納品・回収の希望日時と場所（　）／荷下ろし・積込みの分担（　）",
-  "本体賃料、部材費、往復運搬費、工期延長時の条件を分けてご提示ください。",
-].join("\n");
 
 export default function Page() {
   return <PlanningPage slug={slug} wrapBefore="レンタル明細" heroAlt="コーンやフェンスなどを保管するグリーンクロスの倉庫"
@@ -79,7 +66,6 @@ export default function Page() {
         <p>グリーンクロスでは、全国の拠点を通じて道路工事の保安用品をまとめて相談できます。看板の製作、仮設ガードレールのレンタル、消耗品の購入が混在するときは、品目ごとに希望を書きます。貸出可否や納期は地域・日程・規格で変わります。</p>
         <p>依頼には共有できる範囲の図面を添えます。変更前の図面と取り違えないよう、図番と改訂日もメモに残します。雨で順延の可能性があれば、変更連絡の期限と、借りたまま延長する場合の費用も聞いておきましょう。</p>
         <div data-field-panel="" className="rounded-xl bg-emerald-50 px-4 pb-5">
-          <Memo text={brief}/>
           <div className="mt-4 flex flex-wrap gap-3">
             <Call slug={slug} placement="list" action={{href:road+"#quote",label:"道路工事の保安用品をまとめて相談"}}/>
             <Call slug={slug} placement="rail-only" action={{href:rail+"#planner",label:"仮設ガードレールの見積もりへ"}}/>

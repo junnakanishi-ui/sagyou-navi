@@ -1,4 +1,5 @@
 import { Buy, Call, Compare, Example, NextGuide, Options, PlanningPage, planningMetadata } from "@/components/article/field-planning";
+import { StockCards, tapes } from "@/components/article/stock-cards";
 import { RailConsult } from "@/components/article/road-protection";
 
 const slug = "safety-walkway-setup";
@@ -7,7 +8,7 @@ export const metadata = planningMetadata(slug);
 
 export default function Page() {
   return <PlanningPage slug={slug} wrapBefore="歩車分離" heroAlt="コーンと通路表示を使って歩行者の経路を示す例"
-    lead={<><strong>安全通路を作るときは、まず歩く人と車両の経路を分け、最も狭い場所で実際に通れる幅を測ります。</strong> 「80cm以上」という規定には適用範囲があります。台車のすれ違いやフォークリフトの旋回がある場所では、通るものと作業の内容から検討します。</>}
+    lead={<><strong>工場で「幅80cm以上」と定められているのは、機械と機械の間や、機械と他の設備の間に設ける通路です。</strong> 一般の屋内通路は用途に応じた幅が必要です。台車のすれ違いやフォークリフトの旋回がある場所では、通るものと作業の内容から検討します。</>}
     action={{href:aisles+"#crossing",label:"交差点・通路別に対策用品を探す"}}
     sections={[
       {id:"width",heading:"工場の安全通路は幅80cmでよい？ 法令の対象と測り方",body:<>
@@ -45,6 +46,13 @@ export default function Page() {
           {code:"jwb03p",name:"フォークリフト作業中",image:"JWB-03.webp",detail:"JWB-03P。縦200×横400mm。車両の作業を知らせる警告。",path:aisles+"#loading",label:"警告表示を見る"},
           {code:"brs606d",name:"関係者以外立入禁止",image:"reel-d.webp",detail:"BRS-606D。荷役中だけ閉鎖する入口に。両端の固定面を確認。",path:"/solutions/factory/barrier-reel#compare",label:"リールを比較"},
         ]}/>
+        <h3>線の色を変える前に、入口と途中で見失う場所を探す</h3>
+        <p>例えば、荷受け場で白い線が途切れた先に、資材置き場の白い枠と通路の白い線が並んでいると、初めて入る人には行き先が分かりません。入口に構内図、曲がる前に行き先、曲がった先にも同じ「歩行者通路」の文字を入れて、経路をたどれるか確かめます。</p>
+        <Call slug={slug} placement="floor-layout" action={{href:"https://gc-sign.com/guide/floor-sign#design",label:"床に入れる矢印・文字・色の組み合わせを見る"}}/>
+        <h3>補修する範囲に合わせてテープとL型の表示を選ぶ</h3>
+        <p>連続した境界を直すなら既存の線幅と色を照合します。台車の戻し位置だけを示す用途なら、四隅をL型で示す方法もあります。車輪が直接踏む箇所は製品の適合を確認します。</p>
+        <StockCards slug={slug} items={tapes.economy}/>
+        <NextGuide slug="factory-floor-line-tape">通路の寸法から33m巻と50m巻の必要数と余りを比べる</NextGuide>
         <Example><strong>ラインテープの必要量を計算する例</strong>
           <p>長さ36mの通路の両側に引くと72mです。両側に各2mの開口を1か所ずつ取ると、貼る長さは68m。33m巻を2巻では2m不足します。継ぎ目を作れる位置や予備分、手持ちの残りも確認しましょう。</p>
         </Example>

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ConsultationBrief } from "@/components/article/consultation-brief";
 import { GuideSection, SafetyGuide, safetyGuideMetadata } from "@/components/article/safety-guide";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { SAFETY_GUIDES } from "@/lib/safety-guides";
@@ -12,7 +11,7 @@ export const metadata = safetyGuideMetadata("camera");
 const sections = [
   ["power", "電源なし・Wi-Fiなしの違い"], ["before", "休工前の防犯チェックリスト"], ["retention", "録画の保存日数を計算"],
   ["choice", "電源・通信と機種の選び方"], ["record", "工事の定点撮影との違い"], ["handover", "夜間テストと当番の引き継ぎ"],
-  ["estimate", "短期レンタルの見積もりメモ"], ["faq", "よくある質問"],
+  ["estimate", "短期レンタルの費用"], ["faq", "よくある質問"],
 ] as const;
 const theftSource = { title: "国土交通省 関東地方整備局「工事現場等の盗難対策」", url: "https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000012.html" };
 const cameraPrivacySource = { title: "個人情報保護委員会「カメラに関するQ＆A」（PDF）", url: "https://www.ppc.go.jp/files/pdf/camera_QA.pdf" };
@@ -42,16 +41,6 @@ const models = [
     check: "休工中の通電、取付位置のLTE受信、契約の保存日数、当番の端末からの再生と書き出し。" },
 ] as const;
 
-const memo = `工事現場が休工になるため、資材置き場の監視カメラを相談したいです。
-・現場の市区町村／工事の種類：
-・受け取り希望日／設置テスト日／回収希望日：
-・無人になる日時／録画を確認し終える日時：
-・確認したい場所と目的（門扉の出入り・資材の搬出入など）：
-・休工中も使える電源／日照／携帯回線の状況：
-・常時録画／通知の要否／保存希望日数：
-・台数または未確定の範囲／取付場所の写真の有無：
-・年末年始など休業中の故障連絡・対応条件：
-本体・電源・通信録画・取付部材・配送回収を含む総額と、工期延長時の費用を確認したいです。`;
 
 export default function Page() {
   return <SafetyGuide guideKey="camera" sections={sections} sources={sources}
@@ -137,10 +126,9 @@ export default function Page() {
       <p>入口には防犯カメラが作動していることを表示し、録画を閲覧・書き出しできる人と削除の手順を決めておきます。休み明けは在庫・入出庫記録を照合し、確認が必要な時間帯は上書き前に保存します。返却前には貸出元とデータやアカウントの処理を確認します。 <a href={cameraPrivacySource.url}>個人情報保護委員会のカメラに関するQ＆A</a></p>
     </GuideSection>
 
-    <GuideSection id="estimate" number="見積もりの準備" title="短期レンタルで聞いておく費用と、コピーして使える相談メモ">
+    <GuideSection id="estimate" number="見積もりの準備" title="短期レンタルで比べたい本体・通信・設置の費用">
       <p>同じ1台でも、電源を借りるか、回線やクラウド録画が付くかで総額は変わります。本体・電源・通信と保存・取付部材・配送回収に分け、設置作業と年末年始のサポートの範囲も確認します。貸出期間が延びた場合の追加料金、録画データを取り出せる期限が分かると、工程変更にも対応しやすくなります。</p>
       <div className="rental-note-box"><h3>台数が未定でも伝わる相談の例</h3><p>「土木工事で使う仮設の資材置き場です。休工中は詰所の電源を落とします。門扉を通る搬出入を記録し、休み明けの棚卸し後に映像を確認したいです。現地写真を送れます。ソーラーの可否と、必要な保存期間を含めて見積もりをお願いします」</p></div>
-      <ConsultationBrief template={memo} />
       <SafetyGuideLink destination={guide.destination+"#planner"} article={guide.slug} placement="brief" className="rental-button">グリーンクロスで料金・在庫・納期を相談する ↗</SafetyGuideLink>
     </GuideSection>
   </SafetyGuide>;

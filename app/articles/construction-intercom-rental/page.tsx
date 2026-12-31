@@ -48,7 +48,7 @@ const ms = "https://bbtalkin.jp/features-ms/";
 
 const contents = [
   ["method", "交互通話と同時通話の使い分け"],
-  ["crew", "レンタル台数の試算・依頼文作成"],
+  ["crew", "レンタル台数と予備機の試算"],
   ["test", "地下や騒音のある現場での確認方法"],
   ["cost", "レンタル料金と購入費の比べ方"],
   ["shop", "CS2とMSの通販12セット比較"],

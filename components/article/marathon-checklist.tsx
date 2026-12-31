@@ -14,7 +14,6 @@ const ITEMS = [
 
 export function MarathonChecklist() {
   const [checked, setChecked] = useState<string[]>([]);
-  const [message, setMessage] = useState("");
   return (
     <div className="marathon-checklist">
       <p className="font-bold" aria-live="polite">確認済み：{checked.length} / {ITEMS.length}項目</p>
@@ -22,19 +21,8 @@ export function MarathonChecklist() {
       <ul>{ITEMS.map((item) => (
         <li key={item}><label><input type="checkbox" checked={checked.includes(item)} onChange={(event) => {
           setChecked((values) => event.target.checked ? [...values, item] : values.filter((value) => value !== item));
-          setMessage("");
         }} /><span>{item}</span></label></li>
       ))}</ul>
-      <button type="button" className="rental-button rental-button-dark" onClick={async () => {
-        const text = ITEMS.map((item) => `${checked.includes(item) ? "確認済" : "未確認"}：${item}`).join("\n");
-        try {
-          await navigator.clipboard.writeText(text);
-          setMessage("確認状況をコピーしました。打ち合わせ用のメモなどに貼り付けて使えます。");
-        } catch {
-          setMessage("自動コピーできませんでした。必要な項目を選択してコピーしてください。");
-        }
-      }}>確認状況をコピーする</button>
-      <p role="status" className="rental-note">{message}</p>
     </div>
   );
 }

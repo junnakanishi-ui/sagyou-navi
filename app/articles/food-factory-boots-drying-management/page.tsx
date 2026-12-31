@@ -1,3 +1,5 @@
+import { Call, NextGuide } from "@/components/article/field-planning";
+import { FaqJsonLd } from "@/components/article/scaffold";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -13,25 +15,19 @@ const heroImage = `/images/${slug}/food-factory-boots-drying-hero.webp`;
 const UTM =
   "utm_source=sagyou_navi&utm_medium=article&utm_campaign=food-factory-boots-drying-management";
 
-const title =
-  "食品工場の長靴乾燥を効率化｜乾かない・臭う問題と業務用長靴ドライヤー30・40・50足の選び方【2026年版】";
-const shortTitle = "食品工場の長靴乾燥を効率化";
-const description =
-  "食品工場で洗った長靴が乾かない、生乾き臭や共用長靴の管理に困る担当者へ。TRUSCO業務用長靴ドライヤー30・40・50足用の違い、三相200V、寸法、容量の選び方を解説します。";
+const title = "食品工場の長靴乾燥｜業務用ドライヤー30・40・50足の選び方";
+const shortTitle = "食品工場の長靴乾燥と必要足数";
+const description = "食品工場で洗った長靴が乾かない場合の水切りと保管、従業員と見学者の長靴が重なる時間の数え方。業務用長靴ドライヤー30・40・50足用の寸法や電源を比較します。";
 
 export const metadata: Metadata = {
-  title:
-    "食品工場の長靴乾燥を効率化｜業務用ドライヤー30・40・50足の選び方【2026年版】",
-  description,
+  title, description,
   alternates: { canonical: canonicalUrl },
   openGraph: {
-    title: "食品工場の長靴乾燥を効率化【2026年版】",
-    description: "乾かない・臭う問題と、業務用長靴ドライヤー30・40・50足の選び方。",
-    url: canonicalUrl,
+    title, description, url: canonicalUrl,
     siteName: "作業用品ナビ",
     type: "article",
     publishedTime: "2026-08-04",
-    modifiedTime: "2026-08-04",
+    modifiedTime: "2026-12-31",
     images: [
       {
         url: `${siteUrl}${heroImage}`,
@@ -43,8 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "食品工場の長靴乾燥を効率化【2026年版】",
-    description: "業務用長靴ドライヤー30・40・50足用の違いを解説。",
+    title, description,
     images: [`${siteUrl}${heroImage}`],
   },
 };
@@ -262,6 +257,10 @@ const checkItems = [
 
 const faqs = [
   {
+    q: "工場見学の人数も長靴ドライヤーの容量に含めますか？",
+    a: "見学者に貸し出した長靴を同じ機器で同時に乾かす分だけ加えます。専用通路から見学する人や、施設の許可のもとで使い捨てカバーのみを使う人は含めません。",
+  },
+  {
     q: "業務用長靴ドライヤーはどのような現場に向きますか？",
     a: "食品、食肉、水産、給食、薬品、清掃、農業など、長靴を高頻度で洗い、多数を次の勤務までに乾かす現場に向きます。",
   },
@@ -309,7 +308,7 @@ const articleJsonLd = {
   description,
   image: [`${siteUrl}${heroImage}`],
   datePublished: "2026-08-04",
-  dateModified: "2026-08-04",
+  dateModified: "2026-12-31",
   author: {
     "@type": "Organization",
     name: "作業用品ナビ編集部",
@@ -499,6 +498,7 @@ export default function Page() {
   return (
     <>
       <SiteHeader />
+      <FaqJsonLd faq={[...faqs]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -532,7 +532,7 @@ export default function Page() {
         <article className="mx-auto max-w-[850px] px-4 pb-16 sm:px-6">
           <header>
             <div className="inline-flex rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-900">
-              作業用品ナビ / 2026年8月4日更新
+              作業用品ナビ / 2026年12月31日更新
             </div>
             <h1 className={cls.h1}>{title}</h1>
             <P>
@@ -752,16 +752,15 @@ export default function Page() {
           </P>
 
           <H2 id="capacity">容量は同時乾燥足数で決める</H2>
-          <section className="mt-6 rounded-2xl bg-gray-900 p-6 text-white">
-            <p className="text-lg font-bold">購買時の目安</p>
-            <p className="mt-3 text-[24px] font-black leading-tight">
-              必要収納足数 ＝ ピーク時の同時乾燥足数 × 1.1～1.2
-            </p>
-            <p className="mt-3 text-[15px] leading-7 text-gray-100">
-              予備・来客・繁忙期への運用上の余裕です。
-              <strong>公式メーカー基準ではありません。</strong>
-            </p>
-          </section>
+          <div className="my-6 space-y-4 text-[17px] leading-8">
+            <h3 className="text-xl font-bold">見学者に貸す長靴と、従業員の長靴が重なる日は？</h3>
+            <p>全員の靴を朝に数えると、まだ乾いたままの貸出靴まで含めてしまいます。乾燥機に掛けた時刻と取り出した時刻を記録して、同時に何足あるかを確認しましょう。</p>
+            <p>例えば、14時に従業員28人の長靴を入れ、15時に見学者8人の長靴が戻ってきたとします。28足がまだ乾燥中なら計36足で、30足用には6足入りません。反対に、指定の見学通路だけを歩き、貸出長靴を使わなければ28足のままです。</p>
+            <p>見学者の入室条件は区画ごとに確認します。専用長靴が必要な場所で、乾燥機の空きがないことを理由に靴カバーで代用はできません。貸出分を分けて管理する決まりなら、機器ごとに数えます。</p>
+            <NextGuide slug="factory-visitor-shoe-covers">来客用の靴カバーを人数と使用回数から計算する</NextGuide>
+            <Call slug={slug} placement="covers" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=シューズカバー",label:"Yahoo!店で靴カバーのサイズと入数を確認する",shop:true}}/>
+          </div>
+          <p className="my-4 leading-8">以下は一度に乾かす足数に約1割の余裕をみて、収納足数を整数に切り上げた例です。メーカー基準ではありません。予備の欄には、同時に洗って乾かす分だけを含めます。</p>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             <div className="rounded-xl border border-gray-300 p-5">
               <h3 className="text-xl font-extrabold text-gray-900">

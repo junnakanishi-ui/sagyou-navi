@@ -6,6 +6,7 @@ export const deicerShop = "https://www.gc-select.com/collections/bokan2026-slip"
 type Topic = {
   title: string;
   action: string;
+  storeLabel?: string;
   destination: string;
   shop?: [string, string];
   related: [string, string][];
@@ -18,6 +19,38 @@ const coneShop: [string, string] = ["コーン用品", "https://www.gc-select.co
 const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
+  {
+    title: "トラックの荷台昇降設備", action: "1段と2段の寸法を比べる",
+    destination: "https://gc-anzen.com/products/kogu-kanamono/aluminum-truck-step#specs",
+    related: [["ladder-stepladder-difference", "脚立・踏み台・はしごの違い"], ["truck-bed-rain-protection-storage-sheet-guide", "荷台の雨対策とシート選び"], ["ratchet-belt-end-fittings", "荷締めベルトの端の形と長さ"]],
+    articles: ["truck-bed-step-selection"],
+  },
+  {
+    title: "現場の泥落とし用品", action: "本体と連結プレートの貸出情報を見る",
+    destination: "https://gc-anzen.com/products/kankyo-seibi/mud-step-os6036",
+    related: [["company-car-interior-cleaning-routine-guide", "社用車・作業車の車内清掃"], ["truck-bed-step-selection", "荷台はしごとトラックステップ"], ["100v-commercial-pressure-washer-selection", "100V高圧洗浄機の選び方"]],
+    articles: ["mud-removal-step-rental"],
+  },
+  {
+    title: "工場見学の案内看板", action: "工程説明パネルの見本を作る",
+    destination: "https://gc-sign.com/guide/factory-tour-sign#tool",
+    related: [["factory-visitor-shoe-covers", "工場見学の靴カバーと必要数計算"], ["event-queue-guidance-equipment", "イベント待機列の作り方"], ["factory-floor-line-tape", "工場の床のラインテープ"]],
+    articles: ["factory-tour-signage"],
+  },
+  {
+    title: "見学者用の靴カバー", action: "Yahoo!店で入数と価格を見る",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=シューズカバー",
+    related: [["factory-tour-signage", "工場見学の順路と看板の文例"], ["food-factory-boots-drying-management", "食品工場の長靴乾燥と必要足数"], ["event-queue-guidance-equipment", "イベント待機列の作り方"]],
+    articles: ["factory-visitor-shoe-covers"],
+  },
+  {
+    title: "荷締めベルトの種類", action: "Yahoo!店で品番を確認する",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=ベルト荷締機",
+    related: [["truck-bed-rain-protection-storage-sheet-guide", "荷台の雨対策とシート選び"], ["truck-bed-step-selection", "荷台はしごとトラックステップ"], ["truck-wheel-chock", "輪止めの選び方"]],
+    articles: ["ratchet-belt-end-fittings"],
+  },
   {
     title: "工事写真用の黒板・測量用品",
     action: "記入欄と板面を比べる",

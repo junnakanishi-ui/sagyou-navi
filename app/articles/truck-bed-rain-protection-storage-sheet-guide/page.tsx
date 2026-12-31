@@ -1141,6 +1141,19 @@ export default function Page() {
           荷締め用品は積荷の種類、重量、形状、車両、固定点などに応じて適切なものを選んでください。ロープの太さだけで一律に「この荷物まで固定できる」と判断するのは避けます。
         </P>
 
+        <H3>軽トラのシートゴムと荷締めベルトはどこに掛ける？</H3>
+        <P>雨よけシートの縁にある穴がハトメです。シートゴムでハトメを引いて端のばたつきを抑えても、下にある工具箱を車両に固定したことにはなりません。シートのハトメに荷締めの力を掛けず、車両の取扱説明書で積荷用の固定箇所を確認してください。</P>
+        <Example>
+          <strong>工具箱の上にシートを掛けたら、箱の角だけ擦れる場合</strong>
+          <p>シートゴムを強く引く前に、箱自体が動いていないか、荷締機の金具がシートを内側から押していないかを見ます。荷物の固定を確認した上で、角の保護やシートの余裕を見直します。</p>
+        </Example>
+        <P>荷台の固定環に掛けるベルトは、端が輪かフックかで取付方法が変わります。荷物を一周させて束ねるタイプとは分けて検討します。</P>
+        <div className="my-6 space-y-4">
+          <NextGuide slug="ratchet-belt-end-fittings">荷締めベルト15点を写真で比較。アイ・Jフック・エンドレスの違い</NextGuide>
+          <Call slug={SLUG} placement="ratchet" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=ベルト荷締機",label:"Yahoo!店でベルト荷締機の金具と幅を比べる",shop:true}}/>
+          <NextGuide slug="truck-bed-step-selection">シートを掛ける前に確認したい荷台への乗り降りと昇降ステップの選び方</NextGuide>
+        </div>
+
         <H3>9mmと12mmのKPトラックロープ</H3>
         <P>今回はユタカメイクのKPトラックロープを2サイズ取り上げます。</P>
         <Table>

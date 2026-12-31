@@ -1,6 +1,6 @@
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { StockCards, stands } from "@/components/article/stock-cards";
-import { Options } from "@/components/article/field-planning";
+import { Call, NextGuide, Options } from "@/components/article/field-planning";
 import Link from "next/link";
 import { SafetyGuide, GuideSection, GuideTable, GuideCta, safetyGuideMetadata } from "@/components/article/safety-guide";
 
@@ -47,6 +47,16 @@ export default function Page() {
         ["列が分かれる場所", "○○の待機列は、この先へ続きます", "続く先にも表示と案内担当を配置する計画にする"],
         ["受付終了時", "本日の当日受付は終了しました", "予約済みの人など、受付できる対象が残るか確認する"],
       ]} />
+      <h3>工場見学や時間指定の受付は「今、並ぶ人」を伝える</h3>
+      <p>予約者全員が同じ列に並ぶと、今から出発する班が後ろで待ち、次の班が受付前をふさいでしまいます。10時出発の班だけを呼ぶなら、受付台より手前で時間を案内します。</p>
+      <GuideTable caption="見学会の時刻別案内の文例" headers={["場所","案内文","切り替えるとき"]} rows={[
+        ["入口","10時の回は受付へ。10時30分の回は待合室でお待ちください","待合室の空きと、次に呼べる時刻を確認"],
+        ["受付前","10時の回　代表者の方のみお並びください","個別に本人確認が必要なら全員受付の案内に変更"],
+        ["受付の先","受付済みの方は青い旗のA班集合場所へ","班名と目印を同時に表示し、色だけに頼らない"],
+      ]}/>
+      <p>代表者だけで受け付けられる見学会の例です。団体のほかの人が待つ場所も決めておきます。呼び出しの際は入口と受付で同時に表示を替え、旧時刻の案内が片側だけに残らないようにします。</p>
+      <Call slug="event-queue-guidance-equipment" placement="tour" action={{href:"https://gc-sign.com/guide/factory-tour-sign#tool",label:"工場見学で使う工程説明パネルの見本を見る"}}/>
+      <NextGuide slug="factory-tour-signage">見学窓に班が重ならない出発間隔と、工程パネルの作り方</NextGuide>
       <h3>列が動く場所には手持ち、行き先が変わらない場所には自立式</h3>
       <p>物販の最後尾が壁沿いから通路側に移ると、最初の位置に置いたままの案内板が割り込みを招くことがあります。動く最後尾は担当者が持つ看板、受付の分岐は自立式、受付台には手続きの説明、と読む場所で分けます。</p>
       <p>例えば事前予約と当日券の2列を同時に運用するなら、最後尾は各列に1枚ずつ。入口の分岐に左右の案内を1面、各窓口に名称を1面ずつ出すと、合計5面です。さらに当日券だけ先に終了する場合は、「当日券は終了・予約の方は右へ」に替える面も必要です。</p>

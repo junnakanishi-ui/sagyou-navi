@@ -12,7 +12,7 @@ function Actions({ slug, compact = false }: { slug: string; compact?: boolean })
   const slot = compact ? "bar" : "next";
   const button = "inline-flex min-h-12 flex-1 items-center justify-center rounded-lg px-2 text-center text-[13px] font-bold leading-5 sm:px-5 sm:text-sm md:flex-none";
   return <div className="flex items-stretch gap-2">
-    <SafetyGuideLink article={slug} destination={topic.destination} placement={slot + "-consult"}
+    <SafetyGuideLink article={slug} destination={topic.destination} sponsored={!!topic.storeLabel} placement={slot + (topic.storeLabel ? "-store" : "-consult")}
       className={button + " bg-yellow-400 text-gray-950 hover:bg-yellow-300"}>
       {topic.action} ↗
     </SafetyGuideLink>
@@ -33,7 +33,7 @@ export function FieldNextSteps() {
   return <aside data-field-panel="" aria-label="次に役立つ記事と手配先" className="mx-auto max-w-6xl px-4 pb-12 pt-6 md:px-6">
     <div className="rounded-2xl bg-[#133f35] p-5 text-white md:p-8">
       {topic ? <>
-      <p className="text-sm font-semibold text-emerald-100">グリーンクロスの法人窓口{topic.shop && "・オンラインストア"}</p>
+      <p className="text-sm font-semibold text-emerald-100">{topic.storeLabel ?? ("グリーンクロスの法人窓口" + (topic.shop ? "・オンラインストア" : ""))}</p>
       <h2 className="mt-2 text-xl font-black leading-relaxed md:text-2xl">{topic.title}</h2>
       <div className="my-5"><Actions slug={slug} /></div>
       </> : <h2 className="mb-4 text-lg font-bold">あわせて読みたい記事</h2>}

@@ -1,3 +1,5 @@
+import { Call, NextGuide } from "@/components/article/field-planning";
+import { FaqJsonLd } from "@/components/article/scaffold";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,13 +12,11 @@ import productData from "./product-data.json";
 const SLUG = "company-car-interior-cleaning-routine-guide";
 const SITE_URL = "https://www.sagyou-navi.com";
 const CANONICAL = `${SITE_URL}/articles/${SLUG}`;
-const SEO_TITLE =
-  "社用車の車内清掃｜営業車・作業車を短時間で掃除するルールと道具【2026年】";
-const H1 =
-  "社用車の車内清掃を短時間で続けるには？営業車・作業車の砂・ホコリ対策と掃除ルール【2026年版】";
-const SHORT_TITLE = "社用車の車内清掃";
-const DESCRIPTION =
-  "社用車・営業車・作業車の車内清掃を短時間で続ける方法を解説。利用後1〜3分のリセット、週次・月次の清掃範囲、砂・土・シート隙間の掃除、各車両に常備する小型掃除機の選び方まで法人向けに整理します。";
+const SEO_TITLE = "社用車の車内清掃｜作業車の砂・泥対策と短時間で続く掃除ルール";
+const H1 = SEO_TITLE;
+const SHORT_TITLE = "社用車・作業車の車内清掃";
+const DESCRIPTION = "社用車の足元に残る砂や泥を減らすには？ 作業車に乗る前の泥落とし、利用後の清掃、シートの隙間やマットの掃除、小型掃除機の選び方を紹介します。";
+const UPDATED = "2026-12-31";
 const PUBLISHED = "2026-08-20";
 const IMG = (file: string) => `/images/articles/${SLUG}/${file}`;
 const EXT_REL = "nofollow sponsored noopener noreferrer";
@@ -151,6 +151,10 @@ const checkItems = [
 
 const faqs = [
   {
+    q: "現場帰りの作業車の足元が毎日泥だらけになるときは？",
+    a: "停車中に足元の泥がどこから付いたか確認します。靴底由来なら舗装された場所へ出るところで泥を落とし、汚れた道具からなら積み込み前に受け皿やケースに分けます。運転席のマットは車両指定の方法で固定します。",
+  },
+  {
     q: "社用車の車内清掃はどれくらいの頻度がよいですか？",
     a: "車両の利用頻度や現場環境によって異なります。この記事では「利用後の軽いリセット」「週次の標準清掃」「月次の確認」に分ける運用例を紹介しています。",
   },
@@ -216,7 +220,7 @@ export const metadata: Metadata = {
     url: CANONICAL,
     siteName: "作業用品ナビ",
     publishedTime: PUBLISHED,
-    modifiedTime: PUBLISHED,
+    modifiedTime: UPDATED,
     images: [
       {
         url: `${SITE_URL}${IMG("company-car-interior-quick-cleaning-hero.webp")}`,
@@ -242,7 +246,7 @@ const articleSchema = {
   mainEntityOfPage: CANONICAL,
   image: [`${SITE_URL}${IMG("company-car-interior-quick-cleaning-hero.webp")}`],
   datePublished: PUBLISHED,
-  dateModified: PUBLISHED,
+  dateModified: UPDATED,
   author: {
     "@type": "Organization",
     name: "作業用品ナビ編集部",
@@ -579,6 +583,7 @@ export default function Page() {
       <main className="mx-auto max-w-[850px] px-4 pb-16 pt-10 sm:px-6">
         <JsonLd data={articleSchema} />
         <JsonLd data={breadcrumbSchema} />
+        <FaqJsonLd faq={[...faqs]} />
 
         <nav aria-label="パンくず" className={`mb-5 ${cls.meta}`}>
           <Link href="/" className="underline underline-offset-4">
@@ -596,7 +601,7 @@ export default function Page() {
         <h1 className={cls.h1}>{H1}</h1>
         <div className={`mt-4 flex flex-wrap gap-x-5 gap-y-2 ${cls.meta}`}>
           <span>執筆：作業用品ナビ編集部</span>
-          <time dateTime={PUBLISHED}>公開・更新：2026年8月20日</time>
+          <time dateTime={UPDATED}>2026年12月31日更新</time>
         </div>
 
         <Figure
@@ -746,6 +751,14 @@ export default function Page() {
         </P>
 
         <H2 id="dirty-spots">営業車・作業車で汚れやすい6か所</H2>
+        <h3 className="mt-6 text-xl font-bold">作業車の砂や泥は、乗り込む前にどこまで落とせる？</h3>
+        <div className="my-5 space-y-4 text-[17px] leading-8">
+          <p>乗降口から運転席に靴の形で泥が続けば靴底、後席の足元だけに細かい砂がたまれば工具袋の底も確認します。午前中にきれいにした車が昼にはまた汚れているときは、帰庫後の清掃時間を延ばすより、積み込む前のひと手間が効くことがあります。</p>
+          <p>例えば現場事務所で靴を洗っても、駐車場まで未舗装なら靴底に土が付き直します。泥落としは車のすぐ脇に置かず、人と車が分かれた通路で、土の区間を抜けた所に置けるかを検討します。荷物を置いてから使える場所が便利です。</p>
+          <p>車内の清掃は安全な場所に停車し、車両の取扱説明書に従って行います。乾いた砂は吸い取り、濡れた泥は水分を拭き取ってから素材に合った方法で清掃します。足元の汚れ防止にマットを重ねるとペダル操作の妨げになることがあります。運転前に運転席用のマットがずれていないか、固定具が留まっているかを確認してください。</p>
+          <Call slug={SLUG} placement="mud" action={{href:"/products/kankyo-seibi/mud-step-os6036",label:"現場で借りられる泥落とし踏み台を見る"}}/>
+          <NextGuide slug="mud-removal-step-rental">玄関のマットと泥落とし踏み台を置く順番、必要な台数</NextGuide>
+        </div>
         <div className="my-6 grid gap-4 sm:grid-cols-2">
           {dirtySpots.map((spot) => (
             <article

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { Call, NextGuide, planningMetadata, planningSchema } from "@/components/article/field-planning";
 import {
   ArticleLayout,
   ArticleContent,
@@ -22,8 +22,6 @@ import {
 
 const SLUG = "ladder-stepladder-difference";
 
-const gcImageUrl = (id: string) => `/products/${id}.jpg`; // 外部URL禁止・ローカルのみ
-
 const buildUrl = (base: string, utmContent: string) => {
   const sep = base.includes("?") ? "&" : "?";
   return `${base}${sep}utm_source=sagyou_navi&utm_medium=referral&utm_campaign=2026_ladder_stepladder&utm_content=${utmContent}`;
@@ -38,24 +36,7 @@ const CART_LIST_URL =
 const PALLET_SEARCH_URL =
   "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=%E3%83%8F%E3%83%B3%E3%83%89%E3%83%91%E3%83%AC%E3%83%83%E3%83%88&view=grid";
 
-export const metadata: Metadata = {
-  title:
-    "はしごと脚立の違いとは？JIS・SG規格と「天板に乗ってはいけない」理由",
-  description:
-    "はしごと脚立の違い、脚立の天板に乗ってはいけない理由、JIS・SG・Aマークの見方を法人現場向けに解説。脚立・はしご・作業用踏台・足場台・手すり付き踏台の使い分けや、倉庫・工場・店舗での選定チェックリストも紹介します。",
-  alternates: {
-    canonical: `https://www.sagyou-navi.com/articles/${SLUG}`,
-  },
-  openGraph: {
-    url: "/articles/ladder-stepladder-difference",
-    title:
-      "はしごと脚立の違いとは？JIS・SG規格と「天板に乗ってはいけない」理由",
-    description:
-      "はしごと脚立の違い、脚立の天板に乗ってはいけない理由、JIS・SG・Aマークの見方を法人現場向けに解説。",
-    type: "article",
-    images: ["/ladder-stepladder-difference-hero.jpg"],
-  },
-};
+export const metadata = planningMetadata(SLUG);
 
 const LADDER_1STEP = [
   {
@@ -221,6 +202,10 @@ const RELATED: RelatedArticle[] = [
 
 const FAQ = [
   {
+    q: "脚立と踏み台の違いは高さだけでわかりますか？",
+    a: "高さだけでは判別できません。踏み台には天板に立つことを想定した製品があります。脚立の天板には立たず、使える段は製品の表示と説明書で確認します。上枠のある踏み台など、高さによる呼び分けに例外もあります。",
+  },
+  {
     q: "はしごと脚立の違いは何ですか？",
     a: "はしごは主に高い場所へ昇り降りするための道具で、脚立はA字に開いて自立させ、短時間の高所作業に使う道具です。はしご上で作業し続けたり、脚立の天板に乗ったりする使い方は避け、作業内容に合わせて踏台や足場台も検討します。",
   },
@@ -254,36 +239,15 @@ const FAQ = [
   },
 ];
 
-const articleJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline:
-    "はしごと脚立の違いとは？JIS・SG規格と「天板に乗ってはいけない」理由",
-  description:
-    "はしごと脚立の違い、脚立の天板に乗ってはいけない理由、JIS・SG・Aマークの見方を法人現場向けに解説。",
-  image: "https://www.sagyou-navi.com/ladder-stepladder-difference-hero.jpg",
-  datePublished: "2026-06-18",
-  author: {
-    "@type": "Organization",
-    name: "株式会社トレード",
-    url: "https://trade-sign.jp/",
-  },
-  publisher: {
-    "@type": "Organization",
-    name: "株式会社トレード",
-    url: "https://trade-sign.jp/",
-  },
-};
-
 export default function LadderStepladderDifferencePage() {
   return (
-    <ArticleLayout faq={FAQ} articleJsonLd={articleJsonLd}>
-      <Breadcrumb current="はしごと脚立の違い" />
+    <ArticleLayout faq={FAQ} articleJsonLd={planningSchema(SLUG)}>
+      <Breadcrumb current="脚立・踏み台・はしごの違い" />
       <ArticleHeader
         category="compare"
         readingTime={13}
-        title="はしごと脚立の違いとは？"
-        subtitle="JIS・SG規格と「天板に乗ってはいけない」理由"
+        title="脚立と踏み台の違いは？"
+        subtitle="はしごとの使い分けと天板に乗れる条件"
       />
       <HeroImage
         src="/ladder-stepladder-difference-hero.jpg"
@@ -292,39 +256,30 @@ export default function LadderStepladderDifferencePage() {
 
       <ArticleContent>
         <Lead>
-          はしごと脚立はどちらも高い場所に届くための道具ですが、使い方は同じではありません。はしごは主に昇降のために使う道具で、脚立は自立させて短時間の高所作業に使う道具です。ただし、脚立であっても天板に乗ったり、またがったり、身を乗り出したりすると、バランスを崩して転落するおそれがあります。
+          <strong>脚立と踏み台の違いを見分けるには、一番上の平らな部分「天板」に立って使える設計かを確認します。</strong>
+          脚立の天板には立たず、指定された段を使います。踏み台には天板を足場にできる製品があります。上の階や荷台へ移るのが目的なら、作業する場所に合った昇降設備を選びます。
         </Lead>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          法人現場では、「届けばよい」「いつも脚立を使っているから大丈夫」ではなく、作業内容に合わせて、はしご、脚立、作業用踏台、足場台、手すり付き踏台を選び分けることが大切です。この記事では、はしごと脚立の違い、JIS・SG・Aマークの見方、脚立の天板に乗ってはいけない理由、現場別の選び方を、購買担当者や安全担当者が社内共有しやすい形で整理します。
-        </p>
-
-        <ConclusionBox>
-          <strong>
-            結論：はしごと脚立の違いは、「昇降用か」「自立して作業する用具か」です。
-          </strong>
-          <ul className="mt-3 space-y-1">
-            <li>・はしごは、原則として高い場所へ昇り降りするための道具</li>
-            <li>・脚立は、自立させて短時間の高所作業に使う道具</li>
-            <li>
-              ・脚立の天板は、多くの製品で乗る・座る・またがる使い方が禁止されている
-            </li>
-            <li>
-              ・天板に乗ると、身体を支える点が少なくなり、バランスを崩しやすい
-            </li>
-            <li>
-              ・長時間作業、横移動がある作業、荷物を持つ作業は、脚立ではなく作業用踏台・足場台・手すり付き踏台を検討する
-            </li>
-            <li>
-              ・法人導入では、JIS・SG・Aマーク、最大使用質量、天板高さ、手すり、設置場所、作業内容を確認する
-            </li>
-          </ul>
-        </ConclusionBox>
-
+        <ArticleSection>
+          <H2>脚立と踏み台の境目は80cm？ 天板の表示を確認する理由</H2>
+          <p>
+            店頭で同じ3段に見えても、立てる位置は同じとは限りません。長谷川工業の<a className="underline" href="https://www.hasegawa-kogyo.co.jp/support/faq.php">製品の呼び分けに関する説明</a>では、家庭用の踏台の目安に、天板までの高さが80cm未満であることと、天板の広さを挙げています。上枠付きの場合は80cm以上でも踏台と呼ぶことがあります。
+          </p>
+          <p>
+            「80cmより低いから一番上に乗れる」とは判断できません。型式を調べ、本体ラベルや取扱説明書で使用できる上限の段を探します。ラベルが読めず型式も不明な場合は、確認が取れるまで使いません。
+          </p>
+          <ConclusionBox>
+            <strong>倉庫で棚のラベルを読みたいとき</strong>
+            <p>カタログの天板高さだけで比べると、実際に立てる段では文字に届かないことがあります。表示を読む位置に正面から近づけるか、指定の段に両足を置いたまま無理のない姿勢で読めるかを確認します。両手で箱を持つ作業には運搬機器を含めて別の方法を検討してください。</p>
+          </ConclusionBox>
+          <H3>トラックの荷台に上がる場合</H3>
+          <p>棚の前で立ち止まる作業と違い、荷台では最後の一歩で車両へ乗り移ります。あおりの上げ下げで掛ける位置が変わるため、車種に合うステップと手掛かりを確認しましょう。</p>
+          <div className="my-5 space-y-4">
+            <Call slug={SLUG} placement="truck-step" action={{href:"/products/kogu-kanamono/aluminum-truck-step#specs",label:"荷台用の1段・2段ステップを比べる"}}/>
+            <NextGuide slug="truck-bed-step-selection">あおりの厚さと荷台までの高さを測る方法</NextGuide>
+          </div>
+        </ArticleSection>
         <ArticleSection>
           <H2>はしごと脚立の違いとは？</H2>
-          <ConclusionBox>
-            はしごは「昇降」のための道具、脚立は「自立して短時間作業する」ための道具という違いを押さえるのが出発点です。
-          </ConclusionBox>
           <ArticleFigure
             src="/ladder-stepladder-platform-comparison.jpg"
             alt="はしご・脚立・踏み台・足場台の違いを並べて比較するイメージ"

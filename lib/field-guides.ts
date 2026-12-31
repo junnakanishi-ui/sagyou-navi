@@ -19,6 +19,36 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "作業台の工具と収納用品", action: "手工具の取扱品を見る",
+    destination: "https://gc-anzen.com/products/kogu-kanamono#g1",
+    related: [["workbench-tool-organization","作業台に戻しやすい工具整理"],["socket-12kaku-6kaku-sashikomikaku","6角・12角と差込角の違い"],["roller-cabinet-trusco","引き出し付きの工具収納を選ぶ"]],
+    articles: ["socket-holder-rail"],
+  },
+  {
+    title: "整備工場の備蓄と車載品", action: "油液処理キットの中身を比較",
+    destination: "https://gc-anzen.com/products/kankyo-seibi/oil-spill-kit#specs",
+    related: [["kerosene-tank-selection-guide","屋外灯油タンクの容量と寸法"],["truck-wheel-chock","整備車の輪止めの品番を選ぶ"],["factory-floor-line-tape","工場の床の区画とラインテープ"]],
+    articles: ["oil-absorbent-mat-selection"],
+  },
+  {
+    title: "搬入口の荷役用品", action: "輪止めの仕様と品番を見る",
+    destination: "https://gc-anzen.com/solutions/parking/tire-stopper#compare",
+    related: [["warehouse-delivery-reception-sign","納品受付と待機場所の看板例"],["truck-bed-rain-protection-storage-sheet-guide","トラックの荷台シートを選ぶ"],["oil-absorbent-mat-selection","整備場の油吸着材を選ぶ"]],
+    articles: ["truck-wheel-chock"],
+  },
+  {
+    title: "物流倉庫の案内と番号板", action: "搬入口の看板を写真で見る",
+    destination: "https://gc-sign.com/enterprise/logistics-signs#approach",
+    related: [["truck-wheel-chock","荷役時に使う輪止めの違い"],["safety-walkway-setup","歩行者通路とフォークリフトの交差点"],["parking-block-sticker","来客区画と契約区画を分ける"]],
+    articles: ["warehouse-delivery-reception-sign"],
+  },
+  {
+    title: "区画と入口を一緒に案内", action: "駐車場看板の表示例を見る",
+    destination: "https://gc-sign.com/services/production/parking-signs#choices",
+    related: [["parking-lot-cone-placement","予約枠をコーンで確保する方法"],["warehouse-delivery-reception-sign","納品車と来客の案内を分ける"],["temporary-parking-guidance-signs","臨時駐車場の誘導看板"]],
+    articles: ["parking-block-sticker"],
+  },
+  {
     title: "工場の床面表示と通路の区画", action: "通路の表示用品を写真で比較",
     destination: "https://gc-anzen.com/solutions/factory-aisles#tape",
     related: [["safety-walkway-setup", "工場の安全通路の幅と歩車分離"], ["shop-entrance-change-sign", "改装中の入口案内と看板"], ["exhibition-booth-sign-size", "展示会1小間の看板と配置例"]],
@@ -249,6 +279,11 @@ export function fieldGuide(slug: string) {
 
 // A specific follow-up question for this article, independent of the consultation topic.
 export const followUp: Record<string, [string, string]> = {
+  "socket-12kaku-6kaku-sashikomikaku": ["socket-holder-rail", "手持ちのソケットをレールに整理する"],
+  "grease-gun-pump-guide": ["oil-absorbent-mat-selection", "整備場に置く油吸着材の違い"],
+  "warehouse-safety-shoes": ["warehouse-delivery-reception-sign", "荷受け時の受付と歩行ルートを分けるには"],
+  "hand-lift-precautions": ["truck-wheel-chock", "搬入車の輪止めを車種別に確認する"],
+  "pipe-protector-parking-column-guard": ["parking-block-sticker", "来客用の車止めシールを寸法で選ぶ"],
   "work-zone-demarcation": ["factory-floor-line-tape", "工場の区画線の色とラインテープの巻数を確認する"],
   "color-cone-selection": ["pedestrian-barrier-rental", "車両と歩行者を分ける柵の選び方"],
   "temporary-guardrail-rental": ["pedestrian-barrier-rental", "歩車道分離柵と仮設ガードレールの違い"],

@@ -1,4 +1,5 @@
 import { Call, Compare, Example, NextGuide, Options, PlanningPage, planningMetadata } from "@/components/article/field-planning";
+import { parking, Products } from "@/components/article/workplace-products";
 import { ConePlanner } from "@/components/article/field-planners";
 import { coneParts, coneRental, cones } from "@/lib/field-products";
 
@@ -20,6 +21,14 @@ export default function Page() {
         ]} />
         <p>台座の角やバーの端が車路に出ていないか、隣の枠で乗り降りできるかを見ます。車いすの乗降スペースや避難経路を保管場所に使わないようにします。敷地前の公道や歩道に私物を置いて場所を確保することは避けてください。</p>
         <Example><strong>「駐車禁止」と「予約車専用」は伝わり方が違います。</strong><p>工場見学なら「見学者専用　受付は正面玄関へ」。納品車を迎えるなら「荷下ろし専用　到着時は守衛室へ」。対象と到着後の行動まで書くと、入口で行き先を尋ねる時間を減らせます。</p></Example>
+      </> },
+      { id: "permanent", heading: "来客用の表示は毎朝コーンを出す？ 車止めに貼る？", body: <>
+        <p>同じ4区画を毎日来客用にするなら、固定の表示にすると、来客のたびにコーンを移動する手間が減ります。一方、4区画のうち午前中だけ1区画を予約車用にする場合は、その枠だけ予約表示付きのコーンを使う方法があります。</p>
+        <p>既存の車止めに縦75×横300mmの表示面があれば、次の4枚入りで4区画に1枚ずつ、または2区画の左右に貼れます。入庫してしまうと見えにくい低い位置なので、遠くから行き先を示す入口看板と使い分けます。</p>
+        <Products slug={slug} group="visitors"/>
+        <NextGuide slug="parking-block-sticker">車止めの貼れる面を測り、必要なシール枚数を計算する</NextGuide>
+        <Call slug={slug} action={{href:parking+"#choices",label:"入口の矢印や専用駐車場の看板例を見る"}} placement="parking-sign"/>
+        <NextGuide slug="warehouse-delivery-reception-sign">来客と納品車が同じ門から入る場合の案内文例</NextGuide>
       </> },
       { id: "count", heading: "コーンとバーは何本？ 出入口を空けた配置を図で試す", body: <>
         <p>一直線にバーを3本つなぐならコーンは4本です。同じ3本を「2本の列」と「1本の列」に分けると、端が増えるのでコーンは5本。別々の場所で1本ずつ使うなら6本になります。</p>

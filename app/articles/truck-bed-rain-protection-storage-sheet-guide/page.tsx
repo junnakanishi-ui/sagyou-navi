@@ -1,3 +1,6 @@
+import { FaqJsonLd } from "@/components/article/scaffold";
+import { Call, Example, NextGuide } from "@/components/article/field-planning";
+import { delivery, Products, steps, tire } from "@/components/article/workplace-products";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,6 +17,7 @@ const ARTICLE_TITLE =
 const DESCRIPTION =
   "軽トラ・平ボディの荷台で工具や資材を雨から守る方法を解説。アルミ製BOX、トラックシート、ロープ、補修材の役割分担とサイズ選び、雨水がたまる失敗、法人車両での標準化まで実務目線で整理します。";
 const PUBLISHED = "2026-08-09";
+const UPDATED = "2026-12-31";
 const CAMPAIGN =
   "utm_source=sagyou_navi&utm_medium=article&utm_campaign=truck_bed_rain_protection";
 const IMG = (file: string) => `/images/articles/${SLUG}/${file}`;
@@ -54,7 +58,7 @@ export const metadata: Metadata = {
     url: CANONICAL,
     siteName: "作業用品ナビ",
     publishedTime: PUBLISHED,
-    modifiedTime: PUBLISHED,
+    modifiedTime: UPDATED,
     images: [
       {
         url: `${SITE_URL}${IMG("truck-bed-rain-protection-hero.jpg")}`,
@@ -80,7 +84,7 @@ const articleSchema = {
   mainEntityOfPage: CANONICAL,
   image: [`${SITE_URL}${IMG("truck-bed-rain-protection-hero.jpg")}`],
   datePublished: PUBLISHED,
-  dateModified: PUBLISHED,
+  dateModified: UPDATED,
   author: { "@type": "Organization", name: "作業用品ナビ編集部", url: SITE_URL },
   publisher: { "@type": "Organization", name: "作業用品ナビ", url: SITE_URL },
 };
@@ -103,7 +107,7 @@ const breadcrumbSchema = {
 const faqs = [
   {
     q: "軽トラなら「軽トラック用」のシートを買えば、サイズ確認は不要ですか？",
-    a: "不要とは言えません。荷台の実寸だけでなく、荷物をどの高さまで積むか、どこからシートを掛けるかで必要寸法が変わります。購入前に普段の積載状態を再現して測る方が確実です。",
+    a: "「軽トラック用」とあってもサイズの確認は必要です。荷台の実寸だけでなく、荷物をどの高さまで積むか、どこからシートを掛けるかで必要寸法が変わります。購入前に普段の積載状態を再現して測る方が確実です。",
   },
   {
     q: "アルミ製BOXなら、雨ざらしでも中身は濡れませんか？",
@@ -129,7 +133,7 @@ const faqs = [
     q: "アルインコ BXA065GR・135GR・150GRは何を基準に選べばよいですか？",
     a: "収納したい工具量だけでなく、BOXを置いた後に残したい荷台スペースで選びます。容量は121L、242L、271Lと増えますが、本体幅も大きくなります。荷台実寸を測り、普段の資材が積める余白を残してください。",
   },
-] as const;
+];
 
 const tocItems = [
   { id: "quick-guide", label: "困りごと別の使い分け" },
@@ -524,6 +528,7 @@ export default function Page() {
       <main className="mx-auto max-w-[850px] px-4 pb-16 pt-10 sm:px-6">
         <JsonLd data={articleSchema} />
         <JsonLd data={breadcrumbSchema} />
+        <FaqJsonLd faq={faqs} />
 
         <nav aria-label="パンくず" className={`mb-5 ${cls.meta}`}>
           <Link href="/" className="underline underline-offset-4">
@@ -541,7 +546,7 @@ export default function Page() {
         <h1 className={cls.h1}>{ARTICLE_TITLE}</h1>
         <div className={`mt-4 flex flex-wrap gap-x-5 gap-y-2 ${cls.meta}`}>
           <span>執筆：作業用品ナビ編集部</span>
-          <time dateTime={PUBLISHED}>公開・更新：2026年8月9日</time>
+          <time dateTime={UPDATED}>2026年12月31日更新</time>
         </div>
 
         <Figure
@@ -589,7 +594,7 @@ export default function Page() {
           </p>
         </AnswerBox>
 
-        <H2 id="quick-guide">先に整理｜荷台の困りごとごとに、使う用品は変わる</H2>
+        <H2 id="quick-guide">雨から守るのは工具か、荷台全体か？ 用品の使い分け</H2>
         <Table>
           <thead>
             <tr>
@@ -848,6 +853,14 @@ export default function Page() {
         <P>
           ここで迷いやすいのがサイズです。今回の商品群だけでも、軽トラック、1t、2t、2t平張、2tWキャブ、2tロング、4tと複数があります。
         </P>
+
+        <H3>平張りから高積みに変えるときの測り方</H3>
+        <Example>
+          <strong>荷物の上面が幅1.6mで、左右に各30cmの側面がある場合</strong>
+          <p>上面と側面に沿って覆うだけでも、0.3＋1.6＋0.3＝2.2mになります。端を固定する位置までの距離、角の出っ張りやシートの重なりはまだ含まれていません。幅2.2mの商品で足りるという意味ではありません。</p>
+        </Example>
+        <P>買い替えなら、今あるシートの左右どちらがどれだけ届かないかを確認します。幅が足りていても、前方に工具箱を追加した分だけ荷台の前後で足りなくなる場合があります。安全に確認できる位置から、荷物の高いところを通る長さと、前後の固定位置を照合しましょう。</P>
+        <Call slug={SLUG} placement="truck-step" action={{href:steps+"#specs",label:"シート掛け作業で使う荷台用の昇降具を見る"}}/>
 
         <H3>車格・積み方別のシート早見表</H3>
         <P>
@@ -1388,7 +1401,19 @@ export default function Page() {
           さらに、同じ車格の車両ではできるだけ標準商品をそろえておくと、予備シートや補修材を共用しやすくなります。
         </P>
 
-        <H2 id="mistakes">ありがちな失敗を、購入前に潰しておく</H2>
+        <div className="my-8 space-y-5">
+          <H3>雨の日の納品で、一緒に点検しておきたい車載品</H3>
+          <P>納品先でシートを外す場所と、受付待ちの駐車場所が違う場合があります。出発前に待機場所と作業可能な位置を確認し、到着時にすぐ使う輪止めは、シートを外さないと取り出せない場所に積み込まないようにします。</P>
+          <P>社用車へまとめて配るときは、荷台シートの寸法と輪止めの車両区分を別に記録します。以下はゴム製のひも付き2個組です。小は2t車以下用、大は4t車以下用という製品表記で、適合は型式やタイヤ、納入先の指定も確認してください。</P>
+          <Products slug={SLUG} group="pairs"/>
+          <Call slug={SLUG} placement="wheel" action={{href:tire+"#compare",label:"車載用の輪止めを車両区分と品番で探す"}}/>
+          <NextGuide slug="truck-wheel-chock">輪止めの単品と2個組の違い、営業所での補充数を見る</NextGuide>
+          <P>受け入れ側で雨天時のシート外し場所を変更する場合は、最初に立ち寄る受付と、荷下ろし場所の両方に表示を出します。待機車両で案内が隠れないかも確認しましょう。</P>
+          <Call slug={SLUG} placement="dock" action={{href:delivery+"#visibility",label:"物流倉庫の看板が車両で隠れるときの対策を見る"}}/>
+          <NextGuide slug="warehouse-delivery-reception-sign">納品受付と待機場所を伝える看板の文例</NextGuide>
+        </div>
+
+        <H2 id="mistakes">荷台用品を買う前に確認したい失敗例</H2>
 
         <H3>「軽トラ用」と書いてあるので荷台を測らなかった</H3>
         <P>

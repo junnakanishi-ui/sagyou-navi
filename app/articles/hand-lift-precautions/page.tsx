@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { Call, NextGuide, planningMetadata, planningSchema } from "@/components/article/field-planning";
 import Link from 'next/link';
 import {
   ArticleLayout,
@@ -17,19 +19,7 @@ import { buildUrl } from '@/lib/product-links';
 
 const SLUG = 'hand-lift-precautions';
 
-export const metadata = {
-  alternates: { canonical: "/articles/hand-lift-precautions" },
-  openGraph: {
-    type: "article",
-    title: "ハンドリフトの注意点｜事故を防ぐ使い方とハンドパレット・ハンドリフターの選び分け",
-    url: "/articles/hand-lift-precautions",
-    images: ["/images/articles/hand-lift-safety-hero.jpg"],
-  },
-  title:
-    'ハンドリフトの注意点｜事故を防ぐ使い方とハンドパレット・ハンドリフターの選び分け',
-  description:
-    'ハンドリフト使用時の注意点を、荷崩れ・過積載・足元事故・坂道・段差・急操作など現場目線で解説。ハンドパレットとハンドリフターの違い、台車との使い分け、法人導入時のチェックリストまで整理します。',
-};
+export const metadata = planningMetadata(SLUG);
 
 // ── UTMヘルパー：一覧リンクは buildUrl（lib/product-links）経由。商品カードは ProductGrid が付与。
 
@@ -118,20 +108,9 @@ const FAQ: FaqItem[] = [
   { q: '手動と電動ハンドパレットはどう選べばよいですか？', a: '使用頻度が少なく移動距離も短い場合は手動で足りることがあります。重量物の移動回数が多い、長距離移動が多い、作業者の負担を下げたい場合は電動タイプも選択肢になります。' },
 ];
 
-const breadcrumbJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://www.sagyou-navi.com/' },
-    { '@type': 'ListItem', position: 2, name: '倉庫・物流', item: 'https://www.sagyou-navi.com/' },
-    { '@type': 'ListItem', position: 3, name: 'ハンドリフトの注意点' },
-  ],
-};
-
 export default function Page() {
   return (
-    <ArticleLayout faq={FAQ}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+    <ArticleLayout faq={FAQ} articleJsonLd={planningSchema(SLUG)}>
       <Breadcrumb current="ハンドリフトの注意点" />
       <ArticleHeader
         category="guide"
@@ -145,6 +124,7 @@ export default function Page() {
       />
 
       <ArticleContent>
+        <p className="mb-4 text-sm text-gray-600">作業用品ナビ編集部　<time dateTime="2026-12-31">2026.12.31</time> 更新</p>
       <p className="mb-4 leading-relaxed">
         倉庫や工場、店舗バックヤードで重量物を動かすときに便利なハンドリフト。手作業での持ち上げを減らせる一方で、使い方を誤ると荷崩れ、足元の接触、パレット破損、腰への負担、周囲との衝突につながることがあります。
       </p>
@@ -193,7 +173,8 @@ export default function Page() {
       </p>
 
       <figure className="mb-4">
-        <img
+        <Image
+          width={1000} height={625} sizes="(max-width: 850px) 95vw, 820px"
           src="/記事画像/hand-pallet-lifter-cart-difference.jpg"
           alt="ハンドパレット・ハンドリフター・運搬台車の違いを比較するイメージ"
           className="w-full rounded-xl object-cover"
@@ -258,7 +239,8 @@ export default function Page() {
       </p>
 
       <figure className="mb-4">
-        <img
+        <Image
+          width={1000} height={625} sizes="(max-width: 850px) 95vw, 820px"
           src="/記事画像/hand-lift-floor-slope-risk.jpg"
           alt="ハンドリフト使用前に床面や段差を確認する作業者"
           className="w-full rounded-xl object-cover"
@@ -306,7 +288,8 @@ export default function Page() {
       </p>
 
       <figure className="mb-4">
-        <img
+        <Image
+          width={1000} height={563} sizes="(max-width: 850px) 95vw, 820px"
           src="/記事画像/hand-pallet-safe-operation.jpg"
           alt="ハンドパレットを安全に操作する倉庫作業者"
           className="w-full rounded-xl object-cover"
@@ -327,12 +310,18 @@ export default function Page() {
         <li>「走行に必要な最低限の高さ」が基本</li>
       </ul>
 
-      <h3 className="mt-6 mb-2 text-lg font-semibold text-gray-900">通路幅と曲がり角を確認する</h3>
-      <ul className="mb-4 list-disc space-y-1 pl-5 text-sm">
-        <li>パレット幅＋作業者の逃げ場を確保</li>
-        <li>曲がり角・出入口・搬入口は接触リスクが高い</li>
-        <li>死角がある場所は声掛けやミラーも検討</li>
+      <h3 className="mt-6 mb-2 text-lg font-semibold text-gray-900">ハンドリフトが曲がるときの通路幅と死角を確認する</h3>
+      <p className="mb-4 leading-8">直線を通れる荷物が、同じ幅の直角の曲がり角を通れるとは限りません。パレットから張り出す荷物、ハンドルを振る範囲、操作者の足元の空間を合わせて見ます。機種ごとに取扱説明書や仕様表の旋回半径、直角通路幅が想定するパレット寸法も確認しましょう。</p>
+      <p className="mb-4 leading-8">例えば出荷待ちの荷物で通路が狭くなると、普段は通れる角でも曲がりきれず、作業者が棚とハンドルの間に挟まれるおそれがあります。通行を始める前に、仮置きの位置を直すか別の経路を選びます。荷物を動かしながら隙間に体を入れて確かめるのは危険です。</p>
+      <ul className="mb-4 list-disc space-y-2 pl-5">
+        <li>交差点の手前で止まり、左右の通路から来る人や搬送車を確認できるか見ます。</li>
+        <li>積荷で前方が隠れるときは、作業を止めて経路や誘導方法を責任者と見直します。</li>
+        <li>常設の棚で死角が残るときは、人と荷物の経路を分け、ミラーも補助として検討します。</li>
       </ul>
+      <div className="my-5 space-y-4">
+        <Call slug={SLUG} placement="mirror" action={{href:"/solutions/factory/indoor-mirror#compare",label:"倉庫の曲がり角に合うミラーの写真と寸法を見る"}}/>
+        <NextGuide slug="factory-indoor-safety-mirror">T字路と十字路で違う、停止位置からの死角の調べ方</NextGuide>
+      </div>
 
       <h3 className="mt-6 mb-2 text-lg font-semibold text-gray-900">床面・段差・傾斜を確認する</h3>
       <ul className="mb-4 list-disc space-y-1 pl-5 text-sm">
@@ -347,7 +336,8 @@ export default function Page() {
       </p>
 
       <figure className="mb-4">
-        <img
+        <Image
+          width={1000} height={563} sizes="(max-width: 850px) 95vw, 820px"
           src="/記事画像/manual-lift-table-height-adjustment.jpg"
           alt="ハンドリフターで作業台の高さに荷物を合わせる工場作業のイメージ"
           className="w-full rounded-xl object-cover"
@@ -421,7 +411,8 @@ export default function Page() {
       </p>
 
       <figure className="mb-4">
-        <img
+        <Image
+          width={1000} height={563} sizes="(max-width: 850px) 95vw, 820px"
           src="/記事画像/hand-lift-purchasing-checklist.jpg"
           alt="ハンドリフト導入前のチェックリストを確認する購買担当者"
           className="w-full rounded-xl object-cover"
@@ -473,7 +464,8 @@ export default function Page() {
 
       <h3 className="mt-6 mb-2 text-lg font-semibold text-gray-900">足元事故対策に安全靴・プロテクティブスニーカー</h3>
       <figure className="mb-4">
-        <img
+        <Image
+          width={1000} height={563} sizes="(max-width: 850px) 95vw, 820px"
           src="/記事画像/hand-lift-safety-shoes-foot-protection.jpg"
           alt="ハンドリフト作業時に安全靴で足元を保護するイメージ"
           className="w-full rounded-xl object-cover"

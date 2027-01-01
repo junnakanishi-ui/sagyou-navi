@@ -296,6 +296,16 @@ export default function WorkbenchToolOrganizationPage() {
         </div>
 
         <ArticleSection>
+          <H2>壁面に移す工具は、手前に出る寸法で選ぶ</H2>
+          <Lead>スパナを引き出しから壁に移すとき、工具の本数が収まるかだけを見ていると、下に置いた測定器に手が当たることがあります。壁から測定器までの奥行きが100mmなら、奥行148mmの金具は48mm張り出します。奥行30mmの立吊り型なら、横幅を使う代わりに手前を広く残せます。</Lead>
+          <Lead>パネルの穴の形と間隔を確認し、一番大きい工具を外す動きを試します。柄を持ち上げて棚に当たる場合は、上下の列を入れ替えてみてください。</Lead>
+          <NextGuide slug="punching-panel-tool-hooks">スパナ・ペンチ・ドライバー用のフック12点を寸法で比較する</NextGuide>
+          <Call slug={SLUG} placement="bench-spanner-234709" action={{href:"https://item.rakuten.co.jp/signcity2024/234709/",shop:true,label:"楽天市場店でスパナを上下に並べるSF-SPFを見る"}}/>
+          <H3>コードは固定してよい束と、毎回ほどく束を分ける</H3>
+          <Lead>移動する工具のコードを片付けるたびに使い捨てバンドを切るなら、巻物用フックや繰り返し開けられるバンドが候補です。配線をまとめる場合は、外周とバンドを通す穴の幅を測ってから選びます。</Lead>
+          <NextGuide slug="outdoor-cable-tie-size">直径50mmの束に届く結束バンドを最大結束径で探す</NextGuide>
+        </ArticleSection>
+        <ArticleSection>
           <H2>作業台まわりの工具整理でよくある悩み</H2>
           <ConclusionBox>
             散らかる・探す時間が出る・戻らない・人によって置き方が違う、の4つが代表的な悩みです。

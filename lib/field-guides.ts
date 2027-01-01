@@ -20,6 +20,38 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "トラロープの太さと長さ", action: "ロープと支柱をまとめて選ぶ",
+    destination: "https://gc-anzen.com/products/kogu-kanamono/tora-rope#support",
+    related: [["parking-lot-cone-placement","予約枠のコーン配置"],["work-zone-demarcation","作業区画の分け方"]],
+    articles: ["tora-rope-parking-length"],
+  },
+  {
+    title: "のぼりの採寸と設置", action: "店先での立て方と製作の流れを見る",
+    destination: "https://gc-sign.com/guide/nobori-flag#order",
+    related: [["store-sunshade-banner-length","日除け幕の長さ"],["temporary-parking-guidance-signs","駐車場の案内板"]],
+    articles: ["nobori-pole-size"],
+  },
+  {
+    title: "除草機と飛び石対策", action: "機材と取付条件を確認する",
+    destination: "https://gc-anzen.com/products/kogu-kanamono/super-calmer-pro#decide",
+    related: [["work-zone-demarcation","作業範囲の区切り方"],["sl-standing-sign-board-selection-guide","SL看板の寸法"]],
+    articles: ["grass-cutting-parking-stones"],
+  },
+  {
+    title: "結束バンドの寸法比較", action: "サインシティで耐候性タイプを探す",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=結束バンド%20耐候性",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["nobori-pole-size","のぼりの留め方"],["tora-rope-parking-length","区画用ロープの選び方"]],
+    articles: ["outdoor-cable-tie-size"],
+  },
+  {
+    title: "作業台の工具フック", action: "パネル用の工具フックを探す",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=パンチングパネル%20フック",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["workbench-tool-organization","工具の置き場所"],["socket-holder-rail","ソケットホルダー"]],
+    articles: ["punching-panel-tool-hooks"],
+  },
+  {
     title: "コーンベースの内径と重さ", action: "2kgと4kgの仕様を見る",
     destination: "https://gc-anzen.com/products/color-cone/cone-base#specs",
     related: [["parking-lot-cone-placement", "駐車場の配置"], ["color-cone-selection", "コーンの種類"]],

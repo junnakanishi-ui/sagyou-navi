@@ -1,3 +1,4 @@
+import { Call, NextGuide } from "@/components/article/field-planning";
 import { RailConsult } from "@/components/article/road-protection";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -60,6 +61,7 @@ export const metadata: Metadata = {
     description:
       "プラチェーンとコーンバーの違いを、駐車場・通路・工事現場・イベント・立入禁止エリアの用途別に解説。直線区画に向くコーンバー、長距離や曲線導線に向くプラチェーンの選び方を整理します。",
     type: "article",
+    publishedTime: "2026-06-18", modifiedTime: "2027-01-01",
     images: ["/images/articles/plastic-chain-cone-bar-selection-hero.jpg"],
   },
 };
@@ -230,7 +232,7 @@ const FAQ = [
   },
 ];
 
-const articleJsonLd = {
+const articleDetails = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline:
@@ -240,6 +242,7 @@ const articleJsonLd = {
   image:
     "https://www.sagyou-navi.com/images/articles/plastic-chain-cone-bar-selection-hero.jpg",
   datePublished: "2026-06-18",
+  dateModified: "2027-01-01",
   author: {
     "@type": "Organization",
     name: "株式会社トレード",
@@ -250,6 +253,18 @@ const articleJsonLd = {
     name: "株式会社トレード",
     url: "https://trade-sign.jp/",
   },
+};
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [articleDetails, {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      ["トップ", "/"], ["記事一覧", "/articles"], ["プラチェーンとコーンバーの違い", "/articles/" + SLUG],
+    ].map(([name, url], i) => ({
+      "@type": "ListItem", name, position: i + 1, item: "https://www.sagyou-navi.com" + url,
+    })),
+  }],
 };
 
 export default function PlasticChainVsConeBarPage() {
@@ -268,26 +283,13 @@ export default function PlasticChainVsConeBarPage() {
       />
 
       <ArticleContent>
+        <p className="text-sm text-muted-foreground"><time dateTime="2027-01-01">2027.01.01</time> 更新</p>
         <Lead>
-          駐車場や工事現場、イベント会場、倉庫の通路などで一時的にエリアを区切るとき、よく使われるのがプラチェーンとコーンバーです。
+          搬入口を朝だけ閉じるなら、外して横に置けるコーンバーが便利です。柱を回り込んで受付まで列を作るなら、曲がり角で向きを変えられるプラチェーンが候補になります。
         </Lead>
         <LeadMuted>
-          どちらもカラーコーンと組み合わせて使える区画用品ですが、向いている場所は少し違います。コーンバーは、コーンとコーンの間をまっすぐ・はっきり区切りたいときに便利です。一方、プラチェーンは、長い距離や曲線の導線、人の流れをやわらかく誘導したい場所に向いています。
+          迷ったら、人や車を通すために毎回どこを開けるか決めましょう。長い区間でも、出入口の1か所だけはバーにすると、チェーン全体を外さずに済みます。
         </LeadMuted>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          この記事では、プラチェーンとコーンバーの違いを、駐車場・通路・工事現場・イベント・立入禁止エリアの用途別に整理します。法人の購買担当者や現場責任者が必要な用品を選びやすいよう、色・長さ・ジョイント・保管方法・熱中症対策まで含めて解説します。
-        </p>
-
-        <div className="my-8 rounded-lg border-2 border-primary/40 bg-primary-light px-5 py-4 text-base leading-relaxed">
-          <p className="font-bold text-foreground">
-            Q. プラチェーンとコーンバー、どっちを買えばいい？
-          </p>
-          <p className="mt-2 text-foreground">
-            <strong>A.</strong>{" "}
-            短く直線で区切るならコーンバー、長く柔軟に区切るならプラチェーンです。駐車場の1〜2区画封鎖や搬入口にはコーンバー、イベント会場や施設通路の長い・曲線の導線にはプラチェーンが向きます。迷ったら「短く直線＝バー」「長く自由＝チェーン」で判断します。
-          </p>
-        </div>
-
         <div className="my-8 rounded-lg border-l-4 border-blue-500 bg-blue-50 px-5 py-4 text-base leading-relaxed text-foreground">
           <strong>
             結論：短く直線で区切るならコーンバー、長く柔軟に区切るならプラチェーン。
@@ -433,6 +435,11 @@ export default function PlasticChainVsConeBarPage() {
           <Lead>
             複数台分や長い境界をコーンバーだけでつなぐと本数が増え、持ち運び・保管が大変になります。こうした場合はプラチェーンを必要な長さで使うと柔軟に区画できます。
           </Lead>
+          <H3>チェーンを掛ける部品とロープを通すフックの違い</H3>
+          <Lead>チェーンの端をコーンに掛けるならコーンリング、鎖を途中で延ばすならジョイントです。輪の内側に相手の部品が入るか、開閉する部分を手袋で扱えるかを見ます。黄黒のロープを張る場合は、ロープ径と留め具の形を別に確認します。</Lead>
+          <Lead>たとえば外周に長い区間が2本あれば、延長の合計が同じでも端は4つです。入口を開けたときに外したチェーンを置く場所、ロープをまとめておく場所も、通路の外に確保しましょう。</Lead>
+          <NextGuide slug="tora-rope-parking-length">黄黒ロープを何本に切り分けられるか計算する</NextGuide>
+          <Call slug={SLUG} placement="chain-hook-162931" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/162931.html",shop:true,label:"ロープを使う場合のコーン用フック TRF-GNを見る"}}/>
           <H3>駐車場では「見えること」と「倒れにくいこと」も大事</H3>
           <Lead>
             屋外駐車場では、夜間の視認性や風での転倒対策も重要です。詳しくは

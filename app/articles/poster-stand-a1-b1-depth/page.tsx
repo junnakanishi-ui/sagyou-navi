@@ -68,6 +68,11 @@ export default function Page() {
           ["040110","A1 ロウ片面・銀","PGSK-A1LKS","屋内用。幅644×奥行395×高さ980mm。"],
         ]}/>
         <p>屋外用でも枠の隙間から水が入ることがあります。掲載の屋外用品はポスター側にも耐水加工が必要です。重りの種類や設置方法は各製品の指示に従い、強風時は早めに屋内へ撤収します。道路にはみ出す位置を避け、敷地や施設の管理者に設置条件を確認してください。</p>
+        <h3>脚を広げる場所がない店先なら、壁や軒も候補に</h3>
+        <p>店先の奥行きが40cmでも、奥行き395mmのロウタイプを置いたときの余りは5mmです。扉の動きや重りを考えると、寸法が収まるだけで置けるとは限りません。毎日変える価格は窓面に、長く使う店名は壁に掲げる幕に、と分ける方法もあります。</p>
+        <p>日除け幕を斜めに張ると、ひもや重石が足元の場所を使います。奥行きが限られるなら、垂直に下げる場合も含めて、横から見た出幅を比べてください。</p>
+        <Call slug={slug} placement="banner" action={{href:"https://gc-sign.com/guide/storefront-banner#what",label:"店先に合わせて幕の取り付け例を見る"}}/>
+        <NextGuide slug="store-sunshade-banner-length">日除け幕の出幅から丈を求める方法と、既存の幕の交換</NextGuide>
         <NextGuide slug="reception-sign-stand">受付に置く小さな案内板ならA3とA4の高さを比較する</NextGuide>
         <Call slug={slug} placement="install" action={{href:guide+"#contact",label:"店頭と壁面を合わせた案内看板の製作・施工を相談する"}}/>
       </>},

@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { Call, NextGuide, planningSchema } from "@/components/article/field-planning";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -22,6 +24,8 @@ export const metadata: Metadata = {
     description:
       "サイドハンドル台車とは、台車の横側にハンドルが付いた長尺物・箱物の運搬に便利な台車です。グランカートのサイレントタイプ・通常タイプ、板物搬送台車イタチ、カルティオやバーディワゴンとの使い分けを現場別に解説します。",
     type: "article",
+    publishedTime: "2026-07-04",
+    modifiedTime: "2027-01-01",
     images: [`${ARTICLE_IMG}/hero.jpg`],
   },
 };
@@ -326,7 +330,7 @@ function ProductCard({ item }: { item: Item }) {
       className="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:shadow-md"
     >
       <div className="aspect-square w-full overflow-hidden bg-gray-50">
-        <img
+        <Image width={320} height={320} sizes="(min-width: 768px) 245px, 45vw"
           src={productImage(imgId)}
           alt={item.name}
           loading="lazy"
@@ -369,7 +373,7 @@ function ProductThumbLink({ id, href }: { id: string; href: string }) {
       rel="nofollow noopener noreferrer"
       className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white p-1.5 transition hover:shadow-sm"
     >
-      <img
+      <Image width={48} height={48}
         src={productImage(id)}
         alt=""
         loading="lazy"
@@ -390,14 +394,10 @@ function H3({ children }: { children: ReactNode }) {
   return <h3 className={cls.h3}>{children}</h3>;
 }
 
-function ArticleImg({ src, alt }: { src: string; alt: string }) {
+function ArticleImg({ src, alt, hero = false }: { src: string; alt: string; hero?: boolean }) {
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      className="my-6 w-full rounded-lg"
-    />
+    <Image src={src} alt={alt} width={1000} height={563} sizes="(min-width: 1152px) 1120px, 96vw"
+      preload={hero} className="my-6 h-auto w-full rounded-lg" />
   );
 }
 
@@ -430,12 +430,13 @@ export default function Page() {
           選び方ガイド
         </span>
 
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(planningSchema(SLUG)) }} />
         <h1 className={cls.h1}>
           サイドハンドル台車とは？長尺物・箱物を運びやすいグランカート・板物搬送台車の選び方
         </h1>
 
         <p className="mb-6 text-sm text-gray-500">
-          公開日：2026年7月4日／約13分で読めます
+          公開日：2026年7月4日／2027年1月1日更新／約13分で読めます
         </p>
 
         <div className="my-8 rounded-lg border border-gray-300 bg-gray-100 p-5 leading-relaxed">
@@ -445,7 +446,7 @@ export default function Page() {
           </p>
         </div>
 
-        <ArticleImg
+        <ArticleImg hero
           src={`${ARTICLE_IMG}/hero.jpg`}
           alt="サイドハンドル台車で長尺の箱物を運搬するイメージ"
         />
@@ -500,6 +501,12 @@ export default function Page() {
             </tbody>
           </table>
         </div>
+
+        <H2>横に持ち手が欲しいのか、台車ごと横へ動かしたいのか</H2>
+        <p className={cls.body}>サイドハンドルは押し手の位置を表します。横にハンドルが付いていても、固定輪があれば真横に動かしやすいとは限りません。長い荷物が通常のハンドルに当たるときは押し手の位置を、棚の下から箱を引き出して脇へ寄せるときはキャスターの構成を確認します。</p>
+        <p className={cls.body}>たとえば棚の下に箱を台車ごと残すなら、箱の高さに荷台の高さを足します。棚下のすき間が小さくても、ハンドルを外せば入るとは限りません。毎回押して戻る場合には、空の状態でも扱いやすいハンドルの位置を優先します。</p>
+        <Call slug={SLUG} placement="dolly" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/160341.html",label:"棚下で使う4輪自在の平台車 MP-500Jを確認する",shop:true}}/>
+        <NextGuide slug="flat-dolly-caster-selection">平台車の4輪自在と固定輪付き、荷台寸法とセット数を比べる</NextGuide>
 
         <H2>サイドハンドル台車が向いている現場</H2>
         <H3>倉庫・物流現場｜長尺商品や大きな箱のピッキングに</H3>

@@ -20,6 +20,39 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "夜間工事の保安灯", action: "取付金具とレンタル品を見る",
+    destination: "https://gc-anzen.com/products/hoan-light#decision",
+    related: [["tankan-barricade-rental-count","単管バリケードの台数"],["roadwork-traffic-control-equipment","交通規制の資材"],["sl-standing-sign-board-selection-guide","SL看板のサイズ"]],
+    articles: ["hoan-light-cone-pipe-holder"],
+  },
+  {
+    title: "社用車の社名・ロゴ", action: "車種別の製作・施工方法を見る",
+    destination: "https://gc-sign.com/guide/vehicle-sign#methods",
+    related: [["window-sign-inside-outside","窓の内貼りと外貼り"],["cutting-sheet-squeegee-felt","切り文字用のスキージー"]],
+    articles: ["company-car-magnet-sticker"],
+  },
+  {
+    title: "六角棒レンチの収納", action: "KBZ-6Kの寸法と価格を見る",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/221258.html",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["magnetic-tool-hooks-kobanzame","マグネット式工具掛け"],["socket-holder-rail","ソケットホルダーの選び方"],["caliper-bore-hole-pitch","ノギスで寸法を測る"]],
+    articles: ["hex-key-holder-sizes"],
+  },
+  {
+    title: "散水ホースの交換部品", action: "内径12〜15mm用の仕様を見る",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/232895.html",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["hose-reel-20m-30m-50m-chigai","ホースリールの長さ選び"],["caliper-bore-hole-pitch","内径・外径の測り方"]],
+    articles: ["hose-connector-inner-outer-diameter"],
+  },
+  {
+    title: "測定箇所に合うノギス", action: "デジタルノギスの種類を見る",
+    destination: "https://www.gc-select.com/search?q=ノギス",
+    storeLabel: "グリーンクロスセレクト",
+    related: [["tape-measure-width-selection","コンベックスの幅選び"],["hex-key-holder-sizes","六角レンチの二面幅"],["hose-connector-inner-outer-diameter","散水ホースの内径と外径"]],
+    articles: ["caliper-bore-hole-pitch"],
+  },
+  {
     title: "単管バリケードの手配", action: "貸出品とパイプの長さを見る",
     destination: "https://gc-anzen.com/products/barricade/tankan-barricade#stand",
     related: [["work-zone-demarcation","作業区画の設置"],["temporary-guardrail-rental","仮設ガードレールの違い"]],

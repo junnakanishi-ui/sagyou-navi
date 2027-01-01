@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { StockCards } from "@/components/article/stock-cards";
+import { Call, NextGuide } from "@/components/article/field-planning";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -22,13 +25,13 @@ const IMG = {
 export const metadata: Metadata = {
   title: "ホースリール20m・30m・50mの違い｜業務用の長さ・内径・材質の選び方",
   description:
-    "ホースリールは20m・30m・50mのどれを選ぶかを冒頭で即答。必要長さの測り方、ホース内径と水量、長さと水圧の関係、樹脂・金属・ステンレス、フルカバーとオープンドラム、ホース付きと本体のみ、手巻き・自動巻きまでを実務フローで解説します。",
+    "ホースリール20m・30m・50mの違いを、工場や建設現場での使用例で比較。蛇口側と散水側の長さの測り方、内径と水量、材質、コネクターの適合、本体だけを購入する場合の巻取可能長を解説します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
     url: "/articles/hose-reel-20m-30m-50m-chigai",
-    title: "ホースリール20m・30m・50mの違い｜工場・現場で失敗しない選び方",
+    title: "ホースリール20m・30m・50mの違い｜業務用の長さ・内径・材質の選び方",
     description:
-      "ホースリールは20m・30m・50mのどれを選ぶかを冒頭で即答。必要長さの測り方、ホース内径と水量、長さと水圧の関係、樹脂・金属・ステンレス、フルカバーとオープンドラム、ホース付きと本体のみ、手巻き・自動巻きまでを実務フローで解説します。",
+      "ホースリール20m・30m・50mの違いを、工場や建設現場での使用例で比較。蛇口側と散水側の長さの測り方、内径と水量、材質、コネクターの適合、本体だけを購入する場合の巻取可能長を解説します。",
     type: "article",
     images: [IMG.hero],
   },
@@ -55,24 +58,15 @@ type P = {
 };
 
 // ===== 20m =====
-const P_SFTR20S: P = { code: "SFTR20S", name: "TOYOX トヨフィットSリール SFTR20S（20m）", short: "TOYOX SFTR20S（20m）", img: "ta051619-sftr20s.jpg", url: R("ta051619-sftr20s/"), badge: "20m／樹脂・取り回し重視", use: "20m前後で足りる中小規模の工場・現場の散水", solves: "取り回しの軽さと必要長さのバランスをとりたいとき", check: "ホース内径・使用圧力・接続ねじ・ノズル付属（要確認）" };
 const P_RFC320GY: P = { code: "RFC320GY", name: "タカギ リフトメタル RFC320GY", short: "タカギ RFC320GY", img: "ta051865-rfc320gy.jpg", url: R("ta051865-rfc320gy/"), badge: "20m前後／金属フレーム", use: "持ち運び・段差移動のある現場", solves: "本体の堅牢さと可搬性を両立したいとき", check: "ホース全長・内径・使用圧力・付属（要確認）" };
-const P_R320WS: P = { code: "R320WS", name: "タカギ オーロラWASH R320WS", short: "タカギ オーロラWASH R320WS", img: "ta051852-r320ws.jpg", url: R("ta051852-r320ws/"), badge: "20m前後／洗浄向け", use: "車両・床の洗浄を伴う散水", solves: "洗浄用途で使いたいとき", check: "ホース全長・内径・ノズル・使用圧力（要確認）" };
-const P_FHEXN20W: P = { code: "FHEXN20W", name: "IRIS フルカバーホースリールEX 20M FHEXN20W", short: "IRIS フルカバーEX 20M", img: "ta051374-fhexn20w.jpg", url: R("ta051374-fhexn20w/"), badge: "20m／樹脂フルカバー", use: "屋外でホースを保護したい散水", solves: "ホースの日射・汚れを抑えたいとき", check: "フルカバーでも屋外放置は避ける・内径・付属（要確認）" };
 const P_RT220CG: P = { code: "RT220CG", name: "タカギ マーキュリーIIツイスター20m RT220CG", short: "タカギ マーキュリーIIツイスター20m", img: "ta051869-rt220cg.jpg", url: R("ta051869-rt220cg/"), badge: "20m／樹脂", use: "一般的な散水・取り回し重視", solves: "ねじれを抑えて扱いたいとき", check: "内径・使用圧力・ノズル付属（要確認）" };
 const P_RC1220GY: P = { code: "RC1220GY", name: "タカギ BOXY NEXT 20m RC1220GY", short: "タカギ BOXY NEXT 20m", img: "ta051859-rc1220gy.jpg", url: R("ta051859-rc1220gy/"), badge: "20m／ボックス型", use: "省スペースで保管したい散水", solves: "設置・保管をすっきりさせたいとき", check: "内径・使用圧力・付属（要確認）" };
-const P_THR20X: P = { code: "THR20X", name: "TRUSCO ハイスペックホースリール20m THR20X", short: "TRUSCO THR20X（20m）", img: "ta046537-thr20x.jpg", url: R("ta046537-thr20x/"), badge: "20m／大流量タイプ", use: "水量を確保したい工場の散水・洗浄", solves: "しっかりした水量で使いたいとき", check: "内径・使用圧力・ホース/ノズル付属（オレンジブックで要確認）" };
 const P_SSA20J: P = { code: "SSA20J", name: "ハタヤ 大口径オールステンレス蛇腹ホースリール20m SSA20J", short: "ハタヤ SSA20J（20m・ステンレス）", img: "ta051884-ssa20j.jpg", url: R("ta051884-ssa20j/"), badge: "20m／ステンレス・大口径", use: "屋外・水まわりで錆に配慮したい大流量散水", solves: "腐食に配慮しつつ大口径で使いたいとき", check: "ステンレスも環境で錆びる・内径・使用圧力（要確認）" };
 
 // ===== 30m =====
-const P_SFTR30S: P = { code: "SFTR30S", name: "TOYOX トヨフィットSリール SFTR30S（30m）", short: "TOYOX SFTR30S（30m）", img: "ta051620-sftr30s.jpg", url: R("ta051620-sftr30s/"), badge: "30m／樹脂・距離と管理性", use: "30m前後の距離が要る中規模施設", solves: "距離と取り回しのバランスをとりたいとき", check: "内径・使用圧力・接続ねじ・付属（要確認）" };
-const P_R330TBR: P = { code: "R330TBR", name: "タカギ タフブラウン30m R330TBR", short: "タカギ タフブラウン30m", img: "ta051853-r330tbr.jpg", url: R("ta051853-r330tbr/"), badge: "30m／樹脂・堅牢", use: "屋外の中距離散水", solves: "タフに使える30mが欲しいとき", check: "内径・使用圧力・付属（要確認）" };
 const P_RC330TNB: P = { code: "RC330TNB", name: "タカギ オーロラBOXYツイスター RC330TNB", short: "タカギ オーロラBOXYツイスター30m", img: "ta051862-rc330tnb.jpg", url: R("ta051862-rc330tnb/"), badge: "30m／ボックス型", use: "省スペース保管の中距離散水", solves: "ねじれを抑えつつ収納したいとき", check: "内径・使用圧力・付属（要確認）" };
 const P_RC1330BR: P = { code: "RC1330BR", name: "タカギ BOXY NEXT 30m RC1330BR", short: "タカギ BOXY NEXT 30m", img: "ta051860-rc1330br.jpg", url: R("ta051860-rc1330br/"), badge: "30m／ボックス型", use: "保管性重視の中距離散水", solves: "設置・保管をすっきりさせたいとき", check: "内径・使用圧力・付属（要確認）" };
-const P_R330ZE: P = { code: "R330ZE", name: "タカギ オーロラZERO 30m R330ZE", short: "タカギ オーロラZERO 30m", img: "ta051854-r330ze.jpg", url: R("ta051854-r330ze/"), badge: "30m／樹脂", use: "一般的な30m散水", solves: "扱いやすい30mが欲しいとき", check: "内径・使用圧力・付属（要確認）" };
-const P_FHEXN30W: P = { code: "FHEXN30W", name: "IRIS フルカバーホースリールEX 30M FHEXN30W", short: "IRIS フルカバーEX 30M", img: "ta051761-fhexn30w.jpg", url: R("ta051761-fhexn30w/"), badge: "30m／樹脂フルカバー", use: "屋外でホースを保護したい中距離散水", solves: "ホースの露出を抑えたいとき", check: "フルカバーでも屋外放置は避ける・内径・付属（要確認）" };
 const P_RT330CG: P = { code: "RT330CG", name: "タカギ マーキュリーツイスター30m RT330CG", short: "タカギ マーキュリーツイスター30m", img: "ta051870-rt330cg.jpg", url: R("ta051870-rt330cg/"), badge: "30m／樹脂", use: "ねじれを抑えたい中距離散水", solves: "取り回しよく30mを使いたいとき", check: "内径・使用圧力・付属（要確認）" };
-const P_THR30X: P = { code: "THR30X", name: "TRUSCO ハイスペックホースリール30m THR30X", short: "TRUSCO THR30X（30m）", img: "ta046538-thr30x.jpg", url: R("ta046538-thr30x/"), badge: "30m／大流量タイプ", use: "水量を確保したい中距離の工場散水・洗浄", solves: "30mで水量も確保したいとき", check: "内径・使用圧力・ホース/ノズル付属（オレンジブックで要確認）" };
 
 // ===== 10〜15m・自動巻き =====
 const P_SWR415P: P = { code: "SWR415P", name: "TRIENS 水用ホースリール ガン付 15m SWR415P", short: "TRIENS SWR415P（15m・ガン付）", img: "ta051894-swr415p.jpg", url: R("ta051894-swr415p/"), badge: "15m／自動巻き・ガン付", use: "定位置での短距離散水・洗浄", solves: "自動巻きで手早く収納したいとき", check: "使用圧力・ガン仕様・接続規格（要確認）" };
@@ -82,17 +76,16 @@ const P_CEJN14: P = { code: "CEJN-14m", name: "CEJN 水用ホースリール14m 
 
 // ===== 40〜50m・大型 =====
 const P_HLA0NY: P = { code: "HLA0NY", name: "ハタヤ テツノホースリール40m用 本体のみ HLA0NY", short: "ハタヤ HLA0NY（40m用・本体のみ）", img: "ta051785-hla0ny.jpg", url: R("ta051785-hla0ny/"), badge: "40m用／本体のみ（ホースなし）", use: "長距離・広範囲で本体を選びたい現場", solves: "適合ホースを別途選んで構成したいとき", check: "ホース別売・適合ホース径/長さ・接続（要確認）" };
-const P_THR50X: P = { code: "THR50X", name: "TRUSCO ハイスペックホースリール50m THR50X", short: "TRUSCO THR50X（50m）", img: "ta046539-thr50x.jpg", url: R("ta046539-thr50x/"), badge: "50m／大流量タイプ", use: "大型施設・広範囲の散水・洗浄", solves: "50mの長距離を水量確保して使いたいとき", check: "内径・使用圧力・ホース/ノズル付属・本体重量（オレンジブックで要確認）" };
 const P_WS1550: P = { code: "WS1550", name: "HARAX ホース付ホースリール マキ太郎 WS1550", short: "HARAX マキ太郎 WS1550", img: "ta051915-ws1550.jpg", url: R("ta051915-ws1550/"), badge: "大型／ホース付（要確認）", use: "屋外の広範囲散水", solves: "広い範囲へ届かせたいとき", check: "正式な巻取長・ホース付属・適合ホース径（要確認）" };
 const P_LL: P = { code: "SUPER-REEL-LL", name: "IRIS スーパーリールLL 50m", short: "IRIS スーパーリールLL 50m", img: "ta051488-ll.jpg", url: R("ta051488-ll/"), badge: "50m／大型", use: "広範囲の屋外散水", solves: "50mクラスで広くカバーしたいとき", check: "巻取長・ホース付属・使用圧力（要確認）" };
 const P_SBF0N: P = { code: "SBF0N", name: "ハタヤ 大型業務用ホースリール SBF0N", short: "ハタヤ SBF0N（大型業務用）", img: "ta051876-sbf0n.jpg", url: R("ta051876-sbf0n/"), badge: "大型業務用／本体（付属要確認）", use: "大型施設の業務用散水", solves: "業務用の大型リールが欲しいとき", check: "巻取長・ホース付属・適合ホース径（要確認）" };
 
 // ===== ホースなし・特殊 =====
-const P_553700: P = { code: "553700", name: "KAKUDAI 業務用ホースドラム 553-700", short: "KAKUDAI 553-700（本体のみ）", img: "ta051719-553700.jpg", url: R("ta051719-553700/"), badge: "本体のみ（ホースなし）", use: "ホースを選んで構成したい業務用途", solves: "既存/指定ホースを使って構成したいとき", check: "ホース別売・適合ホース径/長さ・接続ねじ（要確認）" };
 const P_HSP12MS: P = { code: "HSP12MS", name: "OKS 高圧ホースリール 手動巻移動スタンド型 HSP12MS", short: "OKS HSP12MS（高圧・移動式）", img: "ta051792-hsp12ms.jpg", url: R("ta051792-hsp12ms/"), badge: "高圧用／移動式（※一般散水用ではない）", use: "高圧機器の高圧ホースの取り回し・移動", solves: "高圧ホースを整理して移動したいとき", check: "一般散水用に使わない・高圧ホースの耐圧・接続金具・巻取寸法（要確認）" };
 
 // ---- FAQ（画面表示とJSON-LDの単一ソース）----
 const faqs: { q: string; a: string }[] = [
+  { q: "蛇口からリールまでの短いホースも20mに含まれますか？", a: "仕様表で本体側ホースと蛇口側ホースの長さがどのように示されているか確認します。リールを置く場所から散水先までの距離と、蛇口からリールまでの距離を別々に測ります。" },
   { q: "ホースリールは20mと30mのどちらを選べばよいですか？", a: "蛇口から最遠点までの実際の動線を測り、設備・車両・柱を回り込む距離と2〜3m程度の作業余裕を足して判断します。合計が20m前後なら20m、25〜30m前後なら30mが目安です。長さだけでなく内径・水量・本体重量も確認します。" },
   { q: "30mと50mはどう選び分けますか？", a: "回り込みと余裕を含めた必要長さが30m前後に収まるなら30m、40〜50mに及ぶ大型施設・広範囲なら50mが候補です。50mは水圧低下・巻き取り負担・保管サイズが増えるため、必要な範囲に対して過剰でないかを確認します。" },
   { q: "ホースは長ければ長いほどよいですか？", a: "長いほどよいわけではありません。長いホースは水圧が下がりやすく、巻き取りが重く、保管スペースも大きくなります。必要な長さに余裕を少し足す程度が扱いやすく、過剰な長さはデメリットになります。" },
@@ -121,9 +114,9 @@ const PAGE_URL = `${SITE_URL}/articles/${SLUG}`;
 const HOME_URL = `${SITE_URL}/`;
 const articleLd = {
   "@context": "https://schema.org", "@type": "Article",
-  headline: "ホースリール20m・30m・50mの違い｜工場・現場で失敗しない選び方",
+  headline: "ホースリール20m・30m・50mの違い｜業務用の長さ・内径・材質の選び方",
   description: "20m・30m・50mの選び分け、必要長さの測り方、内径と水量、長さと水圧、樹脂・金属・ステンレス、フルカバーとオープンドラム、ホース付きと本体のみ、手巻き・自動巻きを解説。",
-  datePublished: "2026-07-20", dateModified: "2026-07-20",
+  datePublished: "2026-07-20", dateModified: "2027-01-02",
   author: { "@type": "Organization", name: "作業用品ナビ編集部" },
   publisher: { "@type": "Organization", name: "グリーンクロスホールディングス" },
   mainEntityOfPage: PAGE_URL,
@@ -189,7 +182,7 @@ function Td({ children, className }: { children: ReactNode; className?: string }
     </td>
   );
 }
-function ProductCard({ p, priority = false }: { p: P; priority?: boolean }) {
+function ProductCard({ p }: { p: P }) {
   return (
     <a
       href={p.url}
@@ -197,13 +190,11 @@ function ProductCard({ p, priority = false }: { p: P; priority?: boolean }) {
       rel="nofollow sponsored noopener"
       className="group flex flex-col overflow-hidden rounded-xl border-2 border-gray-200 bg-white shadow-sm transition hover:border-gray-900 hover:shadow-lg"
     >
-      <div className="aspect-square w-full overflow-hidden bg-gray-50">
-        <img
+      <div className="relative aspect-square w-full overflow-hidden bg-gray-50">
+        <Image fill sizes="(min-width: 1024px) 240px, 43vw"
           src={productImg(p.img)}
           alt={`${p.name}の商品画像`}
           className="h-full w-full object-contain p-3 transition group-hover:scale-105"
-          loading={priority ? "eager" : "lazy"}
-          {...(priority ? { fetchPriority: "high" as const } : {})}
         />
       </div>
       <div className="flex flex-1 flex-col p-3 sm:p-4">
@@ -227,7 +218,7 @@ function ProductCard({ p, priority = false }: { p: P; priority?: boolean }) {
           </div>
         </dl>
         <span className="mt-auto inline-block rounded-lg bg-gray-900 px-3 py-2.5 text-center text-sm font-bold text-white">
-          商品を見る →
+          楽天で商品を見る →
         </span>
       </div>
     </a>
@@ -253,7 +244,9 @@ function Figure({
 }) {
   return (
     <figure className="my-6">
-      <img
+      <Image
+        width={1000} height={558}
+        sizes="(min-width: 1152px) 1088px, 95vw"
         src={src}
         alt={alt}
         className="w-full rounded-lg"
@@ -269,7 +262,7 @@ export default function Page() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-[850px] px-4 py-10">
+      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 [overflow-wrap:anywhere]">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
@@ -287,11 +280,11 @@ export default function Page() {
         </span>
 
         <h1 className={cls.h1}>
-          ホースリール20m・30m・50mの違い｜工場・現場で失敗しない選び方
+          ホースリール20m・30m・50mの違い｜業務用の長さ・内径・材質の選び方
         </h1>
 
         <p className="mb-6 text-sm text-gray-500">
-          公開日：2026年7月20日／約18分で読めます
+          2026年7月20日公開　2027年1月2日更新　約18分
         </p>
 
         <Figure
@@ -302,21 +295,38 @@ export default function Page() {
         />
 
         <AnswerBox>
-          <p><strong>長さは直線距離ではなく、実際の動線で決めます。</strong>蛇口から最遠点までの動線に、機械・車両・柱を回り込む距離と、2〜3m程度の作業余裕を足した合計が必要長さの目安です。</p>
-          <p><strong>目安は、20mが小〜中規模、30mが中規模で距離と管理性の両立、40〜50mが大型施設・広範囲です。</strong>ただし長いほどよいわけではなく、50mは水圧低下・巻き取り負担・保管サイズが増えます。</p>
-          <p><strong>長さ以外も確認します。</strong>ホース内径と必要水量、本体材質（樹脂・金属・ステンレス）、フルカバーかオープンか、手巻きか自動巻きか、そしてホース・ノズル・継手の付属と使用圧力・接続規格です。一般散水用と高圧用は区別します。</p>
+          <p><strong>リールを置く場所から散水先まで、ホースを実際に引く経路で測ります。</strong>柱を回り込む距離と手元で動かす分を含めて18mなら20m、26mなら30m、43mなら50mが候補です。</p>
+          <p>蛇口からリールまでをつなぐ短いホースの長さは別に確認します。長さを増やす前に、リールの置き場所を変えられないかも考えましょう。巻き取りの手間が減り、水を流したときの圧力損失も抑えられます。</p>
         </AnswerBox>
 
-        <p className={cls.body}>まず、記事前半で使う代表的なホースリールを並べます。選び方は次章以降で、長さ・内径・材質・形状・付属別に詳しく解説します。</p>
+        <p className="mt-4 text-sm text-gray-600">本記事では自社の販売店と楽天市場の商品を紹介しています。写真やボタンから各店の販売ページに移動します。</p>
+        <div className="my-5 flex flex-wrap gap-3 text-sm font-bold text-emerald-900 underline underline-offset-4">
+          <a href="#compare-reels">リール3機種を比較</a><a href="#replace">ホース単体を見る</a><a href="#connect">蛇口側の接続</a>
+        </div>
+        <h2 id="compare-reels" className={cls.h2}>20m・30m・50mを同じシリーズで比較</h2>
+        <p className={cls.body}>トラスコの大流量ホースリール3機種は、いずれも内径15mm・外径20mmで蛇口側ホースは1.5mです。30mと50mは本体の外寸が同じでも、重さに3.4kgの差があります。毎回倉庫に戻すなら、使わない長さまで運ぶことにならないか確認しましょう。</p>
+        <div className="my-5">
+          <StockCards slug={SLUG} folder="site-parts" items={[
+            ["172446","大流量リール 20m","THR-20X","幅333×奥行360×高さ340mm。5.5kg。"],
+            ["172447","大流量リール 30m","THR-30X","幅372×奥行420×高さ395mm。7.5kg。"],
+            ["172448","大流量リール 50m","THR-50X","幅372×奥行420×高さ395mm。10.9kg。"],
+          ]}/>
+        </div>
+        <p className="mb-5 text-sm leading-7">寸法・質量の出典　トラスコ中山 オレンジブック　
+          <a className="underline" href="https://www.orange-book.com/ja/c/products/index.html?itemCd=THR20X++++++++++++++++++++++++3100">THR-20X</a>　<a className="underline" href="https://www.orange-book.com/ja/c/products/index.html?itemCd=THR30X++++++++++++++++++++++++3100">THR-30X</a>　<a className="underline" href="https://www.orange-book.com/ja/c/products/index.html?itemCd=THR50X++++++++++++++++++++++++3100">THR-50X</a>
+        </p>
 
-        <CardGrid>
-          <ProductCard p={P_SFTR20S} priority />
-          <ProductCard p={P_SFTR30S} priority />
-          <ProductCard p={P_THR50X} priority />
-          <ProductCard p={P_SSD15J} priority />
-          <ProductCard p={P_SSA20J} priority />
-          <ProductCard p={P_553700} priority />
-        </CardGrid>
+        <h2 id="replace" className={cls.h2}>リールはそのまま、ホースだけ交換するなら</h2>
+        <p className={cls.body}>ドラムや回転部に問題がなく、ホースのひび割れや劣化だけなら、交換できる機種かを確認します。次の4点はトラスコの耐圧さらホース単体で、リールは付きません。いずれも内径15mm・外径20mm。家庭用水道での散水用です。高圧洗浄用には使用できません。</p>
+        <div className="my-5">
+          <StockCards slug={SLUG} folder="site-parts" items={[
+            ["232580","5m・ホースのみ","SAR-5","0.9kg。短い取り回し用。"],
+            ["232577","10m・ホースのみ","SAR-10","1.75kg。蛇口付近の散水に。"],
+            ["232578","20m・ホースのみ","SAR-20","3.57kg。巻き取れる外径を確認。"],
+            ["232579","30m・ホースのみ","SAR-30","5.35kg。20mより1.78kg重い仕様。"],
+          ]}/>
+        </div>
+        <p className={cls.body}>30mと表示されたリールでも、元のホースが細ければ、外径20mmのホースを同じ長さだけ巻けないことがあります。ドラムの対応外径と巻取可能長、接続部品の3点を照合してから選びます。</p>
 
         <CTA label="現場の距離と用途からホースリールを選ぶ" href="#length" />
 
@@ -375,8 +385,8 @@ export default function Page() {
             <thead><tr><Th>長さ</Th><Th>向く現場</Th><Th>取り回し</Th><Th>巻き取り負担</Th><Th>保管サイズ</Th><Th>主な用途</Th><Th>商品例</Th></tr></thead>
             <tbody>
               <tr><Td>10〜15m</Td><Td>定位置・近距離</Td><Td>軽い</Td><Td>小</Td><Td>小</Td><Td>洗い場・機械まわり</Td><Td>SSD15J／SWR415P／CEJN</Td></tr>
-              <tr><Td>20m</Td><Td>小〜中規模</Td><Td>軽め</Td><Td>小〜中</Td><Td>小〜中</Td><Td>一般散水・車両洗浄</Td><Td>SFTR20S／RFC320GY／SSA20J</Td></tr>
-              <tr><Td>30m</Td><Td>中規模</Td><Td>中</Td><Td>中</Td><Td>中</Td><Td>距離と管理性の両立</Td><Td>SFTR30S／THR30X</Td></tr>
+              <tr><Td>20m</Td><Td>小〜中規模</Td><Td>軽め</Td><Td>小〜中</Td><Td>小〜中</Td><Td>一般散水・車両洗浄</Td><Td>THR-20X／RFC320GY／SSA20J</Td></tr>
+              <tr><Td>30m</Td><Td>中規模</Td><Td>中</Td><Td>中</Td><Td>中</Td><Td>距離と管理性の両立</Td><Td>THR-30X／RC330TNB</Td></tr>
               <tr><Td>40〜50m</Td><Td>大型施設・広範囲</Td><Td>重め</Td><Td>大</Td><Td>大</Td><Td>広い構内・広範囲洗浄</Td><Td>THR50X／スーパーリールLL／HLA0NY</Td></tr>
             </tbody>
           </table>
@@ -449,46 +459,36 @@ export default function Page() {
         <h2 id="len20" className={cls.h2}>20mで取り回しを重視する商品</h2>
         <p className={cls.body}>20mは小〜中規模で扱いやすい定番レンジです。取り回し重視の樹脂タイプから、大流量・ステンレスまで用途で選べます。仕様は各商品ページで確認してください。</p>
         <CardGrid>
-          <ProductCard p={P_SFTR20S} />
           <ProductCard p={P_RFC320GY} />
-          <ProductCard p={P_R320WS} />
-          <ProductCard p={P_FHEXN20W} />
           <ProductCard p={P_RT220CG} />
           <ProductCard p={P_RC1220GY} />
-          <ProductCard p={P_THR20X} />
           <ProductCard p={P_SSA20J} />
         </CardGrid>
-        <CTA label="20mのホースリールを比較する" href="#len20" />
+        <CTA label="20m・30m・50mの寸法と価格を比較する" href="#compare-reels" />
 
         {/* ===== H2-8 ===== */}
         <h2 id="len30" className={cls.h2}>30mで距離と管理性を両立する商品</h2>
         <p className={cls.body}>30mは距離と管理性を両立しやすいレンジです。同シリーズの20mと迷う場合は、必要長さの合計がどちらに収まるかで判断します。</p>
         <CardGrid>
-          <ProductCard p={P_SFTR30S} />
-          <ProductCard p={P_R330TBR} />
           <ProductCard p={P_RC330TNB} />
           <ProductCard p={P_RC1330BR} />
-          <ProductCard p={P_R330ZE} />
-          <ProductCard p={P_FHEXN30W} />
           <ProductCard p={P_RT330CG} />
-          <ProductCard p={P_THR30X} />
         </CardGrid>
-        <CTA label="30mのホースリールを比較する" href="#len30" />
+        <CTA label="20m・30m・50mの寸法と価格を比較する" href="#compare-reels" />
 
         {/* ===== H2-9 ===== */}
         <h2 id="len50" className={cls.h2}>40〜50mで広範囲へ届く商品</h2>
         <p className={cls.body}>40〜50mは大型施設・広範囲向けです。本体のみ（ホースなし）の製品もあるため、ホース付属・適合ホース径・巻取長を必ず確認します。</p>
         <CardGrid>
-          <ProductCard p={P_THR50X} />
           <ProductCard p={P_LL} />
           <ProductCard p={P_WS1550} />
           <ProductCard p={P_SBF0N} />
           <ProductCard p={P_HLA0NY} />
         </CardGrid>
         <Caution title="大型・本体のみ商品は付属と巻取長を要確認">
-          <p>HLA0NY・SBF0Nなどは本体のみ／付属の確認が必要な製品です。WS1550・スーパーリールLL・SBF0Nは、正式な巻取長・ホース付属・適合ホース径を公開前に必ず確認してください。本体のみの商品にホースが付属すると思い込まないでください。</p>
+          <p>HLA0NY・SBF0Nなどは本体のみ／付属の確認が必要な製品です。WS1550・スーパーリールLL・SBF0Nは、対応するホース外径と巻き取り可能な長さを確認します。巻取長は付属ホースの長さとは限りません。</p>
         </Caution>
-        <CTA label="40〜50mの大型ホースリールを見る" href="#len50" />
+        <CTA label="20m・30m・50mの寸法と価格を比較する" href="#compare-reels" />
 
         {/* ===== H2-10 ===== */}
         <h2 id="len1015" className={cls.h2}>10〜15mの固定設備・自動巻き商品</h2>
@@ -499,23 +499,6 @@ export default function Page() {
           <ProductCard p={P_CEJN10} />
           <ProductCard p={P_CEJN14} />
         </CardGrid>
-        <div className="my-6 overflow-x-auto">
-          <p className="mb-2 font-bold text-gray-900">代表商品の比較（数値・付属は各商品ページ／メーカー情報で要確認）</p>
-          <table className={cls.table}>
-            <thead><tr><Th>商品</Th><Th>長さ</Th><Th>内径</Th><Th>材質</Th><Th>カバー</Th><Th>巻き取り</Th><Th>ホース付属</Th><Th>ノズル付属</Th><Th>使用圧力</Th><Th>向く用途</Th><Th>購入前確認</Th></tr></thead>
-            <tbody>
-              <tr><Td>TOYOX SFTR20S</Td><Td>20m</Td><Td>要確認</Td><Td>樹脂</Td><Td>要確認</Td><Td>手巻き</Td><Td>あり（要確認）</Td><Td>要確認</Td><Td>要確認</Td><Td>小〜中規模散水</Td><Td>内径・圧力・付属</Td></tr>
-              <tr><Td>TOYOX SFTR30S</Td><Td>30m</Td><Td>要確認</Td><Td>樹脂</Td><Td>要確認</Td><Td>手巻き</Td><Td>あり（要確認）</Td><Td>要確認</Td><Td>要確認</Td><Td>中規模散水</Td><Td>内径・圧力・付属</Td></tr>
-              <tr><Td>TRUSCO THR50X</Td><Td>50m</Td><Td>要確認</Td><Td>要確認</Td><Td>要確認</Td><Td>手巻き</Td><Td>要確認</Td><Td>要確認</Td><Td>要確認</Td><Td>広範囲・大流量</Td><Td>内径・圧力・重量・付属</Td></tr>
-              <tr><Td>ハタヤ SSA20J</Td><Td>20m</Td><Td>大口径（要確認）</Td><Td>ステンレス</Td><Td>オープン系（要確認）</Td><Td>手巻き</Td><Td>あり（要確認）</Td><Td>要確認</Td><Td>要確認</Td><Td>屋外・大流量・耐食</Td><Td>内径・圧力・付属</Td></tr>
-              <tr><Td>ハタヤ SSD15J</Td><Td>15m</Td><Td>要確認</Td><Td>ステンレス</Td><Td>要確認</Td><Td>要確認</Td><Td>あり（要確認）</Td><Td>要確認</Td><Td>要確認</Td><Td>近距離・耐食</Td><Td>内径・圧力・付属</Td></tr>
-              <tr><Td>TRIENS SWR415P</Td><Td>15m</Td><Td>要確認</Td><Td>要確認</Td><Td>要確認</Td><Td>自動巻き</Td><Td>あり（要確認）</Td><Td>ガン付（要確認）</Td><Td>要確認</Td><Td>定位置洗浄</Td><Td>圧力・ガン・接続</Td></tr>
-              <tr><Td>KAKUDAI 553-700</Td><Td>本体のみ</Td><Td>—</Td><Td>要確認</Td><Td>ドラム</Td><Td>手巻き</Td><Td>なし（別売）</Td><Td>なし</Td><Td>要確認</Td><Td>ホースを選ぶ構成</Td><Td>適合ホース径・接続</Td></tr>
-              <tr><Td>OKS HSP12MS</Td><Td>要確認</Td><Td>要確認</Td><Td>要確認</Td><Td>—</Td><Td>手巻き・移動式</Td><Td>高圧ホース（要確認）</Td><Td>要確認</Td><Td>高圧（要確認）</Td><Td>高圧用途（散水用でない）</Td><Td>耐圧・接続金具・巻取寸法</Td></tr>
-            </tbody>
-          </table>
-        </div>
-
         {/* ===== H2-11 ===== */}
         <h2 id="cover" className={cls.h2}>フルカバーとオープンドラムの違い</h2>
         <p className={cls.body}>本体の形状は、ホースの保護・視認性・対応できる太さに関わります。フルカバー、オープンドラム、材質、巻き取り方式を横断で比較します。</p>
@@ -558,18 +541,16 @@ export default function Page() {
           <table className={cls.table}>
             <thead><tr><Th>商品</Th><Th>本体</Th><Th>ホース</Th><Th>ノズル・ガン</Th><Th>一次側ホース</Th><Th>継手</Th><Th>別途必要品</Th></tr></thead>
             <tbody>
-              <tr><Td>KAKUDAI 553-700</Td><Td>あり</Td><Td>なし（別売）</Td><Td>要確認</Td><Td>要確認</Td><Td>要確認</Td><Td>適合ホース・接続部品</Td></tr>
               <tr><Td>ハタヤ HLA0NY（40m用）</Td><Td>あり</Td><Td>なし（別売）</Td><Td>要確認</Td><Td>要確認</Td><Td>要確認</Td><Td>適合ホース・接続部品</Td></tr>
               <tr><Td>ハタヤ SBF0N</Td><Td>あり</Td><Td>要確認</Td><Td>要確認</Td><Td>要確認</Td><Td>要確認</Td><Td>付属状況を要確認</Td></tr>
               <tr><Td>OKS HSP12MS（高圧）</Td><Td>あり</Td><Td>高圧ホース（要確認）</Td><Td>要確認</Td><Td>要確認</Td><Td>高圧金具（要確認）</Td><Td>高圧仕様の確認</Td></tr>
-              <tr><Td>ホース付き製品（例：SFTR等）</Td><Td>あり</Td><Td>あり（要確認）</Td><Td>要確認</Td><Td>要確認</Td><Td>要確認</Td><Td>ノズル等は要確認</Td></tr>
+              <tr><Td>ホース付き製品（例：THR-20X）</Td><Td>あり</Td><Td>あり（要確認）</Td><Td>要確認</Td><Td>要確認</Td><Td>要確認</Td><Td>ノズル等は要確認</Td></tr>
             </tbody>
           </table>
         </div>
         <p className={cls.body}>本体のみの商品は、適合するホース径・全長・接続ねじ・本体の巻取可能長を確認して、ホースや接続部品を別途手配します。ノズル・ガン・一次側ホースの付属は商品名から推測せず、商品ページで確認します。</p>
         <CTA label="ホースなしの業務用ドラムを見る" href="#honntai" />
         <CardGrid>
-          <ProductCard p={P_553700} />
           <ProductCard p={P_HLA0NY} />
           <ProductCard p={P_SBF0N} />
           <ProductCard p={P_HSP12MS} />
@@ -592,9 +573,14 @@ export default function Page() {
         <CTA label="自動巻き・ガン付きリールを見る" href="#winding" />
 
         {/* ===== H2-15 ===== */}
-        <h2 id="connect" className={cls.h2}>購入前に確認する接続規格</h2>
-        <p className={cls.body}>長さ・内径・材質が合っていても、接続が合わなければ使えません。接続まわりは商品名から推測せず、必ず仕様を確認します。</p>
-        <p className={cls.body}>確認したいのは、蛇口への接続規格（ねじ・コネクタ）、一次側ホースの有無、ホース側・ノズル側の継手、そして本体の適合ホース径・巻取可能長です。本体のみの商品はホース・ノズル・接続部品が付属しないため、これらを別途手配します。外径がドラムに合わない、巻取可能長を超えるホースは巻けません。温水・洗剤を使う場合は、ホース・本体の適合も確認します。接続規格を商品名だけから推測しないでください。</p>
+        <h2 id="connect" className={cls.h2}>ホースの長さはどこから測る？ 蛇口側と散水側の接続</h2>
+        <p className={cls.body}>蛇口の近くに段差があり、2m離れた場所にリールを置くとします。そこから花壇までは通路を回って18m。必要なのは蛇口からリールまで届く一次側ホースと、リールから花壇まで引き出せる散水用ホースです。</p>
+        <p className={cls.body}>仮に散水側が20m、蛇口側が1mのセットなら、花壇に届く長さがあっても蛇口までの1mが足りません。30mタイプへの変更だけでは解消しないので、蛇口側の付属ホースの長さと交換可否を先に見ます。実際には取り回しや曲がりに要る分も見込んでください。</p>
+        <p className={cls.body}>今のホースを残すときは内径と外径を確認します。例えば内径15mm・外径20mmと内径15mm・外径25mmでは、合うコネクターが変わります。本体だけを買うなら、巻ける長さも手持ちの外径で照合します。</p>
+        <div className="my-6 space-y-4">
+          <Call slug={SLUG} placement="fit-12" action={{href:"https://search.rakuten.co.jp/search/mall/%E3%83%9B%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF/?sid=431961",shop:true,label:"楽天市場店で交換用ホースコネクタを見る"}}/>
+          <NextGuide slug="hose-connector-inner-outer-diameter">内径15mmのコネクターと蛇口プラグの違いを見る</NextGuide>
+        </div>
         <div className="my-6 overflow-x-auto">
           <table className={cls.table}>
             <thead><tr><Th>確認項目</Th><Th>見るポイント</Th></tr></thead>
@@ -695,7 +681,7 @@ export default function Page() {
 
         {/* ===== H2-20 まとめ ===== */}
         <h2 id="matome" className={cls.h2}>まとめ｜距離だけでなく内径・材質・付属品まで確認する</h2>
-        <p className={cls.body}>ホースリールは「長さ」だけで選ぶと失敗します。まず蛇口から最遠点までの実動線に回り込みと2〜3mの余裕を足して必要長さを出し、20m・30m・40〜50m・10〜15mから過不足なく選びます。長いほどよいわけではなく、50mは水圧低下・巻き取り・保管の負担が増えます。あわせて、ホース内径と必要水量、樹脂・金属・ステンレスの材質、フルカバー/オープンドラム、手巻き/自動巻き/移動式、そしてホース・ノズル・継手の付属と使用圧力・接続規格を確認します。一般散水用と高圧用は区別し、本体のみの商品は適合ホースを別途手配します。仕様・現行状況・後継品は公開前にメーカー情報・オレンジブック・商品ページで確認してください。</p>
+        <p className={cls.body}>手元でノズルを動かす余裕まで含めた長さが決まったら、ホースを巻き取って置く場所も確認します。広い現場では、重い1台を運ぶより、使える蛇口ごとに短いリールを置いた方が移動を減らせることがあります。既存のリールを生かす場合は、ホースの外径と継手の適合を先に確かめてください。</p>
         <p className="mb-4 text-sm leading-relaxed text-gray-700">
           あわせて読みたい：
           <Link href="/articles/grease-lubricator-selection" className="font-bold text-gray-900 underline">

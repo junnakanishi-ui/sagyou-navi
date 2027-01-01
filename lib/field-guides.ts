@@ -20,6 +20,38 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "単管バリケードの手配", action: "貸出品とパイプの長さを見る",
+    destination: "https://gc-anzen.com/products/barricade/tankan-barricade#stand",
+    related: [["work-zone-demarcation","作業区画の設置"],["temporary-guardrail-rental","仮設ガードレールの違い"]],
+    articles: ["tankan-barricade-rental-count"],
+  },
+  {
+    title: "窓の文字と目隠し", action: "ガラス面の施工例と費用を見る",
+    destination: "https://gc-sign.com/guide/window-sign#what",
+    related: [["shop-entrance-change-sign","入口変更の案内"],["cutting-sheet-squeegee-felt","施工用スキージーの選び方"]],
+    articles: ["window-sign-inside-outside"],
+  },
+  {
+    title: "仮設通路の養生", action: "歩行者用の貸出仕様を見る",
+    destination: "https://gc-anzen.com/products/kankyo-seibi/b-yama-rubber-mat",
+    related: [["tankan-barricade-rental-count","区画のスタンド台数"],["outdoor-stair-anti-slip-tape","階段の滑り止め"]],
+    articles: ["b-yama-rubber-mat-rental"],
+  },
+  {
+    title: "作業台のマグネット収納", action: "コバンザメの品ぞろえを見る",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=コバンザメ",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["punching-panel-tool-hooks","有孔ボードのフック"],["magnetic-parts-tray-selection","ネジ用のマグネットトレー"]],
+    articles: ["magnetic-tool-hooks-kobanzame"],
+  },
+  {
+    title: "シート用のヘラ・保護材", action: "施工用品の品ぞろえを見る",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=スキージー",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["window-sign-inside-outside","店舗の窓サイン"],["shop-entrance-change-sign","入口変更のお知らせ"]],
+    articles: ["cutting-sheet-squeegee-felt"],
+  },
+  {
     title: "トラロープの太さと長さ", action: "ロープと支柱をまとめて選ぶ",
     destination: "https://gc-anzen.com/products/kogu-kanamono/tora-rope#support",
     related: [["parking-lot-cone-placement","予約枠のコーン配置"],["work-zone-demarcation","作業区画の分け方"]],

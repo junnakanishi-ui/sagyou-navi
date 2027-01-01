@@ -1,3 +1,4 @@
+import { Call, NextGuide } from "@/components/article/field-planning";
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -16,8 +17,8 @@ const SLUG = "grease-gun-pump-guide";
 const SITE = "https://www.sagyou-navi.com";
 const PAGE_URL = `${SITE}/articles/${SLUG}`;
 const PUBLISHED = "2026-10-09";
-const UPDATED = "2026-10-09";
-const TITLE = "グリースガンとグリースポンプの違いと選び方｜詰め方・エア抜きも解説【2026年版】";
+const UPDATED = "2027-01-01";
+const TITLE = "グリスポンプとグリスガンの違い｜手詰め・エア抜きと給脂口の選び方";
 const DESCRIPTION =
   "グリースガンとグリースポンプの違いから、手動・エア式・電動の選び方、ペール缶・ドラム缶用ポンプ、充填ポンプによる詰め替え、ニップルとノズルの合わせ方、グリースが出ないときのエア抜きまでを整備・保全の現場目線で解説。メーカー公表値をもとにした比較表つきです。";
 const UTM = `utm_source=sagyou_navi&utm_medium=article&utm_campaign=${SLUG}`;
@@ -520,7 +521,7 @@ export default function Page() {
           </div>
           <p className="mt-4 text-xs text-gray-300">
             公開日：<time dateTime={PUBLISHED}>2026年10月9日</time>　最終更新日：
-            <time dateTime={UPDATED}>2026年10月9日</time>　文：作業用品ナビ編集部
+            <time dateTime={UPDATED}>2027年1月1日</time>　文：作業用品ナビ編集部
           </p>
         </div>
       </header>
@@ -589,6 +590,11 @@ export default function Page() {
 
       <article className="text-[17px] leading-[1.95] tracking-[0.02em]">
         {/* ================= 01 ================= */}
+        <h3>「グリスポンプを替えたい」とき、手元にあるのはどの部分？</h3>
+        <p>給脂のたびに筒にグリースを詰め、レバーを握って使うなら、手動のグリスガンから探せます。缶の上に取り付けて長いホースの先で給脂しているなら、缶側のポンプと、手元のガンを分けて確認します。機械に残る小さな突起だけを替える場合は「グリスニップル」が検索の手掛かりです。</p>
+        <p>同じガンでほかの給脂口には接続でき、1か所だけカバーに当たる場合は、その給脂口の向きやノズルを入れる空間を確認します。グリースの容量やポンプの圧力だけでは、接続できるかどうかを判断できません。</p>
+        <Call slug={SLUG} placement="nipple" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/209665.html",label:"まっすぐな給脂口の例を見る（A型・R1/8）",shop:true}}/>
+        <NextGuide slug="grease-nipple-thread-size">グリスニップルのA・B・C型と、ねじのR・G・M6を写真で見分ける</NextGuide>
         <H2 id="sec1" num="01">
           グリースガンとグリースポンプの違い
         </H2>

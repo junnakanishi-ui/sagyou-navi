@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { Call, NextGuide, planningSchema } from "@/components/article/field-planning";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -31,6 +33,8 @@ export const metadata: Metadata = {
     description:
       "現場で長い距離を測る道具の選び方を解説。ウォーキングメジャー、ロードメジャー、デジタルカウントメジャー、30m・50m巻尺、セッティングメジャーの違いを、道路・駐車場・工場・倉庫など用途別に比較します。",
     type: "article",
+    publishedTime: "2026-07-14",
+    modifiedTime: "2027-01-01",
     images: [IMG.hero],
   },
 };
@@ -467,7 +471,7 @@ function ProductCard({ item }: { item: Item }) {
       className="group flex flex-col overflow-hidden rounded-xl border-2 border-gray-200 bg-white shadow-sm transition hover:border-gray-900 hover:shadow-lg"
     >
       <div className="aspect-square w-full overflow-hidden bg-gray-50">
-        <img
+        <Image width={320} height={320} sizes="(min-width: 768px) 245px, 45vw"
           src={productImage(item.id)}
           alt={item.name}
           loading="lazy"
@@ -515,9 +519,10 @@ function H3({ children }: { children: ReactNode }) {
   return <h3 className={cls.h3}>{children}</h3>;
 }
 
-function ArticleImg({ src, alt }: { src: string; alt: string }) {
+function ArticleImg({ src, alt, hero = false }: { src: string; alt: string; hero?: boolean }) {
   return (
-    <img src={src} alt={alt} loading="lazy" className="my-6 w-full rounded-lg" />
+    <Image src={src} alt={alt} width={1000} height={558} sizes="(min-width: 1152px) 1120px, 96vw"
+      preload={hero} className="my-6 h-auto w-full rounded-lg" />
   );
 }
 
@@ -564,19 +569,20 @@ export default function Page() {
           選び方ガイド
         </span>
 
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(planningSchema(SLUG)["@graph"][0]) }} />
         <h1 className={cls.h1}>
           現場で長い距離を測る道具の選び方｜ウォーキングメジャー・長尺巻尺・専用メジャーを比較
         </h1>
 
         <p className="mb-6 text-sm text-gray-500">
-          公開日：2026年7月14日／約16分で読めます
+          公開日：2026年7月14日／2027年1月1日更新／約16分で読めます
         </p>
 
         <p className={cls.body}>
           駐車場・道路・工場通路・敷地外周など、長い距離を測りたいとき、どの道具を選べばよいか迷いがちです。本記事では、商品名から選ぶのではなく「何を・どこで・どの精度で測るか」から測定方式を選べるよう、ウォーキングメジャー（車輪式）・長尺巻尺・セッティングメジャー・専用メジャーの違いを、現場責任者・購買担当の実務目線で整理します。
         </p>
 
-        <ArticleImg
+        <ArticleImg hero
           src={IMG.hero}
           alt="ウォーキングメジャーや長尺巻尺を現場で比較するイメージ"
         />
@@ -609,6 +615,12 @@ export default function Page() {
         />
         <p className="mb-2 text-sm font-bold text-gray-900">測定方式ごとの代表例</p>
         <CardGrid items={CAT_REP} />
+
+        <H2>長さを測る道具の名前が分からないときは、始点と終点を見る</H2>
+        <p className={cls.body}>先端を部材の角に掛けて引き出すならコンベックス、数十メートル先までテープを張るなら長尺巻尺、地面を車輪でたどるならウォーキングメジャーです。測る距離が同じでも、必要な数字が「直線」か「通った道のり」かで使い分けます。</p>
+        <p className={cls.body}>たとえば倉庫の棚を避けて直角に3m、続けて4m進むと、運ぶ道のりは7mです。水平面で始点と終点を直線で結ぶと5m。経路の長さを知りたいときに直線を測ると、2m短い数字になります。</p>
+        <Call slug={SLUG} placement="measure" action={{href:"https://www.gc-select.com/search?q=巻尺",label:"GCセレクトで30m・50m・100mの巻尺を確認する",shop:true}}/>
+        <NextGuide slug="tape-measure-width-selection">棚板や搬入口を測るコンベックスの19mmと25mmの違い</NextGuide>
 
         <H2>長い距離を測る道具は「測る対象」で選ぶ</H2>
         <div className="my-6 overflow-x-auto">

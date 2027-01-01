@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { Call, NextGuide, planningSchema } from "@/components/article/field-planning";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -22,6 +24,8 @@ export const metadata: Metadata = {
     description:
       "廃材や土砂を入れる大きい袋の名前は、現場ではフレコンバッグ・トン袋・大型土のう袋などと呼ばれます。ガラ袋との違い、排出口あり・なし、耐候性タイプ、ハンドパレット・台車・作業台との組み合わせまで、現場別にわかりやすく解説します。",
     type: "article",
+    publishedTime: "2026-07-04",
+    modifiedTime: "2027-01-01",
     images: [`${ARTICLE_IMG}/hero.jpg`],
   },
 };
@@ -519,7 +523,7 @@ function ProductCard({ item }: { item: Item }) {
       className="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:shadow-md"
     >
       <div className="aspect-square w-full overflow-hidden bg-gray-50">
-        <img
+        <Image width={320} height={320} sizes="(min-width: 768px) 245px, 45vw"
           src={productImage(item.id)}
           alt={item.name}
           loading="lazy"
@@ -562,14 +566,10 @@ function H3({ children }: { children: ReactNode }) {
   return <h3 className={cls.h3}>{children}</h3>;
 }
 
-function ArticleImg({ src, alt }: { src: string; alt: string }) {
+function ArticleImg({ src, alt, hero = false }: { src: string; alt: string; hero?: boolean }) {
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      className="my-6 w-full rounded-lg"
-    />
+    <Image src={src} alt={alt} width={1000} height={563} sizes="(min-width: 1152px) 1120px, 96vw"
+      preload={hero} className="my-6 h-auto w-full rounded-lg" />
   );
 }
 
@@ -602,12 +602,13 @@ export default function Page() {
           選び方ガイド
         </span>
 
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(planningSchema(SLUG)) }} />
         <h1 className={cls.h1}>
           廃材を入れる大きい袋の選び方｜ガラ袋・トン袋・大型土のう・フレコンバッグの使い分け
         </h1>
 
         <p className="mb-6 text-sm text-gray-500">
-          公開日：2026年7月4日／約14分で読めます
+          公開日：2026年7月4日／2027年1月1日更新／約14分で読めます
         </p>
 
         <div className="my-8 rounded-lg border border-gray-300 bg-gray-100 p-5 leading-relaxed">
@@ -617,7 +618,7 @@ export default function Page() {
           </p>
         </div>
 
-        <ArticleImg
+        <ArticleImg hero
           src={`${ARTICLE_IMG}/hero.jpg`}
           alt="建設現場で廃材を入れる大きい袋を準備するイメージ"
         />
@@ -831,6 +832,12 @@ export default function Page() {
             </tbody>
           </table>
         </div>
+
+        <H2>トン袋の口が閉じて廃材を入れにくいときは？</H2>
+        <p className={cls.body}>袋を置くたびに上端が内側へ倒れるなら、袋の容量より先に投入口の支え方を見直します。木材と梱包材の2か所を同時に使うなら、保持枠はまず2台分です。満杯になるたびに袋だけ取り替えられるなら、予備の袋と同じ数の枠を買う必要はありません。</p>
+        <p className={cls.body}>置き場が壁際の場合は、枠の側面を開く方向と引き出す方向を確認します。空の状態で置けても、膨らんだ袋を横に出すと隣の袋に当たることがあります。袋の高さ、上部のひも、底の排出口も枠に合うか照合してください。</p>
+        <Call slug={SLUG} placement="frame" action={{href:"/products/kogu-kanamono/flecon-stand#specs",label:"グリーンクロスで袋を支える枠の形・寸法を見る"}}/>
+        <NextGuide slug="flecon-stand-selection">トン袋を自立させる枠と、側面を開ける折りたたみ式の違い</NextGuide>
 
         <H2>フレコンバッグだけでなく、運搬方法も一緒に考える</H2>
 

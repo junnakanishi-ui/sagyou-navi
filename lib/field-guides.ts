@@ -20,6 +20,45 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "コーンベースの内径と重さ", action: "2kgと4kgの仕様を見る",
+    destination: "https://gc-anzen.com/products/color-cone/cone-base#specs",
+    related: [["parking-lot-cone-placement", "駐車場の配置"], ["color-cone-selection", "コーンの種類"]],
+    articles: ["cone-weight-inner-diameter"],
+  },
+  {
+    title: "フレコンスタンドの選び方", action: "フレコンの保持枠を比較する",
+    destination: "https://gc-anzen.com/products/kogu-kanamono/flecon-stand#specs",
+    related: [["large-bag-for-construction-waste", "廃材に合う袋"], ["flexible-container-bag-selection", "フレコンの種類"]],
+    articles: ["flecon-stand-selection"],
+  },
+  {
+    title: "店頭幕の丈と棒袋の採寸", action: "店先の寸法で配置を試す",
+    destination: "https://gc-sign.com/guide/storefront-banner#tool",
+    related: [["poster-stand-a1-b1-depth", "店頭のA型看板"], ["tape-measure-width-selection", "採寸に使う道具"]],
+    articles: ["store-sunshade-banner-length"],
+  },
+  {
+    title: "給脂口の形とねじ規格", action: "A型の形状と入数を見る",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/209665.html",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["grease-gun-pump-guide", "グリスガンの選び方"], ["workbench-tool-organization", "工具の整理"]],
+    articles: ["grease-nipple-thread-size"],
+  },
+  {
+    title: "コンベックスの幅と長さ", action: "コンベックスの規格を比べる",
+    destination: "https://www.gc-select.com/search?q=コンベックス",
+    storeLabel: "グリーンクロスセレクト",
+    related: [["long-distance-measuring-tools-selection", "長距離の測定"], ["poster-stand-a1-b1-depth", "看板の設置寸法"]],
+    articles: ["tape-measure-width-selection"],
+  },
+  {
+    title: "平台車のキャスターと荷台", action: "平台車の一覧を見る",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=平台車",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["side-handle-cart-guide", "横に持ち手のある台車"], ["cart-handle-hand-pinch-prevention-guide", "台車での手挟み対策"]],
+    articles: ["flat-dolly-caster-selection"],
+  },
+  {
     title: "スタッフベストと差込式腕章", action: "差込式ベストの仕様を見る",
     destination: "https://gc-anzen.com/products/safety-gear/anzen-vest#vest-list",
     related: [["event-queue-guidance-equipment", "最後尾の案内"], ["reception-sign-stand", "受付の案内板"]],

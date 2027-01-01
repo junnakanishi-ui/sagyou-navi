@@ -17,15 +17,15 @@ const canonicalUrl = `${siteUrl}/articles/${slug}`;
 const imgBase = `/images/articles/${slug}`;
 const heroImage = `${imgBase}/kerosene-tank-selection-hero.webp`;
 const EXT_REL = "nofollow sponsored noopener noreferrer";
-const updated = "2026-12-31";
+const updated = "2027-01-01";
 const published = "2026-09-18";
 
 const title =
-  "灯油タンクの容量は何リットル？屋外・室内用6機種の寸法と型番の見方";
+  "ホームタンクの容量は何リットル？灯油タンク95型・195型・490型の見方";
 const h1 = title;
 const shortTitle = "灯油タンクの容量と寸法を6機種で比較";
 const description =
-  "灯油タンクの容量を銘板と品番で調べる方法を紹介。屋外用の95型は何リットル入る？ 屋外用88L・89Lと室内用22L・50L・90Lの6機種を、写真・間口・奥行・高さで比較できます。";
+  "屋外のホームタンクは95型で89L、195型で198L、490型で436Lの例があります。型名・容積・容量の違いをダイケンの品番から解説。室内用を含む6機種の写真と寸法も比較できます。";
 
 export const metadata: Metadata = {
   title,
@@ -452,7 +452,7 @@ export default function Page() {
         <article className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
           <header>
             <div className="inline-flex rounded-full bg-orange-100 px-3 py-1 text-sm font-bold text-orange-950">
-              作業用品ナビ編集部 / 2026年12月31日更新
+              作業用品ナビ編集部 / 2027年1月1日更新
             </div>
             <h1 className={cls.h1}>{h1}</h1>
             <P>
@@ -469,6 +469,20 @@ export default function Page() {
             </nav>
           </header>
           <section className="my-8">
+            <H2 id="home-tank">ホームタンクの容量早見表。95型、195型、490型は何リットル？</H2>
+            <P>屋外に置く大きな灯油タンクは、型名の数字と同じ量が入るとは限りません。下表はダイケンのカタログにある例です。銘板が「HTK」で始まる場合は、最後の英字も含めて照らし合わせます。</P>
+            <div className="my-6 overflow-x-auto">
+              <table className="w-full text-left text-sm leading-6 sm:text-base">
+                <caption className="pb-2 text-left font-bold">ダイケンの屋外用ホームタンクの例</caption>
+                <thead className="bg-emerald-950 text-white"><tr>{["呼び方","品番","容積","容量"].map(h=><th key={h} scope="col" className="p-2">{h}</th>)}</tr></thead>
+                <tbody>{[["95型","HT95NS",99,89],["195型","HTK195S",220,198],["250型","HTK250S",242,218],["250型","HTW250S",233,210],["490型","HTK490S",485,436]].map(([kind,code,volume,capacity])=>
+                  <tr key={code} className="border-b border-gray-300"><th className="p-2" scope="row">{kind}</th><td className="p-2">{code}</td><td className="p-2">{volume}L</td><td className="p-2 font-bold">{capacity}L</td></tr>)}</tbody>
+              </table>
+            </div>
+            <P>250型の2台を見比べると、品番のKとWが違い、容量にも8Lの差があります。屋外で品番が読み取りにくいときは、取扱説明書や設置時の納品書を探してください。脚の高さを含む外寸から容量を推測すると誤差が出ます。</P>
+            <P>この表は機種を見分けるためのものです。今から給油できる量は残量などによって変わります。給油の際は使用中の製品の表示・取扱説明書と給油事業者の指示に従ってください。</P>
+            <a href="https://www.k-oil.jp/daiken.pdf#page=24" className="font-bold text-emerald-900 underline">ダイケンのホームタンクカタログで品番別の容積と容量を確認する（PDF）</a>
+            <Call slug={slug} placement="home-tank" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=灯油タンク",label:"Yahoo!店で灯油タンク本体と交換部品の在庫を見る",shop:true}}/>
             <H2 id="key-points">屋外のホームタンクは何リットル？ 95型の容量と寸法</H2>
             <P>「95」の文字が読めても容量は一つに決まりません。下の例では、オーティ・マットーのOT95SW14Bは88L、OT95S12BとダイケンのHT95NSは89Lです。同じメーカーでも末尾まで見て、購入時の仕様書と照合します。</P>
             <P>

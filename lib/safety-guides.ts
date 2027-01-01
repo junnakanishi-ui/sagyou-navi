@@ -104,7 +104,7 @@ export const SAFETY_GUIDES = {
   parking: {
     publishedAt: SAFETY_GUIDE_DATE + "T09:00:00+09:00",
     slug: "temporary-parking-guidance-signs",
-    updatedAt: "2026-12-30T08:00:00+09:00",
+    updatedAt: "2027-01-01T15:00:00+09:00",
     title: "臨時駐車場の案内板レンタル｜入口・満車・出口の看板の数え方",
     shortTitle: "臨時駐車場の案内板と誘導用品",
     description: "臨時駐車場の案内板をレンタルするときは、同時に置く台数と、満車時に差し替える表示の枚数を分けて伝えます。入口・出口・徒歩ルートの文例、左右の矢印の決め方、誘導用品の写真と見積もり例を紹介します。",

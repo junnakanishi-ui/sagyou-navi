@@ -34,7 +34,7 @@ export function planningMetadata(slug: string): Metadata {
   };
 }
 
-type Action = { href: string; label: string; shop?: boolean; contain?: boolean };
+type Action = { href: string; label: string; shop?: boolean; store?: string; contain?: boolean };
 type Section = { id: string; heading: string; body: ReactNode };
 
 export function planningSchema(slug: string) {
@@ -91,7 +91,7 @@ export function PlanningPage({ slug, wrapBefore, lead, heroAlt, action, sections
           </SafetyGuideLink>
           <div>
             <div className="text-base leading-[1.9] md:text-lg">{lead}</div>
-            <p className="mb-2 mt-4 text-xs font-bold text-emerald-900">{action.shop ? "看板のサインシティ" : "グリーンクロスの取扱情報"}</p>
+            <p className="mb-2 mt-4 text-xs font-bold text-emerald-900">{action.shop ? (action.store ?? "看板のサインシティ") : "グリーンクロスの取扱情報"}</p>
             <Call slug={slug} action={action} placement="hero" />
           </div>
         </div>

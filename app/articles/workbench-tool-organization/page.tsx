@@ -1,4 +1,4 @@
-import { NextGuide } from "@/components/article/field-planning";
+import { Call, NextGuide } from "@/components/article/field-planning";
 import { Products } from "@/components/article/workplace-products";
 import { FieldConsult } from "@/components/article/field-consult";
 import Link from "next/link";
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       "作業台まわりに工具が散らかる、必要な工具を探す時間が長い、使った工具が戻らない。そんな工場・倉庫・メンテナンス現場向けに、工具整理の考え方、ツールワゴン・パーツケース・工具箱の使い分け、法人導入時のチェックポイントを解説します。",
     type: "article",
     publishedTime: "2026-06-18",
-    modifiedTime: "2026-12-31",
+    modifiedTime: "2027-01-01",
     images: ["/images/articles/workbench-tool-organization-hero.jpg"],
   },
 };
@@ -225,7 +225,7 @@ const articleDetails = {
   image:
     "https://www.sagyou-navi.com/images/articles/workbench-tool-organization-hero.jpg",
   datePublished: "2026-06-18",
-  dateModified: "2026-12-31",
+  dateModified: "2027-01-01",
   author: {
     "@type": "Organization",
     name: "株式会社トレード",
@@ -266,7 +266,7 @@ export default function WorkbenchToolOrganizationPage() {
       />
 
       <ArticleContent>
-        <p className="mb-4 text-sm text-stone-600"><time dateTime="2026-12-31">2026年12月31日更新</time></p>
+        <p className="mb-4 text-sm text-stone-600"><time dateTime="2027-01-01">2027年1月1日更新</time></p>
         <Lead>
           工具の整理は、昨日いちばん探した道具を一つ選び、使った後にどこで手を離したかを確かめるところから始めます。例えば10mmのソケット。工具箱には戻っていても、違う引き出しに紛れるなら、箱を増やすより戻す位置を一つに決める方が早く見つかります。
         </Lead>
@@ -459,6 +459,13 @@ export default function WorkbenchToolOrganizationPage() {
         </ArticleSection>
 
         <ArticleSection>
+          <H2>外したネジが工具に紛れるときは、作業台を左右に分ける</H2>
+          <Lead>工具を元の場所に戻しても小さなネジが残るなら、作業中の部品を置く位置も決めておきます。たとえば左右のカバーを順に外す作業では、作業台の左に「左カバー」、右に「右カバー」と表示したトレーを置きます。似た長さのボルトを一つの皿に集めると、組み直すときに区別がつきません。</Lead>
+          <Lead>片側に長いボルトが2本、短いボルトが4本ある場合は、皿の中も分けるか、穴の位置を描いた台紙を用意します。部品を戻す前に左右それぞれ6本あるかを確かめ、組み終えたら皿が空になったかも確認できます。</Lead>
+          <Lead>マグネットトレーは鉄の作業台に固定できても、樹脂のクリップまで吸い付きません。小さなクリップには縁の深い容器を、取り外したまま翌日に持ち越すものには、作業名を付けたふた付きケースを使うと混ざりにくくなります。</Lead>
+          <Call slug={SLUG} placement="tray" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=マグネットトレー",label:"Yahoo!店でネジの仮置き用トレーを探す",shop:true}}/>
+          <NextGuide slug="magnetic-parts-tray-selection">丸型・角型・深型のマグネットトレー16製品を写真で比べる</NextGuide>
+
           <H2>パーツケースはネジ・小物部品の整理に向いている</H2>
           <ConclusionBox>
             ネジ・端子・消耗品は工具と分け、透明引き出し・見出しカードで見える化すると取り違えと探す時間が減ります。

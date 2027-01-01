@@ -87,7 +87,7 @@ export const SAFETY_GUIDES = {
   queue: {
     publishedAt: SAFETY_GUIDE_DATE + "T09:00:00+09:00",
     slug: "event-queue-guidance-equipment",
-    updatedAt: "2026-12-31T20:45:00+09:00",
+    updatedAt: "2027-01-01T11:00:00+09:00",
     title: "イベントの待機列の作り方｜最後尾看板の文例と受付の案内板の選び方",
     shortTitle: "イベント待機列と案内用品の準備",
     description: "入場・物販・受付の待機列を準備する担当者向け。列の入口と最後尾、一般通路、受付後の出口、列が伸びたときの対応を整理し、案内看板の文例と備品の選び方を紹介します。",

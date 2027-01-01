@@ -20,6 +20,38 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "スタッフベストと差込式腕章", action: "差込式ベストの仕様を見る",
+    destination: "https://gc-anzen.com/products/safety-gear/anzen-vest#vest-list",
+    related: [["event-queue-guidance-equipment", "最後尾の案内"], ["reception-sign-stand", "受付の案内板"]],
+    articles: ["event-staff-vest-insert"],
+  },
+  {
+    title: "バリアリールの取り付け方", action: "シートの表示と寸法を比べる",
+    destination: "https://gc-anzen.com/solutions/factory/barrier-reel#compare",
+    related: [["safety-walkway-setup", "安全通路の幅"], ["work-zone-demarcation", "作業区画の設置"]],
+    articles: ["barrier-reel-magnet-mount"],
+  },
+  {
+    title: "A1・B1看板の設置寸法", action: "看板の配置図を見る",
+    destination: "https://gc-sign.com/guide/poster-stand-size#tool",
+    related: [["reception-sign-stand", "A3とA4の案内板"], ["event-queue-guidance-equipment", "列の案内表示"]],
+    articles: ["poster-stand-a1-b1-depth"],
+  },
+  {
+    title: "ネジ用のマグネットトレー", action: "マグネットトレーを探す",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=マグネットトレー",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["workbench-tool-organization", "作業台の工具整理"], ["parts-case-selection", "部品の保管ケース"]],
+    articles: ["magnetic-parts-tray-selection"],
+  },
+  {
+    title: "プラチェーンの連結部品", action: "チェーンジョイントを探す",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=チェーンジョイント",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["color-cone-selection", "コーンの選び方"], ["plastic-chain-vs-cone-bar", "バーとの違い"]],
+    articles: ["plastic-chain-joint-size"],
+  },
+  {
     title: "トラックの荷台昇降設備", action: "1段と2段の寸法を比べる",
     destination: "https://gc-anzen.com/products/kogu-kanamono/aluminum-truck-step#specs",
     related: [["ladder-stepladder-difference", "脚立・踏み台・はしごの違い"], ["truck-bed-rain-protection-storage-sheet-guide", "荷台の雨対策とシート選び"], ["ratchet-belt-end-fittings", "荷締めベルトの端の形と長さ"]],

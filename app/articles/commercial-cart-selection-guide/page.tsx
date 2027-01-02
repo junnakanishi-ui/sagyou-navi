@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -20,14 +22,14 @@ const SITE_URL = "https://www.sagyou-navi.com";
 
 export const metadata: Metadata = {
   title:
-    "運搬台車の業務用の選び方｜用途別のおすすめタイプと失敗しないポイント",
+    "業務用の運搬台車の選び方｜用途別のおすすめタイプと失敗しないポイント",
   description:
-    "業務用の運搬台車の選び方を用途別に解説。営業車への積み込みが多いなら折りたたみ、板ものなら平台車、静かに運ぶなら樹脂の静音タイプなど、運ぶ物・現場に合わせた最適な選び方と、耐荷重・キャスター・材質のチェックポイントを網羅しました。",
+    "業務用の運搬台車の選び方を用途別に解説。営業車への積み込みが多いなら折りたたみ、板ものなら平台車、静かに運ぶなら樹脂の静音タイプなど、コンテナ台車は枠内寸法の見方を解説。品番と写真から耐荷重、キャスター、材質の違いを比較できます。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
     url: `${SITE_URL}/articles/${SLUG}`,
     title:
-      "運搬台車の業務用の選び方｜用途別のおすすめタイプと失敗しないポイント",
+      "業務用の運搬台車の選び方｜用途別のおすすめタイプと失敗しないポイント",
     description:
       "業務用の運搬台車の選び方を用途別に解説。折りたたみ・平台車・樹脂静音・鋼鉄製・リフターまで、運ぶ物・現場に合わせた失敗しないポイントを網羅。",
     type: "article",
@@ -47,7 +49,7 @@ function imgUrl(code: string): string {
   return PRODUCT_IMG + code + ".jpg";
 }
 
-type Cat = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
+type Cat = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "I";
 type Product = { code: string; name: string; url: string; cat: Cat; tag: string };
 
 const PRODUCTS: Product[] = [
@@ -83,17 +85,13 @@ const PRODUCTS: Product[] = [
   { code: "160128", name: "鋼鉄製運搬車 固定ハンドルタイプ OH-1LR", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160128.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "F", tag: "鋼鉄製" },
   { code: "160127", name: "鋼鉄製運搬車 固定ハンドルタイプ OH-1R", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160127.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "F", tag: "鋼鉄製" },
   { code: "160129", name: "鋼鉄製運搬車 固定ハンドルタイプ OH-23P", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160129.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "F", tag: "鋼鉄製" },
-  { code: "213545", name: "伸縮式コンテナ台車 内寸400-500X600-700 スチール製 FCD-4060", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/213545.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "D", tag: "コンテナ" },
-  { code: "213533", name: "伸縮式コンテナ台車 内寸300-400X500-600 ストッパー付 FCD-3050-S", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/213533.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "D", tag: "コンテナ" },
-  { code: "160271", name: "折りたたみ 折りたたみコンテナ用ドーリー OCドーリー OCD-50AN-B", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160271.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "D", tag: "コンテナ" },
-  { code: "160640", name: "運搬車用取り替えキャスター 自在 125JC", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160640.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "H", tag: "キャスター" },
-  { code: "160191", name: "運搬車用取り替えキャスター 自在式 TAJ-100", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160191.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "H", tag: "キャスター" },
-  { code: "160598", name: "ハイテナー用取り替えキャスター TYNWRJB-150LSP", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160598.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "H", tag: "キャスター" },
+  { code: "213545", name: "伸縮式コンテナ台車 枠内長さ595〜695×幅395〜495mm スチール製 FCD-4060", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/213545.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "D", tag: "コンテナ" },
+  { code: "213533", name: "伸縮式コンテナ台車 枠内長さ495〜595×幅295〜395mm ストッパー付 FCD-3050-S", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/213533.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "D", tag: "コンテナ" },
+  { code: "160271", name: "折りたたみコンテナ用ドーリー OCドーリー OCD-50AN-B", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160271.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "D", tag: "コンテナ" },
   { code: "160518", name: "平台車 樹脂製平台車 グランカート 4輪自在タイプ TP-715J", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160518.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "E", tag: "平台車" },
   { code: "160159", name: "ストッパー付き 平台車 鋼鉄製 ロックストッパー付 PHT-8045H-150SS", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160159.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "E", tag: "平台車" },
   { code: "160341", name: "平台車 樹脂製平台車 ルートバン オール自在タイプ グリーン MP-500J", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/160341.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "E", tag: "平台車" },
   { code: "168790", name: "ハンドパレットトラック 1.5t用 L850×W520mm 軽量 THPT15-85-52S", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/168790.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "I", tag: "重量/パレット" },
-  { code: "168793", name: "ハンドパレットトラック 1t用 L850×W460mm THP-10-48N", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/168793.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "I", tag: "重量/パレット" },
   { code: "168806", name: "ハンドパレットトラック 3t用 L1220×W680mm THP-30-612", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/168806.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "I", tag: "重量/パレット" },
   { code: "168636", name: "コゾウリフター フォーク式 500kg H50〜1470mm BEA-H500-15-5H", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/168636.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "I", tag: "重量/パレット" },
   { code: "168565", name: "ハンドリフター 手動 80kg 400×720 高揚程型 オレンジ HLFA-S80W", url: "https://store.shopping.yahoo.co.jp/signcity-yshop/168565.html?sc_i=shopping-pc-web-category-storeitm-rsltlst-img&ea=", cat: "I", tag: "重量/パレット" },
@@ -118,26 +116,28 @@ const CTA = {
 };
 
 function ProductCard({ p }: { p: Product }) {
+  const destination = p.url.split("?")[0];
   return (
-    <a href={withUtm(p.url)} target="_blank" rel="noopener noreferrer sponsored"
-       className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-gray-900 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gray-900">
-      <div className="relative aspect-square w-full overflow-hidden bg-gray-50">
-        <img src={imgUrl(p.code)} alt={p.name} loading="lazy"
-             className="h-full w-full object-contain p-2 transition-transform duration-200 group-hover:scale-105" />
+    <div className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white">
+      <SafetyGuideLink article={SLUG} placement={"image-yahoo-"+p.code} destination={destination} sponsored
+        className="group relative block aspect-square w-full overflow-hidden bg-white">
+        <Image src={imgUrl(p.code)} alt={p.name+"をYahoo!店で見る"} fill sizes="(min-width:1024px) 264px, (min-width:640px) 30vw, 45vw"
+          className="object-contain p-2 transition-transform duration-200 group-hover:scale-105" />
         <span className="absolute left-1.5 top-1.5 rounded bg-gray-900/85 px-1.5 py-0.5 text-[10px] font-bold text-white">{p.tag}</span>
+      </SafetyGuideLink>
+      <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-3">
+        <h4 className="text-sm font-bold leading-6 text-gray-900 [overflow-wrap:anywhere]">{p.name}</h4>
+        <SafetyGuideLink article={SLUG} placement={"button-yahoo-"+p.code} destination={destination} sponsored
+          className="mt-3 flex min-h-11 items-center justify-center rounded-lg bg-yellow-400 px-1 py-2 text-center text-[13px] font-bold text-gray-950 hover:bg-yellow-300">
+          Yahoo!店で見る ↗
+        </SafetyGuideLink>
       </div>
-      <div className="flex flex-1 flex-col p-3">
-        <h4 className="line-clamp-3 text-[13px] font-bold leading-snug text-gray-900">{p.name}</h4>
-        <span className="mt-3 inline-flex items-center justify-center gap-1 rounded-lg bg-gray-900 px-3 py-2.5 text-sm font-bold text-white transition-colors group-hover:bg-gray-700">
-          価格・在庫を見る<span aria-hidden>→</span>
-        </span>
-      </div>
-    </a>
+    </div>
   );
 }
 function CatGrid({ cat }: { cat: Cat }) {
   return (
-    <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+    <div data-field-panel="" className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {byCat(cat).map((p) => (<ProductCard key={p.code} p={p} />))}
     </div>
   );
@@ -175,12 +175,13 @@ function SectionH2({ id, children }: { id: string; children: ReactNode }) {
 }
 
 const FAQ = [
-  { q: "運搬台車の耐荷重はどう選べばよいですか？", a: "運ぶ物の最大重量に対して余裕を持った耐荷重を選びます。常用重量の1.2〜1.5倍程度を目安にすると、段差の衝撃や偏った積載にも耐えやすく安全です。業務用は100kg・150kg・300kg・500kg〜と幅広いので、扱う荷物に合わせて選びましょう。" },
+  { q: "50Lのオリコンなら、どのコンテナ台車にも載りますか？", a: "容量が同じでも底の形が異なります。専用品は適合品番で、伸縮式は箱の底の外寸と枠内寸法で選び、四隅の収まりを確認します。" },
+  { q: "運搬台車の耐荷重はどう選べばよいですか？", a: "荷物と容器の重さを合わせて、メーカーの許容荷重と使用条件を確認します。均等荷重の数値だけでは、偏った積載や段差での衝撃に耐えられるかは判断できません。" },
   { q: "樹脂製と鋼鉄製、どちらがいいですか？", a: "軽くて静かで錆びにくい樹脂製は、屋内・店舗・オフィス・食品や医療現場に向きます。強度・耐久を最優先する屋外作業や重量物には鋼鉄製が向きます。運ぶ物・使う場所・静音性の優先度で選び分けてください。" },
   { q: "静かに運びたい場合のポイントは？", a: "キャスターの材質が重要です。ウレタンや弾性樹脂のキャスター、静音設計(サイレント)の台車を選ぶと走行音を抑えられます。夜間作業やオフィス・病院など静音性が求められる現場では『サイレント』表記の樹脂台車が適しています。" },
   { q: "折りたたみ台車のメリットは？", a: "ハンドルを畳めるため、営業車やワゴンへの積み込み・降ろしが多い用途や、使わないときの収納に便利です。伸縮ハンドルや小型タイプなら、車載や狭い通路での取り回しも快適です。" },
-  { q: "パレットや重量物を持ち上げて運ぶには？", a: "パレット荷物にはハンドパレットトラック、段差のある場所や持ち上げ作業にはハンドリフター・コゾウリフターが適します。ドラム缶専用の運搬車もあります。荷姿と重量、必要な揚程(持ち上げ高さ)で選びましょう。" },
-  { q: "キャスターは後から交換できますか？", a: "多くの運搬車は取り替え用キャスターが用意されており、摩耗や用途変更に合わせて交換できます。自在・固定の組み合わせや、床材に合った材質・径を選ぶと走行性が向上します。" },
+  { q: "パレットや重量物を持ち上げて運ぶには？", a: "パレット荷物にはハンドパレットトラック、作業台への高さ合わせにはハンドリフター・コゾウリフターが適します。ドラム缶専用の運搬車もあります。荷姿と重量、必要な揚程(持ち上げ高さ)で選びましょう。" },
+  { q: "キャスターは後から交換できますか？", a: "機種によります。メーカー指定の対応品番を確認し、取付穴の間隔、車輪径、全高、ストッパーの有無を照合してください。" },
 ];
 
 const faqJsonLd = {
@@ -202,7 +203,7 @@ const breadcrumbJsonLd = {
     {
       "@type": "ListItem",
       position: 3,
-      name: "運搬台車の業務用の選び方",
+      name: "業務用の運搬台車の選び方",
       item: `${SITE_URL}/articles/${SLUG}`,
     },
   ],
@@ -212,7 +213,8 @@ export default function CartSelectionArticle() {
   return (
     <>
       <SiteHeader />
-      <article className="mx-auto max-w-[850px] px-4 py-8 text-gray-900">
+      <main className="mx-auto max-w-6xl px-4 py-8 text-gray-900 sm:px-6">
+      <article className="[overflow-wrap:anywhere] [line-break:strict]">
         <nav aria-label="パンくず" className="mb-4 text-xs text-gray-500">
           <Link href="/" className="hover:underline">
             作業用品ナビ
@@ -227,23 +229,22 @@ export default function CartSelectionArticle() {
 
         <header>
           <h1 className="text-2xl font-bold leading-tight text-gray-900 sm:text-3xl">
-            運搬台車の業務用の選び方｜用途別のおすすめタイプと失敗しないポイント
+            業務用の運搬台車の選び方｜用途別のおすすめタイプと失敗しないポイント
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-gray-700">
-            「業務用の運搬台車を買いたいけれど、種類が多くてどれを選べばいいか分からない」——そんな方へ。
-            運搬台車は<strong className="font-bold">運ぶ物・使う場所・作業スタイル</strong>で最適なタイプが変わります。
-            この記事では、<strong className="font-bold">用途別（ペルソナ別）の選び方</strong>を軸に、
-            折りたたみ・平台車・コンテナ台車・鋼鉄製・リフターまで、失敗しない選び方を具体的に解説します。
+            台車選びで最初に確かめたいのは、いちばん重い荷物と、いちばん大きい荷物です。
+            同じ箱を繰り返し運ぶなら底の四隅を支えるコンテナ台車、段ボールと資材を一緒に運ぶなら平らな荷台と持ち手がある台車が候補です。
+            そのうえで、通路の曲がり角、床の継ぎ目、車に載せるときの収納寸法を確認します。
           </p>
-          <p className="mt-2 text-xs text-gray-400">最終更新：2026年8月</p>
+          <p className="mt-2 text-xs text-gray-400">2027年1月2日更新</p>
         </header>
 
         <div className="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
-          <img src={IMG_BASE + "eyecatch.webp"} alt="業務用運搬台車の選び方（用途別）" className="aspect-[16/9] w-full object-cover" />
+          <Image width={1600} height={900} sizes="(min-width:1152px) 1104px, 100vw" preload src={IMG_BASE + "eyecatch.webp"} alt="業務用運搬台車の選び方（用途別）" className="aspect-[16/9] w-full object-cover" />
         </div>
 
         <div className="mt-6 rounded-xl border border-gray-200 bg-gray-50 p-4">
-          <p className="text-sm font-semibold text-gray-900">まずは全ラインナップから探す</p>
+          <p className="text-sm font-semibold text-gray-900">品番が決まっている方は、グループ運営のサインシティYahoo!店で探せます。</p>
           <div className="mt-3"><PrimaryCta label={CTA.main.label} url={CTA.main.url} /></div>
         </div>
 
@@ -251,7 +252,7 @@ export default function CartSelectionArticle() {
           <p className="mb-2 text-sm font-bold text-gray-900">この記事でわかること</p>
           <ol className="list-decimal space-y-1 pl-5 text-sm text-gray-700">
             <li><a className="hover:underline" href="#types">運搬台車の主なタイプ（全体像）</a></li>
-            <li><a className="hover:underline" href="#usecase">【用途・ペルソナ別】あなたに最適な台車の選び方</a></li>
+            <li><a className="hover:underline" href="#usecase">運ぶ物と使う場所から台車を選ぶ</a></li>
             <li><a className="hover:underline" href="#lifter">重量物・パレットにはリフター系</a></li>
             <li><a className="hover:underline" href="#points">選び方の5つのチェックポイント</a></li>
             <li><a className="hover:underline" href="#faq">よくある質問（FAQ）</a></li>
@@ -274,13 +275,13 @@ export default function CartSelectionArticle() {
               <tr><td className="px-3 py-2 font-bold">コンテナ台車</td><td className="px-3 py-2">折コン・箱をのせて運ぶ土台</td><td className="px-3 py-2">箱物・折りたたみコンテナの運搬</td></tr>
               <tr><td className="px-3 py-2 font-bold">平台車</td><td className="px-3 py-2">低床・ハンドルなしで自在に押し引き</td><td className="px-3 py-2">板もの・長尺・大きな面のもの</td></tr>
               <tr><td className="px-3 py-2 font-bold">鋼鉄製台車</td><td className="px-3 py-2">高強度・高耐久</td><td className="px-3 py-2">屋外・重量物・ハードな現場</td></tr>
-              <tr><td className="px-3 py-2 font-bold">リフター/パレット系</td><td className="px-3 py-2">持ち上げて運ぶ・段差対応</td><td className="px-3 py-2">パレット・重量物・段積み</td></tr>
+              <tr><td className="px-3 py-2 font-bold">リフター/パレット系</td><td className="px-3 py-2">パレットの移動・高さ合わせ</td><td className="px-3 py-2">パレット・重量物・段積み</td></tr>
             </tbody>
           </table>
         </div>
         <div className="mt-5"><PrimaryCta label={CTA.main.label} url={CTA.main.url} /></div>
 
-        <SectionH2 id="usecase">【用途・ペルソナ別】あなたに最適な台車の選び方</SectionH2>
+        <SectionH2 id="usecase">運ぶ物と使う場所から台車を選ぶ</SectionH2>
         <p className="mt-4 text-sm leading-relaxed text-gray-700 sm:text-base">
           ここからは「こんな使い方ならこれ」という具体例で選び方を紹介します。あてはまるシーンから読んでみてください。
         </p>
@@ -301,8 +302,10 @@ export default function CartSelectionArticle() {
         </UseCase>
 
         <UseCase id="uc-container" title="④ 箱・折りたたみコンテナを運ぶ → コンテナ台車" cat="D" cta={CTA.container}>
-          折りコンや箱物の運搬には、サイズに合わせられる伸縮式コンテナ台車やドーリーが便利です。
-          コンテナを載せてそのまま押せるので、倉庫・バックヤードの箱物移動を効率化できます。
+          箱の型番が決まっていれば専用ドーリー、複数の大きさに合わせて調整したい場合は伸縮式を比較します。
+          商品名の寸法と、実際に箱が入る「枠内寸法」は異なる場合があります。例えばFCD-3050-Sの枠内幅は最大395mm。幅400mmの底は入りません。
+          <Link href="/articles/container-dolly-inner-size" className="mt-3 block font-bold text-emerald-900 underline">底の測り方と、伸縮式16品番の枠内寸法を見る →</Link>
+          <SafetyGuideLink article={SLUG} sponsored placement="field-read-14" destination="https://search.rakuten.co.jp/search/mall/%E4%BC%B8%E7%B8%AE%E5%BC%8F%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E5%8F%B0%E8%BB%8A/?sid=431961" className="mt-3 inline-block rounded-lg border border-red-800 p-3 font-bold text-red-900">楽天市場店で伸縮式台車を比較する ↗</SafetyGuideLink>
         </UseCase>
 
         <UseCase id="uc-flat" title="⑤ 板もの・長尺・大きな面のものを運ぶ → 平台車" cat="E" cta={CTA.flat}>
@@ -315,15 +318,15 @@ export default function CartSelectionArticle() {
           固定ハンドルタイプはシンプルで頑丈。長く使い込む定番として選ばれています。
         </UseCase>
 
-        <UseCase id="uc-stopper" title="⑦ 坂・傾斜のある場所で止めたい → ストッパー付き台車" cat="G" cta={CTA.stopper}>
-          スロープや傾斜のある駐車場・搬入路では、意図せぬ動き出しを防ぐストッパー付きが安全です。
-          リング式やロック式など、片手で操作しやすい機構を選ぶと、積み降ろし時の安心感が高まります。
+        <UseCase id="uc-stopper" title="⑦ 平らな場所で荷物を積み下ろす → ストッパー付き台車" cat="G" cta={CTA.stopper}>
+          ストッパーを使う場合も、台車が勝手に動き出さない平らで安定した場所を選びます。傾斜や凹凸がある場所で停めるための装置としては使わないでください。
+          例えば、<a className="underline" href="https://image.trusco-sterra2.com/pdf/torisetsu/MPK780SS_8000__TS.pdf">カルティオ用スチールストッパーの取扱説明書（PDF）</a>でも、坂道など不安定な路面での使用は認められていません。
         </UseCase>
 
         <SectionH2 id="lifter">重量物・パレットには「持ち上げて運ぶ」リフター系</SectionH2>
         <p className="mt-4 text-sm leading-relaxed text-gray-700 sm:text-base">
-          パレット単位の荷物や重量物、段差のある場所での持ち上げ作業には、台車より一段上のリフター系が適します。
-          荷姿・重量・必要な揚程（持ち上げ高さ）に合わせて選びましょう。
+          パレットごと移動する場合はフォークの幅や長さを、作業台の高さまで上げる場合は必要な揚程を確認します。
+          使用可能な床面や、荷物を上げた状態で移動できるかどうかは機種の取扱説明書で確認してください。
         </p>
         <CatGrid cat="I" />
         <div className="mt-5 flex flex-wrap gap-2">
@@ -338,21 +341,20 @@ export default function CartSelectionArticle() {
         </p>
 
         <div className="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
-          <img src={IMG_BASE + "casters.webp"} alt="台車のキャスターの種類（自在・固定・材質・径）" className="aspect-[16/9] w-full object-cover" />
+          <Image width={1600} height={900} sizes="(min-width:1152px) 1104px, 100vw" src={IMG_BASE + "casters.webp"} alt="台車のキャスターの種類（自在・固定・材質・径）" className="aspect-[16/9] w-full object-cover" />
         </div>
 
         <div className="mt-6 space-y-3">
-          <div className="rounded-lg border border-gray-200 bg-white p-4"><p className="text-sm font-bold text-gray-900">1. 耐荷重</p><p className="mt-1 text-sm leading-relaxed text-gray-700">運ぶ物の最大重量に対し、余裕（目安1.2〜1.5倍）を持って選ぶ。段差の衝撃や偏り積載にも安心。</p></div>
+          <div className="rounded-lg border border-gray-200 bg-white p-4"><p className="text-sm font-bold text-gray-900">1. 耐荷重</p><p className="mt-1 text-sm leading-relaxed text-gray-700">箱を含めた総重量を確認。均等荷重は、荷台に重さを均一にかけた場合の値です。荷物を片側に寄せないでください。</p></div>
           <div className="rounded-lg border border-gray-200 bg-white p-4"><p className="text-sm font-bold text-gray-900">2. 材質（樹脂／鋼鉄）</p><p className="mt-1 text-sm leading-relaxed text-gray-700">屋内・静音・軽量なら樹脂、屋外・重量・耐久なら鋼鉄。食品・医療は錆びにくい樹脂が無難。</p></div>
           <div className="rounded-lg border border-gray-200 bg-white p-4"><p className="text-sm font-bold text-gray-900">3. キャスター（材質・径・自在/固定・静音）</p><p className="mt-1 text-sm leading-relaxed text-gray-700">ウレタン等は静かで床を傷つけにくい。径が大きいほど段差に強い。自在＋固定の組合せで直進安定。摩耗時は交換も可能。</p></div>
           <div className="rounded-lg border border-gray-200 bg-white p-4"><p className="text-sm font-bold text-gray-900">4. ハンドル形状（固定／折りたたみ／なし）</p><p className="mt-1 text-sm leading-relaxed text-gray-700">積み込み・収納が多いなら折りたたみ、板ものはハンドルなしの平台車が使いやすい。</p></div>
-          <div className="rounded-lg border border-gray-200 bg-white p-4"><p className="text-sm font-bold text-gray-900">5. サイズ・安全機構</p><p className="mt-1 text-sm leading-relaxed text-gray-700">荷台サイズは荷物＋通路幅で確認。坂や搬入路ではストッパー付きが安全。</p></div>
+          <div className="rounded-lg border border-gray-200 bg-white p-4"><p className="text-sm font-bold text-gray-900">5. サイズ・安全機構</p><p className="mt-1 text-sm leading-relaxed text-gray-700">荷物が収まる荷台寸法と、通路を曲がれる車体寸法の両方を確認します。積み下ろしは平らで安定した場所で行います。</p></div>
         </div>
 
         <p className="mt-6 text-sm leading-relaxed text-gray-700 sm:text-base">
-          キャスターは走行性・静音性・段差対応を左右する重要パーツ。用途変更や摩耗に合わせて交換できるタイプも多く、あわせて揃えておくと安心です。
+          キャスターの交換では、台車の型番とメーカー指定の交換品番を先に確認します。車輪径が同じでも取付穴の間隔や取付高さが違うと使えません。ストッパーの有無と、自在輪か固定輪かも照合してください。
         </p>
-        <CatGrid cat="H" />
         <div className="mt-4"><SubCta label={CTA.caster.label} url={CTA.caster.url} /></div>
 
         <SectionH2 id="faq">よくある質問（FAQ）</SectionH2>
@@ -368,8 +370,8 @@ export default function CartSelectionArticle() {
         <SectionH2 id="summary">まとめ</SectionH2>
         <p className="mt-4 text-sm leading-relaxed text-gray-700 sm:text-base">
           業務用の運搬台車は、<strong className="font-bold">「運ぶ物」と「使う場所」から用途を決め、耐荷重・材質・キャスター・ハンドルで絞り込む</strong>のが失敗しないコツです。
-          積み込みが多いなら折りたたみ、板ものなら平台車、静かに運ぶなら樹脂の静音、重量物ならリフター系——用途に合った1台が、毎日の作業を確実にラクにします。
-          気になるタイプから、まずは一覧でチェックしてみてください。
+          コンテナを運ぶときは、商品名の数字だけで選ばず、箱の底と枠内の寸法まで照合します。
+
         </p>
         <div className="mt-6 rounded-xl border border-gray-200 bg-gray-50 p-5">
           <p className="text-base font-bold text-gray-900">用途に合う運搬台車を探す</p>
@@ -384,9 +386,15 @@ export default function CartSelectionArticle() {
           </div>
         </div>
 
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context":"https://schema.org","@type":"Article", headline:metadata.title, description:metadata.description,
+          datePublished:"2026-08-03", dateModified:"2027-01-02", image:SITE_URL+"/images/carts/eyecatch.webp",
+          mainEntityOfPage:SITE_URL+"/articles/"+SLUG, author:{"@type":"Organization",name:"作業用品ナビ編集部"},
+        }) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       </article>
+      </main>
       <SiteFooter />
     </>
   );

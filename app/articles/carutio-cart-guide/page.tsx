@@ -1,3 +1,4 @@
+import { Call, NextGuide } from "@/components/article/field-planning";
 import type { Metadata } from "next";
 import { StockCards } from "@/components/article/stock-cards";
 import {
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
 };
 
 const faqItems = [
+  {q: "同じオリコンを毎回運ぶなら、ハンドル付きの台車が必要ですか？",a: "箱の底を四隅で支える専用ドーリーや伸縮式のコンテナ台車も候補です。箱の適合と、安全に押せる高さや移動経路を確認して比較します。"},
   {
     q: "カルティオは金属製台車と何が違いますか？",
     a: "カルティオは樹脂製の軽量台車シリーズで、金属製と比べて本体が軽く、錆びにくいのが特徴として挙げられることが多いです。一方で、耐荷重や衝撃への強さはモデルにより異なるため、運搬する荷物の重量・サイズに合わせて選ぶ必要があります。",
@@ -318,6 +320,14 @@ export default function CarutioCartGuidePage() {
               <a className="underline" href="https://image.trusco-sterra2.com/pdf/torisetsu/MPK780SS_8000__TS.pdf">スチールストッパーの取扱説明書（PDF）</a>で確認できます。
             </p>
           </section>
+
+        <section className="mt-10 space-y-4">
+          <h2 className="text-2xl font-bold">折りたたみコンテナだけを運ぶ場合は？</h2>
+          <p>箱を床から台車に積み替える回数が多いなら、箱を載せたまま保管できるコンテナ台車も比較します。似た大きさの箱が混在する場合は、底の長辺と短辺、補強の出っ張りを箱ごとに測ります。</p>
+          <p>同じ場所で梱包材や形の違う荷物も運ぶなら、平らな荷台と持ち手のあるカルティオのほうが積み替えやすいことがあります。箱を載せたときの持ち手の位置や前方の見通しも確認します。</p>
+          <Call slug={SLUG} placement="read-12" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=%E4%BC%B8%E7%B8%AE%E5%BC%8F%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E5%8F%B0%E8%BB%8A",shop:true,label:"Yahoo!店で箱に合わせられる台車を見る"}}/>
+          <NextGuide slug="container-dolly-inner-size">オリコンの底と台車の枠内寸法を図で確認する</NextGuide>
+        </section>
 
         <FaqSection faq={faqItems} />
 

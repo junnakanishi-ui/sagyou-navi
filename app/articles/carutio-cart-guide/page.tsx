@@ -36,6 +36,7 @@ export const metadata: Metadata = {
 };
 
 const faqItems = [
+  {q:"カルティオの自在輪と固定輪は同じ品番ですか？",a:"径100mmの省音タイプには自在式のTYSFHG-100SELと固定式のTYSR-100SELがあります。台車の型番と該当する車輪の位置で適合を確かめます。"},
   {q: "同じオリコンを毎回運ぶなら、ハンドル付きの台車が必要ですか？",a: "箱の底を四隅で支える専用ドーリーや伸縮式のコンテナ台車も候補です。箱の適合と、安全に押せる高さや移動経路を確認して比較します。"},
   {
     q: "カルティオは金属製台車と何が違いますか？",
@@ -321,6 +322,13 @@ export default function CarutioCartGuidePage() {
             </p>
           </section>
 
+        <section className="mt-10 space-y-4">
+          <h2 className="text-2xl font-bold">車輪が傷んだら、ストッパーと別に交換品番を確認</h2>
+          <p>車輪のゴムが欠けた場合と、駐車用ストッパーが効かない場合は確認する部品が違います。異常があればいったん使用を止めて点検してください。車輪の外周が傷んでいれば、台車の型式をもとに該当するキャスターを調べます。</p>
+          <p>例えばTYSFHG-100SELとTYSR-100SELは、どちらも取付高122mm、穴のピッチ82×40mmです。前者は金具の向きが変わる自在式、後者は固定式です。見た目が似ていても取り付ける位置を確認して選びましょう。</p>
+          <Call slug={SLUG} placement="wheel" action={{"href":"https://store.shopping.yahoo.co.jp/signcity-yshop/159773.html","label":"Yahoo!店でカルティオ用の自在式を確認する","shop":true}}/>
+          <NextGuide slug="cart-caster-hole-pitch">自在・固定の交換品を写真と寸法で比べる</NextGuide>
+        </section>
         <section className="mt-10 space-y-4">
           <h2 className="text-2xl font-bold">折りたたみコンテナだけを運ぶ場合は？</h2>
           <p>箱を床から台車に積み替える回数が多いなら、箱を載せたまま保管できるコンテナ台車も比較します。似た大きさの箱が混在する場合は、底の長辺と短辺、補強の出っ張りを箱ごとに測ります。</p>

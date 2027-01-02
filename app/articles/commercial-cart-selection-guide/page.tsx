@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { NextGuide } from "@/components/article/field-planning";
 import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -175,6 +176,7 @@ function SectionH2({ id, children }: { id: string; children: ReactNode }) {
 }
 
 const FAQ = [
+  {q:"4輪とも同じキャスターを買えば交換できますか？",a:"台車によっては自在輪と固定輪を組み合わせています。本体の型式と前後左右の位置、取付寸法、ストッパーの有無を確認します。"},
   { q: "50Lのオリコンなら、どのコンテナ台車にも載りますか？", a: "容量が同じでも底の形が異なります。専用品は適合品番で、伸縮式は箱の底の外寸と枠内寸法で選び、四隅の収まりを確認します。" },
   { q: "運搬台車の耐荷重はどう選べばよいですか？", a: "荷物と容器の重さを合わせて、メーカーの許容荷重と使用条件を確認します。均等荷重の数値だけでは、偏った積載や段差での衝撃に耐えられるかは判断できません。" },
   { q: "樹脂製と鋼鉄製、どちらがいいですか？", a: "軽くて静かで錆びにくい樹脂製は、屋内・店舗・オフィス・食品や医療現場に向きます。強度・耐久を最優先する屋外作業や重量物には鋼鉄製が向きます。運ぶ物・使う場所・静音性の優先度で選び分けてください。" },
@@ -355,6 +357,8 @@ export default function CartSelectionArticle() {
         <p className="mt-6 text-sm leading-relaxed text-gray-700 sm:text-base">
           キャスターの交換では、台車の型番とメーカー指定の交換品番を先に確認します。車輪径が同じでも取付穴の間隔や取付高さが違うと使えません。ストッパーの有無と、自在輪か固定輪かも照合してください。
         </p>
+        <p className="my-4 leading-8">例えば直径100mmの車輪でも、プレス製台車用の100JCは取付穴が70×70mmの正方形、MKP樹脂台車用のEJS-100は82×40mmの長方形です。車輪の横からの写真だけで選びにくいときは、荷台の型式から交換部品の図面を探します。</p>
+        <NextGuide slug="cart-caster-hole-pitch">交換用キャスター12品番と取付穴の測り方を見る</NextGuide>
         <div className="mt-4"><SubCta label={CTA.caster.label} url={CTA.caster.url} /></div>
 
         <SectionH2 id="faq">よくある質問（FAQ）</SectionH2>

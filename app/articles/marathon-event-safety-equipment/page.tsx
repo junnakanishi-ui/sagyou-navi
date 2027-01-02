@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: TITLE, description: DESCRIPTION, type: "article", url: URL,
     siteName: "作業用品ナビ", locale: "ja_JP",
-    publishedTime: `${DATE}T09:00:00+09:00`, modifiedTime: `${DATE}T09:00:00+09:00`,
+    publishedTime: `${DATE}T09:00:00+09:00`, modifiedTime: "2027-01-02T20:00:00+09:00",
     images: [{ url: `${IMG}course-crossing.webp`, alt: "マラソン大会の沿道区画と横断場所の使用イメージ" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [`${IMG}course-crossing.webp`] },
@@ -50,6 +50,7 @@ const AREAS = [
 ];
 
 const FAQ = [
+  {q:"給水所に借りる机はどう数えますか？",a:"飲み物の種類ごとに配布用の机を数え、スタッフが補充する準備台を別に加えます。設置先が複数ある場合は、会場別に納品数を分けておきます。"},
   { q: "マラソン大会のフェンスは、レンタルできますか？", a: "グリーンクロスでは、マラソン大会の沿道フェンスや区画用品のレンタルを相談できます。区間の長さ、設置面、開口、開催地・日程を伝え、必要な種類と数量を確認してください。在庫や設置・撤去の対応範囲は個別の確認が必要です。" },
   { q: "参加人数からコーンやフェンスの数を決められますか？", a: "人数だけでは決められません。同じ人数でも、会場の広さ、コースの形、列のつくり方、開口の数によって必要数は変わります。区間ごとに配置する用品を整理し、採用品の寸法と設置条件を照合して数量を確認します。" },
   { q: "早朝の設置や大会当日の撤去も頼めますか？", a: "グリーンクロスの大会向けページでは、早朝設置・当日撤去の相談を受け付けています。可否や費用は所在地、交通規制、搬入経路、数量、作業体制などで変わります。レンタル料金に自動で含まれる作業ではないため、希望する時間と範囲を伝えましょう。" },
@@ -68,9 +69,10 @@ function Cta({ placement, title, children }: { placement: string; title: string;
 export default function MarathonEventSafetyEquipment() {
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: DESCRIPTION,
-      image: [`https://www.sagyou-navi.com${IMG}course-crossing.webp`], datePublished: `${DATE}T09:00:00+09:00`, dateModified: `${DATE}T09:00:00+09:00`, mainEntityOfPage: URL,
+      image: [`https://www.sagyou-navi.com${IMG}course-crossing.webp`], datePublished: `${DATE}T09:00:00+09:00`, dateModified: "2027-01-02T20:00:00+09:00", mainEntityOfPage: URL,
       author: { "@type": "Organization", name: "作業用品ナビ編集部", url: "https://www.sagyou-navi.com/about" },
       publisher: { "@type": "Organization", name: "株式会社トレード", url: "https://trade-sign.jp/" } },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(({q,a})=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}})) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "ホーム", item: "https://www.sagyou-navi.com" },
       { "@type": "ListItem", position: 2, name: "記事一覧", item: "https://www.sagyou-navi.com/articles" },
@@ -87,9 +89,9 @@ export default function MarathonEventSafetyEquipment() {
           <div className="rental-hero-copy">
             <p className="rental-eyebrow">主催者・運営担当者のための準備ガイド</p>
             <h1>マラソン大会の<br />運営備品チェックリスト<span>コーン・フェンス・<br />案内看板の準備</span></h1>
-            <p className="rental-hero-lead">何を、どこに、いつまでに。<br />会場図を見ながら進める、安全保安用品の手配。</p>
+            <p className="rental-hero-lead">何を、どこに、いつまでに。<br />コースの区画用品は区間ごとに、給水所の机や入口の案内は場所ごとに数えます。</p>
             <a href="#locations" className="rental-button rental-button-dark">場所別の必要備品を見る ↓</a>
-            <p className="rental-meta"><time dateTime={DATE}>2026年11月14日</time> 公開・情報確認<br /><Link href="/about">作業用品ナビ編集部</Link> ・ 約10分</p>
+            <p className="rental-meta"><time dateTime={DATE}>2026年11月14日</time> 公開 ／ <time dateTime="2027-01-02">2027年1月2日</time> 更新<br /><Link href="/about">作業用品ナビ編集部</Link> ・ 約10分</p>
           </div>
           <figure className="rental-hero-photo marathon-hero-image">
             <Image src={`${IMG}course-crossing.webp`} alt="沿道をコーンとバーで区切り、横断場所に開口を残した使用イメージイラスト" fill preload sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 600px" />
@@ -141,6 +143,8 @@ export default function MarathonEventSafetyEquipment() {
           </figure>
           <h3>給水所・救護所は、運営する人と一緒に確認する</h3>
           <p>給水所では、走り続ける人の進路と、飲み物を受け取る人の動き、スタッフが補充する経路を確認します。使い終えたカップの回収場所も、通路と合わせて検討したい項目です。</p>
+          <p>水の配布に机2台、スポーツドリンクに2台、裏で飲み物を準備する机が1台なら、レンタルするのは合計5台です。コースに面して並ぶのは4台なので、幅1.8mなら机だけで7.2m。看板とカップ回収場所の分は別に確保します。</p>
+          <p><Link href="/articles/marathon-water-station-layout">給水所の配置図で、机の台数とスタッフの補充経路を確認する →</Link></p>
           <p>大会期間に合わせてAEDを手配する際は、<Link href="/articles/construction-site-aed-rental#cost">短期レンタルの見積もりと受け取り・返却の確認項目</Link>もご活用ください。</p>
           <p>救護所では、担当者と表示・電源・連絡方法・搬送経路を確認します。医療体制やAEDの配置・運用は救護計画で別途決める事項です。テントや看板の手配だけで、救護の準備が整うわけではありません。</p>
         </section>

@@ -96,8 +96,15 @@ export default function Page() {
         <Call slug={slug} placement="y-list" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/25a53a5fa3b.html?view=grid&prom=1",shop:true,label:"Yahoo!店でコンテナ台車と専用ドーリーを比べる"}}/>
         <NextGuide slug="commercial-cart-selection-guide">箱以外の荷物も運ぶなら、平台車やハンドル付き台車も比較</NextGuide>
       </>},
+      {id:"parts-12",heading:"6輪台車の真ん中の車輪だけ傷んだとき",body:<>
+        <p>6輪の台車には、向きを変えられる車輪と、向きが固定された車輪を組み合わせるものがあります。まず本体の品番と不調がある位置を控え、車輪だけを交換できるか、金具ごとの部品になるかを確かめます。</p>
+        <p>箱を載せる枠の内寸が同じでも、交換部品まで同じとは限りません。フレームの変形や荷台のがたつきがあるときは、使用を止めて本体の点検を依頼します。</p>
+        <Call slug={slug} placement="parts-12" action={{"href":"https://store.shopping.yahoo.co.jp/signcity-yshop/3aa25e5a5da.html?view=grid&prom=1","label":"Yahoo!店で取付金具の形を見比べる","shop":true}}/>
+        <NextGuide slug="cart-caster-hole-pitch">取付穴ピッチと取付高の測り方を確認する</NextGuide>
+      </>},
     ]}
     faq={[
+      {q:"キャスターを替えるときも枠内寸法を測りますか？",a:"箱との適合には枠内寸法を使います。車輪の交換では本体品番を起点に、取付方法や取付高を確認します。"},
       {q:"オリコンの底が幅400mmなら「300〜400」の台車を買えますか？",a:"品名にその表記があるFCD-3050-Sの枠内幅は最大395mmです。別の品番も含め、枠の内側に底の出っ張りまで入るかを確かめます。"},
       {q:"専用ドーリーと伸縮式コンテナ台車の違いは？",a:"使う箱の品番が決まっていて対応する専用品があれば、適合表から選べます。大きさの違う箱を扱う場合は、伸縮式の調整範囲と変更に必要な作業も比較します。"},
       {q:"ストッパー付きなら坂道に置けますか？",a:"傾斜地での保持を前提にせず、平らで安定した場所で使います。積み下ろしをする場所と、保管する場所の両方を確認してください。"},

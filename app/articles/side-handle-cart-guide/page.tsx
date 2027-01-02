@@ -1,3 +1,4 @@
+import { StockCards } from "@/components/article/stock-cards";
 import Image from "next/image";
 import { Call, NextGuide, planningSchema } from "@/components/article/field-planning";
 import Link from "next/link";
@@ -13,202 +14,30 @@ const ARTICLE_IMG = "/images/articles/side-handle-cart-guide";
 
 export const metadata: Metadata = {
   title:
-    "サイドハンドル台車とは？長尺物・箱物を運びやすいグランカート・板物搬送台車の選び方",
+    "サイドハンドル台車の選び方｜長尺物の載せ方とグランカート6機種の違い",
   description:
-    "サイドハンドル台車とは、台車の横側にハンドルが付いた長尺物・箱物の運搬に便利な台車です。グランカートのサイレントタイプ・通常タイプ、板物搬送台車イタチ、カルティオやバーディワゴンとの使い分けを現場別に解説します。",
+    "サイドハンドル台車は真横に動く？ 長尺物を両側の持ち手の間に置く場合と、板材を立てて運ぶ場合の違いを解説。グランカートの荷台・均等荷重・車輪径・騒音値と、TPX-710・810・910の交換キャスターを比較します。",
   alternates: { canonical: `${SITE_URL}/articles/${SLUG}` },
   openGraph: {
     url: "/articles/side-handle-cart-guide",
     title:
-      "サイドハンドル台車とは？長尺物・箱物を運びやすいグランカート・板物搬送台車の選び方",
+      "サイドハンドル台車の選び方｜長尺物の載せ方とグランカート6機種の違い",
     description:
-      "サイドハンドル台車とは、台車の横側にハンドルが付いた長尺物・箱物の運搬に便利な台車です。グランカートのサイレントタイプ・通常タイプ、板物搬送台車イタチ、カルティオやバーディワゴンとの使い分けを現場別に解説します。",
+      "サイドハンドル台車は真横に動く？ 長尺物を両側の持ち手の間に置く場合と、板材を立てて運ぶ場合の違いを解説。グランカートの荷台・均等荷重・車輪径・騒音値と、TPX-710・810・910の交換キャスターを比較します。",
     type: "article",
     publishedTime: "2026-07-04",
-    modifiedTime: "2027-01-01",
+    modifiedTime: "2027-01-02",
     images: [`${ARTICLE_IMG}/hero.jpg`],
   },
 };
 
-const UTM = "utm_source=sagyou_navi";
-const YQ = "?sc_i=shopping-pc-web-result-storesch-rsltlst-title&ea=";
-const productImage = (id: string) => `/products/${id}.jpg`;
-
-function buildUrl(url: string, utm: string): string {
-  if (!url) return url;
-  const hashIndex = url.indexOf("#");
-  const append = (base: string) =>
-    `${base}${base.includes("?") ? "&" : "?"}${utm}`;
-  if (hashIndex === -1) return append(url);
-  return `${append(url.slice(0, hashIndex))}${url.slice(hashIndex)}`;
-}
-
-const u = (url: string) => buildUrl(url, UTM);
-
-const URL_GRANCART_LIST =
-  "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%AB%E3%83%BC%E3%83%88&view=grid";
-const URL_CART_LIST =
-  "https://store.shopping.yahoo.co.jp/signcity-yshop/b1bfc8c2c2.html";
-const URL_MAT_LIST =
-  "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=%E8%B6%B3%E8%85%B0%E3%83%9E%E3%83%83%E3%83%88#CentSrchFilter1";
-const URL_TRUSCO_LIST =
-  "https://store.shopping.yahoo.co.jp/signcity-yshop/a5c8a5e9a5.html#sideNaviItems";
-const URL_ITACHI =
-  "https://store.shopping.yahoo.co.jp/signcity-yshop/160115.html";
-
-type Item = {
-  id: string;
-  imgId?: string;
-  name: string;
-  col1: string;
-  col2: string;
-  col3: string;
-  url: string;
-};
-
-const GRANCART_ITEMS: Item[] = [
-  {
-    id: "160109",
-    name: "グランカート サイレント サイドハンドルタイプ TPX-710",
-    col1: "サイレント・サイドハンドル",
-    col2: "718×468mm／均等荷重200kg／騒音値32dB",
-    col3: "店舗・施設・小規模倉庫の静音搬送",
-    url: `https://store.shopping.yahoo.co.jp/signcity-yshop/160109.html${YQ}`,
-  },
-  {
-    id: "160110",
-    name: "グランカート サイレント サイドハンドルタイプ TPX-810",
-    col1: "サイレント・サイドハンドル",
-    col2: "800×535mm／均等荷重300kg／騒音値32dB",
-    col3: "倉庫・館内搬送・長尺箱に",
-    url: `https://store.shopping.yahoo.co.jp/signcity-yshop/160110.html${YQ}`,
-  },
-  {
-    id: "160111",
-    name: "グランカート サイレント サイドハンドルタイプ TPX-910",
-    col1: "サイレント・サイドハンドル",
-    col2: "900×605mm／均等荷重400kg／低騒音（値は商品ページで確認）",
-    col3: "大きめの箱・資材搬送に",
-    url: `https://store.shopping.yahoo.co.jp/signcity-yshop/160111.html${YQ}`,
-  },
-  {
-    id: "160105",
-    name: "グランカート サイドハンドルタイプ TP-810",
-    col1: "通常・サイドハンドル",
-    col2: "800×535mm／均等荷重300kg／騒音値55.3dB",
-    col3: "倉庫・工場の一般運搬に",
-    url: `https://store.shopping.yahoo.co.jp/signcity-yshop/160105.html${YQ}`,
-  },
-  {
-    id: "160106",
-    name: "グランカート サイドハンドルタイプ TP-910",
-    col1: "通常・サイドハンドル",
-    col2: "900×605mm／均等荷重400kg／騒音値59.3dB",
-    col3: "大型荷物・資材搬送に",
-    url: `https://store.shopping.yahoo.co.jp/signcity-yshop/160106.html${YQ}`,
-  },
-  {
-    id: "218373",
-    name: "グランカートサイレント サイドハンドル 800×535 ストッパー付 TPX-810S",
-    col1: "サイレント・ストッパー付",
-    col2: "800×535mm／均等荷重300kg目安",
-    col3: "積み下ろし・仮置きが多い現場に",
-    url: `https://store.shopping.yahoo.co.jp/signcity-yshop/218373.html${YQ}`,
-  },
-];
-
 const GRANCART_COMPARE = [
-  { id: "160109", name: "TPX-710", type: "サイレント・サイドハンドル", size: "718×468mm", load: "200kg", silent: "◎（32dB）", stopper: "なし", use: "店舗・施設・小規模倉庫", url: `https://store.shopping.yahoo.co.jp/signcity-yshop/160109.html${YQ}` },
-  { id: "160110", name: "TPX-810", type: "サイレント・サイドハンドル", size: "800×535mm", load: "300kg", silent: "◎（32dB）", stopper: "なし", use: "倉庫・館内搬送・長尺箱", url: `https://store.shopping.yahoo.co.jp/signcity-yshop/160110.html${YQ}` },
-  { id: "160111", name: "TPX-910", type: "サイレント・サイドハンドル", size: "900×605mm", load: "400kg", silent: "◎（値は商品ページで確認）", stopper: "なし", use: "大きめの箱・資材搬送", url: `https://store.shopping.yahoo.co.jp/signcity-yshop/160111.html${YQ}` },
-  { id: "160105", name: "TP-810", type: "通常・サイドハンドル", size: "800×535mm", load: "300kg", silent: "（55.3dB）", stopper: "なし", use: "倉庫・工場の一般運搬", url: `https://store.shopping.yahoo.co.jp/signcity-yshop/160105.html${YQ}` },
-  { id: "160106", name: "TP-910", type: "通常・サイドハンドル", size: "900×605mm", load: "400kg", silent: "（59.3dB）", stopper: "なし", use: "大型荷物・資材搬送", url: `https://store.shopping.yahoo.co.jp/signcity-yshop/160106.html${YQ}` },
-  { id: "218373", name: "TPX-810S", type: "サイレント・ストッパー付", size: "800×535mm", load: "300kg目安", silent: "◎", stopper: "あり", use: "積み下ろし・仮置きが多い現場", url: `https://store.shopping.yahoo.co.jp/signcity-yshop/218373.html${YQ}` },
-  { id: "159891", name: "TP702CHBA", type: "固定ハンドル＋ボックス付", size: "718×468mm系", load: "200kg系", silent: "（商品ページで確認）", stopper: "なし", use: "小物・部品・工具の運搬", url: `https://store.shopping.yahoo.co.jp/signcity-yshop/159891.html${YQ}` },
-];
-
-const CARTS: Item[] = [
-  {
-    id: "167468",
-    name: "カルティオ 新型 ブラック MPK-780-BK",
-    col1: "通常台車",
-    col2: "小口・軽量物の水平運搬",
-    col3: "標準的な運搬。軽量・静音",
-    url: "https://store.shopping.yahoo.co.jp/signcity-yshop/167468.html",
-  },
-  {
-    id: "190479",
-    name: "カルティオ 新型 ブルー MPK-780-B",
-    col1: "通常台車",
-    col2: "小口・軽量物の水平運搬",
-    col3: "色分け運用に",
-    url: "https://store.shopping.yahoo.co.jp/signcity-yshop/190479.html",
-  },
-  {
-    id: "190475",
-    name: "カルティオ 新型 ブラック スチールストッパー付 MPK780BKSS",
-    col1: "通常台車（ストッパー付）",
-    col2: "積み下ろし時に停止保持",
-    col3: "停車作業が多い現場に",
-    url: "https://store.shopping.yahoo.co.jp/signcity-yshop/190475.html",
-  },
-];
-
-const WAGONS: Item[] = [
-  {
-    id: "bdw672",
-    imgId: "bdw672yg",
-    name: "TRUSCO バーディワゴン 750×500×H600 2段 ホワイト BDW-672-W",
-    col1: "ツールワゴン（2段）",
-    col2: "工具・部品の整理移動",
-    col3: "標準サイズの2段ワゴン",
-    url: "https://item.rakuten.co.jp/crecote-shop/ta005289-bdw672w/",
-  },
-  {
-    id: "bdw763",
-    imgId: "bdw763yg",
-    name: "TRUSCO バーディワゴン 600×400×H740 3段 ホワイト BDW-763-W",
-    col1: "ツールワゴン（3段）",
-    col2: "細かな部品・工具を段で分けたい",
-    col3: "コンパクトな3段ワゴン",
-    url: "https://item.rakuten.co.jp/crecote-shop/ta005293-bdw763w/",
-  },
-  {
-    id: "bdw692",
-    imgId: "bdw773w",
-    name: "TRUSCO バーディワゴン 900×600×H600 2段 ホワイト BDW-692-W",
-    col1: "ツールワゴン（2段・大型）",
-    col2: "大きめの工具・作業用品の整理移動",
-    col3: "広い天板の2段ワゴン",
-    url: "https://item.rakuten.co.jp/crecote-shop/ta005291-bdw692w/",
-  },
-];
-
-const MATS: Item[] = [
-  {
-    id: "158664",
-    name: "TRUSCO 足腰マット（厚さ17mm）黒 450×600mm TAM-4560-17",
-    col1: "足腰マット（小）",
-    col2: "450×600mm／厚17mm",
-    col3: "作業位置に合わせて置きやすい小サイズ",
-    url: `https://store.shopping.yahoo.co.jp/signcity-yshop/158664.html?sc_i=shopping-pc-web-result-storesch-rsltlst-img&ea=`,
-  },
-  {
-    id: "158666",
-    name: "TRUSCO 足腰マット（厚さ17mm）黒 450×1200mm TAM-4512-17",
-    col1: "足腰マット（中）",
-    col2: "450×1200mm／厚17mm",
-    col3: "作業台前などの中サイズ",
-    url: `https://store.shopping.yahoo.co.jp/signcity-yshop/158666.html?sc_i=shopping-pc-web-result-storesch-rsltlst-img&ea=`,
-  },
-  {
-    id: "158667",
-    name: "TRUSCO 足腰マット（厚さ17mm）黒 450×1500mm TAM-4515-17",
-    col1: "足腰マット（長）",
-    col2: "450×1500mm／厚17mm",
-    col3: "長めの立ち作業ラインに",
-    url: `https://store.shopping.yahoo.co.jp/signcity-yshop/158667.html?sc_i=shopping-pc-web-result-storesch-rsltlst-img&ea=`,
-  },
+  { id: "160109", name: "TPX-710", type: "サイレント・サイドハンドル", size: "718×468mm", load: "200kg", silent: "32dB", stopper: "なし", use: "店舗・施設・小規模倉庫", url: "https://www.orange-book.com/ja/c/products/index.html?itemCd=TPX710++++++++++++++++++++++++8000" },
+  { id: "160110", name: "TPX-810", type: "サイレント・サイドハンドル", size: "800×535mm", load: "300kg", silent: "32dB", stopper: "なし", use: "倉庫・館内搬送・長尺箱", url: "https://www.orange-book.com/ja/c/products/index.html?itemCd=TPX810++++++++++++++++++++++++8000" },
+  { id: "160111", name: "TPX-910", type: "サイレント・サイドハンドル", size: "900×605mm", load: "400kg", silent: "44dB", stopper: "なし", use: "大きめの箱・資材搬送", url: "https://www.orange-book.com/ja/c/products/index.html?itemCd=TPX910++++++++++++++++++++++++8000" },
+  { id: "160105", name: "TP-810", type: "通常・サイドハンドル", size: "800×535mm", load: "300kg", silent: "55.3dB", stopper: "なし", use: "倉庫・工場の一般運搬", url: "https://www.orange-book.com/ja/c/products/index.html?itemCd=TP810+++++++++++++++++++++++++8000" },
+  { id: "160106", name: "TP-910", type: "通常・サイドハンドル", size: "900×605mm", load: "400kg", silent: "59.3dB", stopper: "なし", use: "大型荷物・資材搬送", url: "https://www.orange-book.com/ja/c/products/index.html?itemCd=TP910+++++++++++++++++++++++++8000" },
+  { id: "218373", name: "TPX-810S", type: "サイレント・ストッパー付", size: "800×535mm", load: "300kg", silent: "44dB", stopper: "あり", use: "積み下ろし・仮置きが多い現場", url: "https://www.orange-book.com/ja/c/products/index.html?itemCd=TPX810S+++++++++++++++++++++++8000" },
 ];
 
 const TYPE_TABLE = [
@@ -264,6 +93,7 @@ const CHECKLIST = [
 ];
 
 const FAQ_ITEMS = [
+  {q:"サイドハンドル台車なら横移動できますか？",a:"持ち手の向きと車輪の動きは別です。掲載しているグランカートの6機種は自在2輪・固定2輪の構成です。真横への移動が必要な場合は4輪自在などの仕様を確認します。"},
   {
     q: "サイドハンドル台車とは何ですか？",
     a: "サイドハンドル台車とは、荷台の横側にハンドルが付いた台車です。長尺物や大きめの箱を載せたときに、荷物の向きに合わせて押しやすい点が特徴です。",
@@ -289,102 +119,6 @@ const FAQ_ITEMS = [
     a: "小口荷物にはカルティオ、工具や部品管理にはバーディワゴン、立ち作業や梱包作業が多い場所には足腰マットも検討できます。現場の運搬作業全体を見直すと、台車だけでは解決できない作業負担にも対応しやすくなります。",
   },
 ];
-
-function CTA({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <div className="my-6">
-      <a
-        href={href}
-        target="_blank"
-        rel="nofollow noopener noreferrer"
-        className="block w-full rounded-lg bg-gray-900 px-6 py-4 text-center font-bold text-white transition-colors hover:bg-gray-700"
-      >
-        {children}
-      </a>
-    </div>
-  );
-}
-
-function FinalCTA({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <div className="my-6">
-      <a
-        href={href}
-        target="_blank"
-        rel="nofollow noopener noreferrer"
-        className="block w-full rounded-lg bg-gray-900 px-6 py-6 text-center text-lg font-bold text-white shadow-lg transition-colors hover:bg-gray-700"
-      >
-        {children}
-      </a>
-    </div>
-  );
-}
-
-function ProductCard({ item }: { item: Item }) {
-  const imgId = item.imgId ?? item.id;
-  return (
-    <a
-      href={u(item.url)}
-      target="_blank"
-      rel="nofollow noopener noreferrer"
-      className="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:shadow-md"
-    >
-      <div className="aspect-square w-full overflow-hidden bg-gray-50">
-        <Image width={320} height={320} sizes="(min-width: 768px) 245px, 45vw"
-          src={productImage(imgId)}
-          alt={item.name}
-          loading="lazy"
-          className="h-full w-full object-contain p-2 transition group-hover:scale-105"
-        />
-      </div>
-      <div className="flex flex-1 flex-col p-3">
-        <p className="text-sm font-medium leading-snug text-gray-900">
-          {item.name}
-        </p>
-        <p className="mt-1 text-xs text-gray-600">
-          {item.col1}／{item.col2}
-        </p>
-        <p className="mt-1 flex-1 text-xs leading-relaxed text-gray-600">
-          {item.col3}
-        </p>
-        <span className="mt-2 inline-block rounded bg-gray-900 px-3 py-1 text-center text-sm font-semibold text-white">
-          商品ページを見る
-        </span>
-      </div>
-    </a>
-  );
-}
-
-function ProductGrid({ items }: { items: Item[] }) {
-  return (
-    <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-      {items.map((item) => (
-        <ProductCard key={`${item.id}-${item.name}`} item={item} />
-      ))}
-    </div>
-  );
-}
-
-function ProductThumbLink({ id, href }: { id: string; href: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="nofollow noopener noreferrer"
-      className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white p-1.5 transition hover:shadow-sm"
-    >
-      <Image width={48} height={48}
-        src={productImage(id)}
-        alt=""
-        loading="lazy"
-        className="h-12 w-12 shrink-0 object-contain"
-      />
-      <span className="rounded bg-gray-900 px-2 py-1 text-xs font-semibold text-white">
-        商品ページ
-      </span>
-    </a>
-  );
-}
 
 function H2({ children }: { children: ReactNode }) {
   return <h2 className={cls.h2}>{children}</h2>;
@@ -415,7 +149,7 @@ export default function Page() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-[850px] px-4 py-10">
+      <main className="mx-auto max-w-6xl px-4 py-10">
         <nav className="mb-4 text-sm text-gray-500">
           <Link href="/" className="hover:underline">
             ホーム
@@ -432,17 +166,17 @@ export default function Page() {
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(planningSchema(SLUG)) }} />
         <h1 className={cls.h1}>
-          サイドハンドル台車とは？長尺物・箱物を運びやすいグランカート・板物搬送台車の選び方
+          サイドハンドル台車の選び方｜長尺物の載せ方とグランカート6機種の違い
         </h1>
 
         <p className="mb-6 text-sm text-gray-500">
-          公開日：2026年7月4日／2027年1月1日更新／約13分で読めます
+          公開日：2026年7月4日／2027年1月2日更新／約13分で読めます
         </p>
 
         <div className="my-8 rounded-lg border border-gray-300 bg-gray-100 p-5 leading-relaxed">
           <p className="mb-2 font-bold">サイドハンドル台車とは（要点）</p>
           <p className={cls.body.replace("mb-4 ", "")}>
-            サイドハンドル台車とは、荷台の短辺側ではなく横側にハンドルが付いた台車です。長尺物や大きめの箱を載せたときに、荷物の向きに合わせて押しやすく、倉庫・店舗・施設・工場などでの運搬に使いやすいタイプです。長尺商品や箱物を運ぶならグランカートのサイドハンドルタイプ、静音性を重視するならグランカートサイレント、板材や長物板を立てかけて運びたい場合は板物搬送台車イタチも候補になります。選ぶ際は、荷物の長さ・重さ・幅、通路幅、床面、騒音への配慮、ストッパーの有無、保管場所を確認しましょう。
+            サイドハンドル台車は、荷台の長い辺に沿って持ち手が付いた台車です。長い箱を前後に通せる一方、真横に動くかどうかは車輪の組み合わせで決まります。例えばグランカートのTPX-710とTPX-810はどちらも固定輪が2個あります。狭い通路で横に寄せたい場合は、4輪自在の平台車も比較してください。
           </p>
         </div>
 
@@ -451,10 +185,16 @@ export default function Page() {
           alt="サイドハンドル台車で長尺の箱物を運搬するイメージ"
         />
 
-        <CTA href={u(GRANCART_ITEMS[1].url)}>
-          長尺物・箱物の運搬に便利なグランカート サイドハンドルタイプを確認する
-        </CTA>
-
+        <div className="mb-6 space-y-4" id="grancart">
+          <h2 className="text-2xl font-bold">箱を寝かせて運ぶ3機種と、板材を立てて運ぶ1機種</h2>
+          <p className={cls.body}>長い段ボール箱なら両側の持ち手の間に収まるかを確認します。下の最初の3機種では荷台の幅が468mm、535mm、605mmと変わります。持ち手の内側の有効幅は別途確認が必要です。板を立てて支える場合には構造の違うイタチも候補になります。</p>
+          <StockCards slug={SLUG} folder="site-guides" items={[
+          ["160109","サイド・小型","TPX-710","718×468mm。均等荷重200kg、車輪径100mm。"],
+          ["160110","サイド・中型","TPX-810","800×535mm。均等荷重300kg、車輪径125mm。"],
+          ["160111","サイド・大型","TPX-910","900×605mm。均等荷重400kg、車輪径125mm。"],
+          ["160115","板物搬送用イタチ","ITA-1","固定車輪と補助車輪が各2個。板材専用の構造を確認。"]
+        ]}/>
+        </div>
         <H2>サイドハンドル台車とは？普通の台車との違い</H2>
 
         <ArticleImg
@@ -578,10 +318,7 @@ export default function Page() {
           積み下ろしや仮置きが多い現場では、ストッパー付きのタイプも確認しておくと便利です。
         </p>
 
-        <ProductGrid items={GRANCART_ITEMS} />
-        <CTA href={u(URL_GRANCART_LIST)}>
-          グランカート販売一覧から、サイドハンドル・サイレント・ストッパー付きタイプを確認する
-        </CTA>
+        <Call slug={SLUG} placement="gcarts" action={{"href":"https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%AB%E3%83%BC%E3%83%88","label":"Yahoo!店でグランカートの種類を比較する","shop":true}}/>
 
         <H2>グランカート サイレントと通常タイプの違い</H2>
 
@@ -641,10 +378,10 @@ export default function Page() {
                 <th className="border px-3 py-2">タイプ</th>
                 <th className="border px-3 py-2">荷台サイズ目安</th>
                 <th className="border px-3 py-2">均等荷重目安</th>
-                <th className="border px-3 py-2">静音性</th>
+                <th className="border px-3 py-2">騒音値</th>
                 <th className="border px-3 py-2">ストッパー</th>
                 <th className="border px-3 py-2">向いている用途</th>
-                <th className="border px-3 py-2">商品ページ</th>
+                <th className="border px-3 py-2">メーカー仕様</th>
               </tr>
             </thead>
             <tbody>
@@ -658,16 +395,22 @@ export default function Page() {
                   <td className="border px-3 py-2">{row.stopper}</td>
                   <td className="border px-3 py-2">{row.use}</td>
                   <td className="border px-3 py-2">
-                    <ProductThumbLink id={row.id} href={u(row.url)} />
+                    <a className="text-emerald-900 underline" href={row.url}>仕様表</a>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <CTA href={u(URL_GRANCART_LIST)}>
-          グランカート販売一覧から、サイレント・通常タイプ・ストッパー付きモデルを比較する
-        </CTA>
+        <H3>交換用キャスターも本体のサイズで変わる</H3>
+        <p className={cls.body}>同じサイレントタイプでも、TPX-710は径100mmで、指定の交換部品は自在のTYBPJ-100-Gと固定のTYBPK-100-Gです。TPX-810とTPX-910は径125mmで、次の2点が仕様表に記載されています。ボルトの数だけで判断せず、台車の品番と車輪の位置を照合します。</p>
+        <div id="spares" className="mx-auto mb-5 max-w-xl [&_[data-field-panel]]:lg:grid-cols-2">
+          <StockCards slug={SLUG} folder="site-guides" items={[
+          ["218411","125mm・自在","TYBPJ-125-G","金具の向きが変わるタイプ。取付高144mm。"],
+          ["218413","125mm・固定","TYBPK-125-G","車輪の向きが一定のタイプ。取付高144mm。"]
+        ]}/>
+        </div>
+        <NextGuide slug="cart-caster-hole-pitch">取付穴ピッチと取付高の違いを図で確認する</NextGuide>
 
         <H2>板物搬送台車「イタチ」とグランカートの違い</H2>
 
@@ -720,9 +463,7 @@ export default function Page() {
             </tbody>
           </table>
         </div>
-        <CTA href={u(URL_ITACHI)}>
-          板材や長物板を立てかけて運ぶなら、板物搬送台車イタチを確認する
-        </CTA>
+        <Call slug={SLUG} placement="itachi" action={{"href":"https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=%E6%9D%BF%E7%89%A9%E6%90%AC%E9%80%81%E5%8F%B0%E8%BB%8A","label":"Yahoo!店で板物搬送台車を確認する","shop":true}}/>
 
         <H2>サイドハンドル台車を選ぶときのチェックポイント</H2>
         <H3>荷物の長さ・幅・重さを確認する</H3>
@@ -761,19 +502,18 @@ export default function Page() {
         <p className={cls.body}>
           小口荷物や標準的な運搬には、軽量・静音のカルティオが扱いやすい選択肢です。
         </p>
-        <ProductGrid items={CARTS} />
-        <CTA href={u(URL_CART_LIST)}>
-          小口荷物や標準的な運搬には、カルティオをはじめとした運搬台車一覧を確認する
-        </CTA>
+        <StockCards slug={SLUG} folder="site-guides" items={[
+          ["167468","カルティオ・黒","MPK-780-BK","780×490mmの折りたたみハンドル。"],
+          ["190479","カルティオ・青","MPK-780-B","780×490mm。使用する部署ごとに色を分けたいときに。"],
+          ["190475","駐車用ストッパー付き","MPK780BKSS","スチールストッパー MPK-780-SS付き。"]
+        ]}/>
+        <NextGuide slug="carutio-cart-guide">カルティオ本体とストッパーの違いを確認する</NextGuide>
 
         <H3>工具や部品を整理して運ぶならバーディワゴン</H3>
         <p className={cls.body}>
           工具や部品を段ごとに整理して運びたい場合は、ツールワゴンのバーディワゴンが便利です。
         </p>
-        <ProductGrid items={WAGONS} />
-        <CTA href={u(WAGONS[0].url)}>
-          工具・部品・作業用品の整理移動には、TRUSCOバーディワゴンも確認する
-        </CTA>
+        <Call slug={SLUG} placement="wagon" action={{"href":"https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=%E3%83%90%E3%83%BC%E3%83%87%E3%82%A3%E3%83%AF%E3%82%B4%E3%83%B3","label":"Yahoo!店でバーディワゴンの段数と寸法を見る","shop":true}}/>
 
         <H3>立ち作業・梱包作業が多い場所には足腰マット</H3>
         <p className={cls.body}>
@@ -785,15 +525,13 @@ export default function Page() {
           alt="台車作業と足腰マットを組み合わせた作業場のイメージ"
         />
 
-        <ProductGrid items={MATS} />
-        <CTA href={u(URL_MAT_LIST)}>
-          立ち作業や梱包作業が多い場所には、足腰マットも確認する
-        </CTA>
-
-        <H3>運搬台車だけでなく作業環境全体で見直す</H3>
-        <p className={cls.body}>
-          台車だけでなく、ワゴンや足腰マットも含めて作業環境全体を見直すことで、運搬・仕分け・立ち作業の負担をまとめて軽減しやすくなります。
-        </p>
+        <H3>工具を分けて運ぶワゴンと、梱包台の前に置くマット</H3>
+        <p className={cls.body}>同じ600×400mmのワゴンでも、工具を頻繁に手に取る場合には開いた棚、細かな部品を収納したい場合には引き出し付きを比較します。マットは台車の走路や扉の開閉範囲を避けて置けるか、奥行きまで確認します。</p>
+        <StockCards slug={SLUG} folder="site-guides" items={[
+          ["173509","ワゴン・双輪","BDW-662D-W","600×400×高さ600mm。ホワイト。"],
+          ["173689","ワゴン・引き出し付き","BDW-963V-OROR","600×400mm。オレンジ。工具と小物の仕分けに。"],
+          ["158667","足腰マット","TAM-4515-17","黒、450×1,500mm。厚さ17mm。"]
+        ]}/>
 
         <H2>サイドハンドル台車選びでよくある失敗</H2>
         <div className="my-4 overflow-x-auto">
@@ -849,14 +587,10 @@ export default function Page() {
 
         <div className="mt-12 rounded-lg border border-gray-300 bg-gray-50 p-6">
           <h2 className={cls.ctaH3}>
-            現場や倉庫などで必須な作業用品が全て揃います！
+            荷物と通路に合う台車を探す
           </h2>
-          <p className={cls.body}>
-            サイドハンドル台車・グランカート・イタチ・カルティオ・バーディワゴン・足腰マットまで、現場の状況に合わせてまとめて確認できます。用途に応じて選ぶことが重要です。
-          </p>
-          <FinalCTA href={u(URL_TRUSCO_LIST)}>
-            トラスコ中山一覧から、運搬台車・ツールワゴン・足腰マットをまとめて確認する
-          </FinalCTA>
+          <p className={cls.body}>荷台の大きさと均等荷重を絞ったら、曲がり角やエレベーターに荷物と持ち手を含めて収まるか、車輪の向きや交換部品まで確かめましょう。</p>
+          <Call slug={SLUG} placement="end" action={{"href":"https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%AB%E3%83%BC%E3%83%88","label":"Yahoo!店でグランカートの仕様と在庫を確認する","shop":true}}/>
         </div>
 
         <script

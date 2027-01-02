@@ -20,6 +20,37 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "看板枠と重しの手配", action: "適合する枠・重しを見る",
+    destination: "https://gc-anzen.com/products/kouji-kanban/kanban-waku#s22",
+    related: [["sl-standing-sign-board-selection-guide","SL看板の寸法と文言"],["hoan-light-cone-pipe-holder","点滅灯の取付金具"]],
+    articles: ["sl-sign-weight-keeper"],
+  },
+  {
+    title: "月極駐車場の募集案内", action: "駐車場の設置例と製作方法を見る",
+    destination: "https://gc-sign.com/guide/parking-sign#install",
+    related: [["parking-lot-cone-placement","出入口のコーン配置"],["parking-block-sticker","区画番号の表示"],["tora-rope-parking-length","駐車区画のロープ"]],
+    articles: ["monthly-parking-vacancy-sign"],
+  },
+  {
+    title: "ホースバンドのサイズ比較", action: "楽天市場店でホースバンドを探す",
+    destination: "https://search.rakuten.co.jp/search/mall/%E3%83%9B%E3%83%BC%E3%82%B9%E3%83%90%E3%83%B3%E3%83%89/?sid=431961",
+    storeLabel: "看板のサインシティ 楽天市場店",
+    related: [["hose-connector-inner-outer-diameter","散水用コネクターの適合"],["caliper-bore-hole-pitch","ノギスで直径を測る"]],
+    articles: ["hose-band-size-range"],
+  },
+  {
+    title: "測量機器と標尺の手配", action: "グリーンクロスの標尺を比べる",
+    destination: "https://gc-anzen.com/products/sokuryo#g1",
+    related: [["one-person-leveling-rotary-laser-guide","回転レーザーの使い方"],["laser-level-slope-calculation","水勾配と読みの計算"],["construction-photo-board-solo","工事写真の撮り方"]],
+    articles: ["survey-staff-5m-selection"],
+  },
+  {
+    title: "柱や出入口の安全表示", action: "反射材と表示テープを比較",
+    destination: "https://gc-anzen.com/products/road-material#s10",
+    related: [["factory-floor-line-tape","床のラインテープ"],["outdoor-stair-anti-slip-tape","屋外階段の滑り止め"],["parking-lot-cone-placement","駐車場のコーン配置"]],
+    articles: ["tiger-tape-reflective-fluorescent"],
+  },
+  {
     title: "夜間工事の保安灯", action: "取付金具とレンタル品を見る",
     destination: "https://gc-anzen.com/products/hoan-light#decision",
     related: [["tankan-barricade-rental-count","単管バリケードの台数"],["roadwork-traffic-control-equipment","交通規制の資材"],["sl-standing-sign-board-selection-guide","SL看板のサイズ"]],

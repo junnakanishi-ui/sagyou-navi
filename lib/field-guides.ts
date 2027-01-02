@@ -20,6 +20,25 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "コーンバーの購入・レンタル", action: "固定式・伸縮式の18品番を見る",
+    destination: "https://gc-anzen.com/products/color-cone/cone-bar#specs",
+    related: [["parking-lot-cone-placement", "駐車場での配置と必要本数"], ["cone-weight-inner-diameter", "コーンの重りと内径"], ["plastic-chain-joint-size", "チェーンのつなぎ方"]],
+    articles: ["cone-bar-length-ring"],
+  },
+  {
+    title: "倉庫・搬入口の看板製作", action: "バース番号の配置と製作例を見る",
+    destination: "https://gc-sign.com/enterprise/logistics-signs#visibility",
+    related: [["warehouse-delivery-reception-sign", "納品受付と待機場所の文例"], ["warehouse-shelf-numbering", "倉庫の棚番と棚札"], ["factory-tour-signage", "工場見学の順路"]],
+    articles: ["warehouse-shutter-bay-number"],
+  },
+  {
+    title: "伸縮式コンテナ台車の品番比較", action: "Yahoo!店で台車の品番を探す",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=%E4%BC%B8%E7%B8%AE%E5%BC%8F%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E5%8F%B0%E8%BB%8A",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["commercial-cart-selection-guide", "運搬台車の種類と用途"], ["tape-measure-width-selection", "メジャーで内寸を測る"], ["carutio-cart-guide", "カルティオのストッパー"]],
+    articles: ["container-dolly-inner-size"],
+  },
+  {
     title: "看板枠と重しの手配", action: "適合する枠・重しを見る",
     destination: "https://gc-anzen.com/products/kouji-kanban/kanban-waku#s22",
     related: [["sl-standing-sign-board-selection-guide","SL看板の寸法と文言"],["hoan-light-cone-pipe-holder","点滅灯の取付金具"]],

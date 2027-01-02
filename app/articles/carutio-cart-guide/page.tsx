@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProductCard } from "@/components/work/product-card";
+import { StockCards } from "@/components/article/stock-cards";
 import {
   ArticleLayout,
   ArticleContent,
@@ -14,7 +14,6 @@ import {
   type RelatedArticle,
 } from "@/components/article";
 import { ARTICLES } from "@/lib/articles";
-import { STORE_LINKS } from "@/lib/product-links";
 
 const SLUG = "carutio-cart-guide";
 
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
   title:
     "軽量樹脂台車カルティオの選び方｜サイズ・耐荷重・静音・ストッパーの違い",
   description:
-    "トラスコ中山の軽量樹脂台車「カルティオ」の選び方を解説。サイズ・耐荷重・静音キャスター・ストッパーの違いと、工場・倉庫・店舗での選定ポイントを整理します。",
+    "トラスコのカルティオ台車を荷台寸法・耐荷重・キャスターで比較。MPK-780に後付けできる樹脂製とスチール製のストッパー、MPK-720との適合の違い、台車本体と部品の見分け方を解説します。",
   openGraph: {
     url: "/articles/carutio-cart-guide",
     images: ["/images/articles/kartio-lightweight-benefit.jpg"],
@@ -49,8 +48,12 @@ const faqItems = [
     a: "オフィス・店舗・病院など床を傷つけたくない場所や、騒音を抑えたい環境では静音・ノーマーキングタイプのキャスターが選ばれます。工場内のコンクリート床で騒音が気にならない場合は、標準キャスターでも問題ないことが多いです。",
   },
   {
-    q: "ストッパー付きはどんな場面で便利ですか？",
-    a: "段差のある場所や傾斜、荷物の積み下ろし中に台車が動いてしまうのを防ぎたいときに有効です。作業エリアが平坦で動かす頻度が高い場合は、ストッパーなしでも運用できる現場もあります。",
+    q: "ストッパーをかければ坂道にも停められますか？",
+    a: "いいえ。台車が勝手に動かない平らで安定した場所で使います。カルティオ用スチールストッパーの取扱説明書では、ストッパーを使っても斜面や凹凸のある不安定な路面では使用しないよう案内されています。",
+  },
+  {
+    q: "新型カルティオ用のストッパーはMPK-720にも付きますか？",
+    a: "ここで比較した新型MPK-780シリーズ用の樹脂・スチールの後付け部品は、どちらもMPK-720シリーズには使用できません。",
   },
   {
     q: "サイズは何を基準に選べばよいですか？",
@@ -66,6 +69,8 @@ const articleJsonLd = {
   description:
     "トラスコ中山の軽量樹脂台車「カルティオ」の選び方を、サイズ・耐荷重・静音キャスター・ストッパーの観点から解説。",
   datePublished: "2026-06-10",
+  dateModified: "2027-01-02",
+  image: "https://www.sagyou-navi.com/images/articles/kartio-lightweight-benefit.jpg",
   author: {
     "@type": "Organization",
     name: "株式会社トレード",
@@ -78,9 +83,9 @@ const articleJsonLd = {
   },
 };
 
-const relatedArticles = ARTICLES.filter(
-  (a) => a.slug !== "carutio-cart-guide" && a.available
-).slice(0, 3);
+const relatedArticles = ARTICLES.filter((a) => a.available && [
+  "commercial-cart-selection-guide", "cart-handle-hand-pinch-prevention-guide", "side-handle-cart-guide",
+].includes(a.slug));
 
 const RELATED: RelatedArticle[] = relatedArticles.map((a) => ({
   href: a.path,
@@ -90,6 +95,14 @@ const RELATED: RelatedArticle[] = relatedArticles.map((a) => ({
 export default function CarutioCartGuidePage() {
   return (
     <ArticleLayout faq={faqItems} articleJsonLd={articleJsonLd}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type":"ListItem", position:1, name:"トップ", item:"https://www.sagyou-navi.com/" },
+          { "@type":"ListItem", position:2, name:"記事一覧", item:"https://www.sagyou-navi.com/articles" },
+          { "@type":"ListItem", position:3, name:"カルティオ台車の選び方", item:"https://www.sagyou-navi.com/articles/carutio-cart-guide" },
+        ],
+      }) }} />
       <Breadcrumb current="カルティオ台車の選び方" />
       <ArticleHeader
         category="guide"
@@ -103,7 +116,7 @@ export default function CarutioCartGuidePage() {
       />
       <ArticleContent>
         <p className="mt-3 text-center text-sm text-muted-foreground">
-          トラスコ中山の軽量樹脂台車「カルティオ」シリーズ（イメージ）
+          トラスコ中山の軽量樹脂台車「カルティオ」シリーズ（イメージ）<br/>2027年1月2日更新
         </p>
           <p className="text-lg leading-relaxed text-muted-foreground">
             工場・倉庫・店舗の現場では、段ボールや資材、機材の運搬に台車が欠かせません。トラスコ中山の軽量樹脂台車「カルティオ」は、樹脂製で軽量・錆びにくいという特徴から、多くの現場で採用されています。しかし、シリーズ内にもサイズ・耐荷重・キャスター・ストッパーなど複数のバリエーションがあり、「どれを選べばよいか分からない」と感じる方も少なくありません。
@@ -231,13 +244,13 @@ export default function CarutioCartGuidePage() {
           {/* Section: Stoppers */}
           <section className="mt-12">
             <h2 className="text-3xl font-black text-foreground">
-              ストッパー付きを選ぶべき場面
+              ストッパーを使える場所と、後付けできる台車の確認
             </h2>
             <ConclusionBox>
-              傾斜や段差のある場所、荷物の積み下ろし中に台車が動くのを防ぎたい場合は、ストッパー付きが有効です。平坦な屋内で常に動かす運用なら、ストッパーなしでも問題ない現場もあります。
+              <strong>ストッパーを使う場合も、台車が自然に動き出さない平らで安定した場所を選んでください。</strong>カルティオ用スチールストッパーの取扱説明書では、坂道や凹凸のある不安定な場所での使用を禁じています。搬入口が傾斜しているときは、荷物を積み下ろす場所を平坦な位置に移します。
             </ConclusionBox>
             <p className="text-lg leading-relaxed text-muted-foreground">
-              ストッパーは片側2輪に付くタイプが一般的です。ブレーキをかけた状態で荷物を積み下ろすと、作業者の安全面でも安心感が増します。一方、頻繁に動かす作業では、ストッパーのオン・オフが手間になることもあるため、作業フローに合わせて選んでください。
+              ストッパーを買い足すときは、台車の品番を最初に見ます。例えば、新型のMPK-780シリーズには後付けの樹脂製とスチール製があります。台車のサイズや色が似ていても、MPK-720シリーズにこの2点は使えません。
             </p>
           </section>
 
@@ -289,27 +302,21 @@ export default function CarutioCartGuidePage() {
             </div>
           </section>
 
-          {/* Product card */}
-          <section className="mt-12">
-            <h2 className="text-3xl font-black text-foreground">
-              商品の一例
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              カルティオシリーズの一例です。サイズ・耐荷重・キャスター仕様は商品ページでご確認ください。
+          <section id="stopper" className="mt-12 space-y-5">
+            <h2 className="text-2xl font-black text-foreground">カルティオのストッパーを後付けする？ 本体ごと買う？</h2>
+            <p>台車が手元にあれば、まず後付け部品の2点から確認します。操作方法は樹脂製がレバーを左右に動かす方式、スチール製がペダルを踏んでロックする方式です。通路に置いたとき、足元に操作する空間が残るかも確かめます。</p>
+            <p>台車ごと必要なら、下の「本体」と書いた2点を比較してください。品名の末尾が「ストッパー付」なら台車本体を含み、「用ストッパー」なら部品です。</p>
+            <StockCards slug={SLUG} folder="site-fit" items={[
+              ["167470","後付け・樹脂","MPK-780-JS","新型用。レバーを左右に操作。"],
+              ["216702","後付け・スチール","MPK780SS","新型用。踏み込んでロックし、蹴り上げて解除。"],
+              ["216701","本体・樹脂付き","MPK-780-OD-JS","折りたたみ式の台車。オリーブドラブ。"],
+              ["190475","本体・スチール付き","MPK780BKSS","台車本体と一緒に選ぶ場合。ブラック。"],
+            ]}/>
+            <p className="text-sm leading-7">適合品番と使用上の注意はトラスコ中山の
+              <a className="underline" href="https://www.orange-book.com/ja/c/products/index.html?itemCd=MPK780JS++++++++++++++++++++++8000">樹脂製の仕様</a>、
+              <a className="underline" href="https://www.orange-book.com/ja/c/products/index.html?itemCd=MPK780SS++++++++++++++++++++++8000">スチール製の仕様</a>、
+              <a className="underline" href="https://image.trusco-sterra2.com/pdf/torisetsu/MPK780SS_8000__TS.pdf">スチールストッパーの取扱説明書（PDF）</a>で確認できます。
             </p>
-            <div className="mt-8 max-w-md">
-              <ProductCard
-                name="軽量樹脂台車 カルティオ（例）"
-                description="トラスコ中山の軽量樹脂台車カルティオ。樹脂製で軽量、現場での日常運搬に使いやすいシリーズです。"
-                imageId="167468"
-                links={{
-                  yahoo:
-                    "https://store.shopping.yahoo.co.jp/signcity-yshop/167468.html",
-                }}
-                utmContent="carutio_cart_guide_167468"
-                note="サイズ・耐荷重・在庫は商品ページでご確認ください。"
-              />
-            </div>
           </section>
 
         <FaqSection faq={faqItems} />
@@ -323,10 +330,10 @@ export default function CarutioCartGuidePage() {
           </section>
 
         <ArticleCTA
-          title="作業用品を探す"
-          description="台車・運搬具は各ストアで取り扱いがあります。在庫・価格は商品ページでご確認ください。"
+          title="カルティオの台車と交換部品を探す"
+          description="看板のサインシティYahoo!店で、品番別に台車本体と部品を確認できます。"
           buttonLabel="Yahoo!ショッピング"
-          url={STORE_LINKS.yahoo}
+          url="https://store.shopping.yahoo.co.jp/signcity-yshop/search.html?p=カルティオ"
           slug={SLUG}
           utcSuffix="cta_yahoo"
         />

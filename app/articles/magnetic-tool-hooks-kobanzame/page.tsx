@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { SafetyGuideLink } from "@/components/article/safety-guide-link";
 import { Call, Compare, Example, NextGuide, PlanningPage, planningMetadata } from "@/components/article/field-planning";
 import { StockCards } from "@/components/article/stock-cards";
 
@@ -57,6 +59,21 @@ export default function Page() {
         <Call slug={slug} placement="fit-9" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/221258.html",label:"Yahoo!店で六角棒レンチハンガーを見る",shop:true}}/>
         <NextGuide slug="hex-key-holder-sizes">対応9サイズとインチ工具との違いを見る</NextGuide>
       </>},
+      {id:"detail-choice",heading:"工具台車のスプレー缶が転がる。直径80mmまでの1本用を例に",body:<>
+        <p>作業台の上で缶を寝かせると、ほかの工具を取るたびに転がります。定位置を作るなら、缶の容量よりもまず外径を測ります。底の巻き締め部が胴より太ければ、そこも含めて確認します。</p>
+        <p>トラスコの樹脂マグネット缶ホルダーTPMH-88BKは、直径80mmまでの缶を1本収納する製品です。本体は幅90×奥行100×高さ120mm。引き出しを開けたときや、缶を真上に抜くときの空間を確かめます。</p>
+        <div className="sm:flex sm:items-center sm:gap-6" data-field-panel="">
+          <SafetyGuideLink article={slug} sponsored placement="image-yahoo-244086" destination="https://store.shopping.yahoo.co.jp/signcity-yshop/244086.html" className="mx-auto block w-48 shrink-0">
+            <Image src="/images/site-fit/244086.jpg" width={240} height={240} alt="樹脂マグネット缶ホルダー黒 TPMH-88BKをYahoo!店で見る" className="aspect-square object-contain"/>
+          </SafetyGuideLink>
+          <div><p><strong>TPMH-88BK　黒・1本用</strong></p>
+            <Call slug={slug} placement="detail-17-yahoo" action={{href:"https://store.shopping.yahoo.co.jp/signcity-yshop/244086.html",label:"Yahoo!店で缶ホルダーを見る",shop:true}}/>
+          </div>
+        </div>
+        <p>最大荷重3.5kgは台車の段差越えや振動を含めた保持保証ではありません。取付面の材質と状態を確かめ、移動時は缶を取り外します。スプレー缶は製品の保管条件を守り、高温になる所や直射日光が当たる所を避けてください。</p>
+        <Call slug={slug} placement="detail-17" action={{href:"https://item.rakuten.co.jp/signcity2024/244086/",label:"楽天市場店でTPMH-88BKの寸法を見る",shop:true}}/>
+        <NextGuide slug="caliper-bore-hole-pitch">ノギスで外径を測るときに数字が変わる理由</NextGuide>
+      </>},
       {id:"shop",heading:"手持ちの工具に合う品番を店舗で確認",body:<>
         <p>単品フックなら爪の径と奥行き、ハンガーなら付属フックの数、パネルなら取り付けるフックの適合を確認します。ワゴンに付けたまま移動すると、停止時と違う力が掛かります。移動前に工具を外して、引き出しなど落下しにくい場所へ戻しましょう。</p>
         <div className="flex flex-wrap gap-3">
@@ -66,12 +83,14 @@ export default function Page() {
       </>},
     ]}
     faq={[
+      {q:"スプレー缶の容量からホルダーのサイズは選べますか？",a:"同じ容量でも外径や高さが違います。ホルダーに入る部分の最大外径と、上から出し入れする余裕を実測してください。"},
       {q:"六角レンチ9本ならKBZ-6Kに全部掛けられますか？",a:"9本という本数だけでは決まりません。指定サイズとの一致、同じ寸法の重複、脚の長さと周囲の空間を確認します。"},
       {q:"コバンザメをステンレスの壁に付けられますか？",a:"ステンレスの種類によって磁石が付くものと付かないものがあります。取り付け可能な材質や厚み、接触面積を確認できない場合は、固定式や置き型の収納も検討してください。"},
       {q:"2個並べれば耐荷重は2倍ですか？",a:"荷重が片側に偏ることがあり、単純に倍とはいえません。長い工具や重い工具は、対象の形と重量に対応する専用ホルダーを選びます。"},
       {q:"角穴が10mmならどのフックも合いますか？",a:"爪の本数と間隔、板厚、裏の空きも関係します。KBZ-1とKBZ-2の付属品はTUR-FLです。追加するときは対象品番と適合表を確認します。"},
     ]}
     sources={[
+      {href:"https://www.orange-book.com/ja/c/products/index.html?itemCd=TPMH88BK++++++++++++++++++++++4500",label:"トラスコ中山｜TPMH-88BKの寸法・最大荷重・収納数"},
       {href:"https://www.orange-book.com/ja/c/products/index.html?itemCd=KBZMF+++++++++++++++++++++++++8000",label:"トラスコ中山｜KBZ-MFの仕様・注意事項"},
       {href:"https://www.orange-book.com/ja/c/products/index.html?itemCd=KBZMF2++++++++++++++++++++++++8000",label:"トラスコ中山｜KBZ-MF2の仕様・注意事項"},
       {href:"https://www.orange-book.com/ja/c/products/index.html?itemCd=KBZ1++++++++++++++++++++++++++8000",label:"トラスコ中山｜KBZ-1の仕様・注意事項"},

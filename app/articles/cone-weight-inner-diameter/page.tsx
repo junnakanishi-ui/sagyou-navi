@@ -61,8 +61,19 @@ export default function Page() {
         <NextGuide slug="parking-lot-cone-placement">駐車場のどこに何本置くかを図で考える</NextGuide>
         <NextGuide slug="color-cone-selection">カラーコーンの色とバー・チェーンの選び方</NextGuide>
       </>},
+      {id:"parts-6",heading:"黒い重しでもコーン用と表示板用は別に仕分ける",body:<>
+        <p>返却された重しの中に、中央の穴が丸くないものが混じっていたら、表示板の専用ベースかもしれません。コーンを通す丸穴の内径だけでは判断できない部品です。</p>
+        <p>例えばシェブロン表示板には幅560mmのベース、ミニには幅360mmのウエイトがあります。本体にかみ合う部分の形を品番と照合し、コーン用の在庫には含めず数えます。</p>
+        <Options slug={slug} items={[
+          {"code":"chevron-base","image":"/images/site-guides/1104-1106-52.jpg","name":"標準型用のベース","detail":"写真は本体との接合部。黒い部材の幅は560mm。","path":"https://gc-anzen.com/products/color-cone#code-1104-1106-52","label":"ベースの仕様"},
+          {"code":"chevron-mini","image":"/images/site-guides/1104-1106-55.jpg","name":"KYシェブロンミニ","detail":"高さ702mmの本体の表裏。対応する重しはミニ用です。","path":"https://gc-anzen.com/products/color-cone#code-1104-1106-55","label":"ミニの仕様"}
+        ]}/>
+        <Call slug={slug} placement="parts-6" action={{"href":"https://gc-anzen.com/products/color-cone#s13","label":"表示板本体とベースの品番を確認する"}}/>
+        <NextGuide slug="chevron-panel-base-rental">専用ベースの幅と奥行きを図で比べる</NextGuide>
+      </>},
     ]}
     faq={[
+      {q:"表示板の重しをコーンに流用できますか？",a:"専用ベースは本体に合わせた形状です。使用するコーンへの適合が分かる重しを用意します。"},
       {q:"バーと重りを買い替えるなら、コーンの高さだけで選べますか？",a:"重りが収まる裾の外形と、バーの輪が掛かる上部の太さは別々に確認します。上部に灯具や表示板がある場合は、輪を通せるかも確認します。"},
       {q:"カラーコーンの重りは何kgが標準？",a:"ここで比較した別付けタイプは2kgと4kgです。必要な重さはコーンの仕様、取り付けるもの、設置条件で変わります。指定がある場合は品番と重さの両方を確認してください。"},
       {q:"高さ70cmならどのコーンベッドでも合う？",a:"高さが同じでも根元の太さと台座の形が違います。重りの内径、外寸、厚みを確認し、根元で浮かずに収まるか照合します。"},

@@ -59,8 +59,15 @@ export default function Page() {
         <NextGuide slug="cart-handle-hand-pinch-prevention-guide">扉や柱の近くで台車を動かすときの手の位置</NextGuide>
         <Call slug={slug} placement="route" action={{href:shop,label:"看板のサインシティで平台車と関連用品を見る",shop:true}}/>
       </>},
+      {id:"parts-11",heading:"ルートバンの交換用キャスターは75mmだけで選べる？",body:<>
+        <p>メッシュタイプ用には、同じ径75mm、取付高92mmでも、自在のTYE-75EL、ストッパー付きのTYE-75ELS、固定のTYER-75ELがあります。元の台車でどの位置の車輪が傷んだか、写真で残しておくと照合しやすくなります。</p>
+        <p>例えば4輪自在の台車と、自在2輪・固定2輪の台車が1台ずつある場合、車輪は合計8個でも内訳は自在6個、固定2個です。台車品番ごとの適合とストッパーの有無も分けて確認します。</p>
+        <Call slug={slug} placement="parts-11" action={{"href":"https://store.shopping.yahoo.co.jp/signcity-yshop/160441.html","label":"Yahoo!店でメッシュタイプ用の自在輪を見る","shop":true}}/>
+        <NextGuide slug="cart-caster-hole-pitch">75mmの交換品の品番とプレート図を見る</NextGuide>
+      </>},
     ]}
     faq={[
+      {q:"固定輪はストッパー付きの意味ですか？",a:"固定されているのは金具の向きです。車輪は回転するので、停止用の機能とは区別します。"},
       {q:"平台車と台車の違いは何ですか？",a:"平台車は運搬台車の一種です。ここでは常設の押し手がなく、荷台と車輪で構成される低床のタイプを取り上げました。"},
       {q:"オール自在の平台車はまっすぐ走れますか？",a:"進めますが、すべての車輪が向きを変えるので進行方向の調整が必要です。直進が中心なら固定輪を組み合わせた製品も候補です。"},
       {q:"平台車の均等荷重とは？",a:"荷台に荷重が均等にかかる条件で示された値です。細い脚などに集中して荷重がかかるものや連結時の扱いは、メーカーの条件を個別に確認します。"},

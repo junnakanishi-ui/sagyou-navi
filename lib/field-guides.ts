@@ -20,6 +20,31 @@ const heater: [string, string] = ["暖房・防寒用品", winterShop];
 const tools = "https://gc-anzen.com/products/kogu-kanamono";
 const groups: Topic[] = [
   {
+    title: "シェブロン表示板の手配", action: "シェブロンとベースの仕様を見る",
+    destination: "https://gc-anzen.com/products/color-cone#s13",
+    related: [["roadwork-traffic-control-equipment","道路工事の保安用品一覧"],["hoan-light-cone-pipe-holder","保安灯と取付金具"],["cone-weight-inner-diameter","コーンの重りの内径"]],
+    articles: ["chevron-panel-base-rental"],
+  },
+  {
+    title: "館銘板の製作・交換", action: "ステンレス銘板の仕上げと施工事例を見る",
+    destination: "https://gc-sign.com/services/production/etched-nameplate#works",
+    related: [["shop-entrance-change-sign","工事中の入口の案内"],["reception-sign-stand","仮の案内板の大きさ"],["warehouse-delivery-reception-sign","搬入口と受付の表示"]],
+    articles: ["apartment-nameplate-replacement"],
+  },
+  {
+    title: "台車用の交換部品", action: "交換用キャスターを品番から探す",
+    destination: "https://store.shopping.yahoo.co.jp/signcity-yshop/3aa25e5a5da.html?view=grid&prom=1",
+    storeLabel: "看板のサインシティ Yahoo!店",
+    related: [["flat-dolly-caster-selection","平台車の車輪の配置"],["caliper-bore-hole-pitch","ノギスで穴ピッチを測る"],["carutio-cart-guide","カルティオの本体と部品"]],
+    articles: ["cart-caster-hole-pitch"],
+  },
+  {
+    title: "マラソン大会の備品手配", action: "給水・休憩エリアの用具と看板を見る",
+    destination: "https://gc-anzen.com/events/marathon#equipment",
+    related: [["marathon-event-safety-equipment","大会全体の運営備品"],["event-staff-vest-insert","係員の表示とベスト"],["reception-sign-stand","案内スタンドの選び方"]],
+    articles: ["marathon-water-station-layout"],
+  },
+  {
     title: "コーンバーの購入・レンタル", action: "固定式・伸縮式の18品番を見る",
     destination: "https://gc-anzen.com/products/color-cone/cone-bar#specs",
     related: [["parking-lot-cone-placement", "駐車場での配置と必要本数"], ["cone-weight-inner-diameter", "コーンの重りと内径"], ["plastic-chain-joint-size", "チェーンのつなぎ方"]],
